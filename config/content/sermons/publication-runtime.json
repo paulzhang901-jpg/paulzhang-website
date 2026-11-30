@@ -909,6 +909,40 @@
       "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
       "sourceSermonId": "sermon-revelation-11-7-14",
       "sourceCanonicalEditionHash": "9623718a3e6eeac290adafe91069065db216a84da1d5b678ecbbca5234ecf089"
+    },
+    {
+      "sermonId": "sermon-revelation-11-15-19",
+      "title": "世上的国成了基督的国",
+      "subtitle": "",
+      "scriptureRange": "启示录11:15–19",
+      "sermonSeries": "忠心见证，直到基督作王",
+      "themes": [],
+      "canonicalEditionHash": "df25365aa06ebc81607c146be39eb0c830d154bb1110c51f16e21529cab03033",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/zh-CN/library/the-kingdom-of-the-world-has-become-the-kingdom-of-christ.mdx",
+      "publicRoute": "/library/the-kingdom-of-the-world-has-become-the-kingdom-of-christ",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION"
+    },
+    {
+      "sermonId": "sermon-revelation-11-15-19-en",
+      "title": "The Kingdom of the World Has Become the Kingdom of Christ",
+      "subtitle": "",
+      "scriptureRange": "Revelation 11:15–19",
+      "sermonSeries": "Faithful Witness Until Christ Reigns",
+      "themes": [],
+      "canonicalEditionHash": "65be6fe2ea08d841297c27932aab53fd16ef95f05399705e9d75b8c0fbceb658",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/en-US/library/the-kingdom-of-the-world-has-become-the-kingdom-of-christ.mdx",
+      "publicRoute": "/en/library/the-kingdom-of-the-world-has-become-the-kingdom-of-christ",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
+      "sourceSermonId": "sermon-revelation-11-15-19",
+      "sourceCanonicalEditionHash": "df25365aa06ebc81607c146be39eb0c830d154bb1110c51f16e21529cab03033"
     }
   ]
 }
