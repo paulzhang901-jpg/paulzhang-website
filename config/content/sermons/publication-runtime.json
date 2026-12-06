@@ -943,6 +943,40 @@
       "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
       "sourceSermonId": "sermon-revelation-11-15-19",
       "sourceCanonicalEditionHash": "df25365aa06ebc81607c146be39eb0c830d154bb1110c51f16e21529cab03033"
+    },
+    {
+      "sermonId": "sermon-revelation-12-1-6",
+      "title": "妇人、男孩与大红龙",
+      "subtitle": "不要只看旷野，要仰望宝座",
+      "scriptureRange": "启示录12:1–6",
+      "sermonSeries": "属灵争战中的得胜教会",
+      "themes": [],
+      "canonicalEditionHash": "83066a219d33ef7d2d378969622e294b010af6e64c639f82d59733d56d386863",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/zh-CN/library/the-woman-the-child-and-the-great-red-dragon.mdx",
+      "publicRoute": "/library/the-woman-the-child-and-the-great-red-dragon",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION"
+    },
+    {
+      "sermonId": "sermon-revelation-12-1-6-en",
+      "title": "The Woman, the Child, and the Great Red Dragon",
+      "subtitle": "Look Beyond the Wilderness to the Throne",
+      "scriptureRange": "Revelation 12:1–6",
+      "sermonSeries": "The Victorious Church in Spiritual Warfare",
+      "themes": [],
+      "canonicalEditionHash": "946c2f1ce40b68a06fd3938e50468f5ed7c661ff47ad5ec2e4b54e4827fec5f3",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/en-US/library/the-woman-the-child-and-the-great-red-dragon.mdx",
+      "publicRoute": "/en/library/the-woman-the-child-and-the-great-red-dragon",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
+      "sourceSermonId": "sermon-revelation-12-1-6",
+      "sourceCanonicalEditionHash": "83066a219d33ef7d2d378969622e294b010af6e64c639f82d59733d56d386863"
     }
   ]
 }

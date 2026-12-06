@@ -1,0 +1,43 @@
+{
+  "canonical_id": "sermon-revelation-12-1-6",
+  "slug": "the-woman-the-child-and-the-great-red-dragon",
+  "author": "Paul Zhang",
+  "scope": "V1; ARCHITECTURE-COMPLIANT IMPLEMENTATION",
+  "allowed_paths": [
+    "content/zh-CN/library/the-woman-the-child-and-the-great-red-dragon.mdx",
+    "content/en-US/library/the-woman-the-child-and-the-great-red-dragon.mdx",
+    "config/content/sermons/publication-runtime.json",
+    "src/data/sunday.ts",
+    "artifacts/content/revelation-12-1-6/",
+    "tests/product/community-sunday.test.ts"
+  ],
+  "architecture_reference": [
+    "ADR-0021",
+    "ADR-0044",
+    "existing canonical sermon runtime and Sunday history"
+  ],
+  "owner_request": "Combine supplied manuscript and preaching transcript into a Sunday sermon; translate into fluent literary American English; archive in Obsidian and publish in Community Sunday information.",
+  "editorial_authorization": "Owner selected 采用审慎整理版（推荐） for unverified political/medical/policy remarks.",
+  "source_sha256": {
+    "妇人、男孩与大红龙.pages": "1c09677e9973634070eba90aefec869ea7ffa8ad4a10c0b7245c46a5720998ff",
+    "已粘贴的文本.txt": "8d61b25a5f054bdef48b0fa62466b3ccb5af40808dfd7fbaafa6f813d380ec90"
+  },
+  "body_sha256": {
+    "zh-CN": "83066a219d33ef7d2d378969622e294b010af6e64c639f82d59733d56d386863",
+    "en-US": "946c2f1ce40b68a06fd3938e50468f5ed7c661ff47ad5ec2e4b54e4827fec5f3"
+  },
+  "editorial_changes": [
+    "Merged written exposition with oral personal testimony and opening prayer.",
+    "Corrected ASR errors and speech repetition; omitted song lyrics and service transitions.",
+    "Recast unverified current-affairs remarks as pastoral care for the next generation, with owner consent.",
+    "Preserved covenant-community reading, Christological child reading, cross/resurrection/ascension, limited suffering and wilderness/trust application.",
+    "No new narration, recording, video, or fabricated audio URL."
+  ],
+  "scripture_policy": "Chinese CUV short quotations; English direct quote KJV, other references paraphrased.",
+  "analytics_impact": "None",
+  "privacy_impact": "Private source documents and raw transcript excluded from Git/public assets.",
+  "adr_impact": "None; existing routes, taxonomy, schema, hosting and publication workflow unchanged.",
+  "acceptance": "Both canonical bodies resolve and translate reciprocally; Sunday history links to canonical reader; tests/build/static-export pass; production and exact-body archive verification required before completion.",
+  "publication_status": "PREPARED_PENDING_REVIEW_AND_MAIN_RELEASE",
+  "archive_status": "PENDING_PRODUCTION_VERIFICATION"
+}
