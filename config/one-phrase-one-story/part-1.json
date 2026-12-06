@@ -82,6 +82,7 @@
   {
     "episode": "004",
     "youtube": {
+      "zh-CN": "SCckm6HCOHc",
       "en-US": "YDYB5t0KUhs"
     },
     "title_zh": "该隐的印记",
@@ -111,6 +112,7 @@
   {
     "episode": "005",
     "youtube": {
+      "zh-CN": "Y73uM-7kyIs",
       "en-US": "z_hxtFhnN9U"
     },
     "title_zh": "我有责任照顾别人吗？",
@@ -141,6 +143,7 @@
   {
     "episode": "006",
     "youtube": {
+      "zh-CN": "YFYfGG3cc5U",
       "en-US": "nnHBEEAeJnk"
     },
     "title_zh": "为一碗汤卖掉未来",
@@ -172,7 +175,10 @@
   },
   {
     "episode": "007",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "q2vOwFo0kTk",
+      "en-US": "b2YrVN_ZgNE"
+    },
     "title_zh": "披着羊皮的狼",
     "title_en": "A Wolf in Sheep's Clothing",
     "thumbnail": "/media/one-phrase-one-story/007.jpg",
@@ -202,7 +208,10 @@
   },
   {
     "episode": "008",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "GCXFz_ViQRM",
+      "en-US": "YagIpv534aM"
+    },
     "title_zh": "金牛犊的诱惑",
     "title_en": "The Golden Calf",
     "thumbnail": "/media/one-phrase-one-story/008.jpg",
@@ -232,7 +241,10 @@
   },
   {
     "episode": "009",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "XSMODQHJFYs",
+      "en-US": "wQ3HRNiUtkE"
+    },
     "title_zh": "三十块银币的代价",
     "title_en": "Thirty Pieces of Silver",
     "thumbnail": "/media/one-phrase-one-story/009.jpg",
@@ -263,7 +275,10 @@
   },
   {
     "episode": "010",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "GjpjscKak5E",
+      "en-US": "TCFdNtCR_10"
+    },
     "title_zh": "洗手就能摆脱责任吗？",
     "title_en": "To Wash One's Hands of Something",
     "thumbnail": "/media/one-phrase-one-story/010.jpg",
@@ -293,7 +308,10 @@
   },
   {
     "episode": "011",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "57OfZrMQhoE",
+      "en-US": "rLvQ6Uwakkg"
+    },
     "title_zh": "盲人领盲人",
     "title_en": "The Blind Leading the Blind",
     "thumbnail": "/media/one-phrase-one-story/011.jpg",
@@ -325,7 +343,10 @@
   },
   {
     "episode": "012",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "FEQj0scmh9k",
+      "en-US": "z7NwPiPp3V0"
+    },
     "title_zh": "谁能扔出第一块石头？",
     "title_en": "The First Stone",
     "thumbnail": "/media/one-phrase-one-story/012.jpg",
@@ -356,7 +377,10 @@
   },
   {
     "episode": "013",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "pOua2WPsKSs",
+      "en-US": "naGSlQwEjFY"
+    },
     "title_zh": "一个分裂的家",
     "title_en": "A House Divided Against Itself",
     "lessons": {
@@ -389,7 +413,10 @@
   },
   {
     "episode": "014",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "CsUiUFv1HBU",
+      "en-US": "gVqe3xOveZI"
+    },
     "title_zh": "墙上的神秘文字",
     "title_en": "The Writing on the Wall",
     "lessons": {
@@ -424,7 +451,10 @@
   },
   {
     "episode": "015",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "_q8JegL8bUM",
+      "en-US": "eSdRLyldc6w"
+    },
     "title_zh": "骄傲为何使人跌倒？",
     "title_en": "Pride Goes Before a Fall",
     "lessons": {
@@ -459,7 +489,10 @@
   },
   {
     "episode": "016",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "3ipSgLG4fyE",
+      "en-US": "gtWXiIPcNXs"
+    },
     "title_zh": "离家的浪子",
     "title_en": "The Prodigal Son",
     "lessons": {
@@ -494,7 +527,10 @@
   },
   {
     "episode": "017",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "PYYiMG1BXcQ",
+      "en-US": "G8_6hS9WVN8"
+    },
     "title_zh": "不要把珍珠丢在猪前",
     "title_en": "To Cast Pearls Before Swine",
     "lessons": {
@@ -531,7 +567,10 @@
   },
   {
     "episode": "018",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "l22PijUycZQ",
+      "en-US": "-4LhT_ub47o"
+    },
     "title_zh": "人生路上的绊脚石",
     "title_en": "A Stumbling Block",
     "lessons": {
@@ -568,7 +607,10 @@
   },
   {
     "episode": "019",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "EOppqKheKUU",
+      "en-US": "cTVG2vqeeOM"
+    },
     "title_zh": "种什么，收什么",
     "title_en": "To Reap What One Sows",
     "lessons": {
@@ -605,7 +647,10 @@
   },
   {
     "episode": "020",
-    "youtube": {},
+    "youtube": {
+      "zh-CN": "bDQe_YrLlGs",
+      "en-US": "czTnMnYKQ9U"
+    },
     "title_zh": "为什么正确的路往往更难走？",
     "title_en": "The Narrow Gate",
     "lessons": {

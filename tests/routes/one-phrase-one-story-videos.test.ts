@@ -13,11 +13,16 @@ test("Part I contains all 20 episodes and exposes effective locale alternates", 
   });
 });
 
-test("every staged YouTube binding is unique and private-upload IDs are absent", () => {
+test("all 20 episodes have unique YouTube bindings for both languages", () => {
   const series = seriesEpisodes.flatMap(episode => Object.values(episode.youtube));
+  assert.equal(series.length, 40);
   assert.equal(new Set(series).size, series.length);
+  for (const {youtube} of seriesEpisodes) {
+    assert.ok(youtube["zh-CN"]);
+    assert.ok(youtube["en-US"]);
+  }
   assert.ok(series.every(id => /^[A-Za-z0-9_-]{11}$/.test(id)));
   const first = seriesEpisodes[0]?.youtube;
   assert.deepEqual(first, {"zh-CN": "t5AzETGMAx0", "en-US": "EPoVIT6G6r8"});
-  assert.equal(seriesEpisodes.find(({episode}) => episode === "006")?.youtube["zh-CN"], undefined);
+  assert.equal(seriesEpisodes.find(({episode}) => episode === "006")?.youtube["zh-CN"], "YFYfGG3cc5U");
 });
