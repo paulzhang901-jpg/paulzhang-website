@@ -23,3 +23,12 @@ Native desktop Safari returned MEDIA_ERR_SRC_NOT_SUPPORTED (code 4) for the GitH
 ## Owner-authorized Episodes 002 and 003
 
 The owner explicitly requests the two approved widescreen episodes in the existing series and confirms both WeChat first releases occurred more than 24 hours ago. Extend the exact same episode-data presentation and same-origin Range delivery to /002 and /003 only. Their unchanged approved hashes, byte lengths and metadata are bound in their individual records. Use the existing GitHub Release hosting and protected main deployment. No new provider, media transcoding or later episode activation.
+
+## Part I bilingual website and Phase 2F release
+
+
+The owner directly approved the 001–020 series scope, YouTube privacy-enhanced embeds and the existing production deployment workflow on 2026-12-06. Scope this V1 extension to the existing series paths, their English equivalents under ADR-0011, and episode/language bindings verified on @PaulZhang-j2w (UCij02113c9lnl5oZeRKbE6Q). The exact public binding set is recorded in the series metadata. Private, pending, absent and unverified IDs are unavailable in the site. Keep the production Episode 001–003 native players and media endpoints available during the release.
+
+The existing series catalog extension provides the ordered bilingual pages and navigation. The same public data drives both locale routes and sitemap entries. Preserve visitor activation, third-party disclosure, fixed embed host, no remote posters, and the existing frame policy. No new analytics or storage service. Persist the visitor's video language for the browser session independently of the site language. No protected-branch or release-gate change.
+
+Phase 2F authorizes deployment of all twenty bilingual pages while some videos remain private. A private or unverified binding is omitted and its language control shows “即将上线” or “Coming Soon”. The initial set is the nine verified public IDs; further additions require verified public access for the exact episode and language. Production uses protected main, existing checks and independent review.
