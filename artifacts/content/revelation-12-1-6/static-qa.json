@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "reports": [
+    {
+      "locale": "zh-CN",
+      "all_paragraphs_present": true,
+      "single_h1": true,
+      "canonical_and_hreflang": true,
+      "sunday_entry": true,
+      "html_sha256": "c2b66a15cf30da5517ebee3d5b7a602c4a207a4cd824b45efd383f3c7ea23925"
+    },
+    {
+      "locale": "en-US",
+      "all_paragraphs_present": true,
+      "single_h1": true,
+      "canonical_and_hreflang": true,
+      "sunday_entry": true,
+      "html_sha256": "d469775ac9ffb2d9bc15ae7b48972b33018f9210bd81330f96df8bb852304ccf"
+    }
+  ],
+  "source_commit": "PRECOMMIT",
+  "production_verified": false
+}
