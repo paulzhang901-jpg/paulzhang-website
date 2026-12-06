@@ -51,8 +51,9 @@ export function SeriesEpisodePage({locale, episode: number}: {locale: Locale; ep
   const zhMeaning = legacy?.meaning ?? episode.lessons["zh-CN"].meaning;
   const enMeaning = episode.lessons["en-US"].meaning;
   const background = (zh ? legacy?.background : undefined) ?? primary.background;
-  const examples = legacy?.examples.map(example => example.en)
-    ?? [primary.example1, primary.example2].filter((example): example is string => Boolean(example));
+  const examples = legacy?.examples
+    ?? [primary.example1, primary.example2].filter((example): example is string => Boolean(example))
+      .map(en => ({en, zh: undefined}));
   const practice = [primary.quiz, primary.practiceintro, primary.practice1, primary.practice2]
     .filter((item): item is string => Boolean(item));
   const previous = seriesEpisodes[index - 1];
@@ -81,6 +82,7 @@ export function SeriesEpisodePage({locale, episode: number}: {locale: Locale; ep
         <summary className="cursor-pointer text-primary underline">原有播放和字幕</summary>
         <video controls playsInline preload="none" poster={legacy.thumbnail} aria-label={legacy.title_zh}
           className="mt-4 aspect-video w-full rounded-xl bg-black" src={legacy.playback_url} />
+        <p className="mt-2 text-sm text-muted-foreground">原有影片保留内嵌字幕，也可下载中英文字幕文件。</p>
         <a href={legacy.subtitles_url} download className="inline-flex min-h-11 items-center text-primary underline">下载中英文字幕</a>
       </details> : null}
       <p className="mt-3 text-sm text-muted-foreground">{zh ? "故事与教学旁白使用 Paul Zhang 授权的 AI 声音。欢迎词为真人同期原声。"
@@ -98,8 +100,11 @@ export function SeriesEpisodePage({locale, episode: number}: {locale: Locale; ep
       </> : null}
       {examples.length ? <>
         <h2 className="text-xl font-semibold">{zh ? "现代英语例句" : "Modern examples"}</h2>
-        <ol className="list-decimal space-y-2 pl-6" lang="en">
-          {examples.map(example => <li key={example}>{example}</li>)}
+        <ol className="list-decimal space-y-2 pl-6">
+          {examples.map(example => <li key={example.en}>
+            <p lang="en">{example.en}</p>
+            {example.zh ? <p lang="zh">{example.zh}</p> : null}
+          </li>)}
         </ol>
       </> : null}
       {primary.life || primary.reflection ? <>
