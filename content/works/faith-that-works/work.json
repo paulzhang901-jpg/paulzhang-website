@@ -1,0 +1,147 @@
+{
+  "id": "work-book-001-faith-that-works",
+  "canonical_id": "work-book-001-faith-that-works",
+  "work_type": "bible_study_book",
+  "representations": [
+    {
+      "language": "zh-CN",
+      "slug": "faith-that-works",
+      "status": "published",
+      "title": "活出来的信仰",
+      "subtitle": "雅各书十四课归纳式小组查经与门徒训练",
+      "summary": "以雅各书为基础，通过十四课问题式归纳查经，引导读者从认识圣经走向实践真理，在试炼、言语、人际关系、财富、祷告和群体生活中活出真实的信仰。",
+      "authors": [
+        "张崇助牧师"
+      ],
+      "published_at": "2026-12-12T00:00:00-05:00",
+      "visibility": "public",
+      "access_level": "public",
+      "seo": {}
+    },
+    {
+      "language": "en-US",
+      "slug": "faith-that-works",
+      "status": "published",
+      "title": "Faith That Works",
+      "subtitle": "A Fourteen-Lesson Inductive Bible Study of James",
+      "summary": "A fourteen-lesson, question-based study of James that connects Scripture with trials, speech, relationships, wealth, prayer, and life together.",
+      "authors": [
+        "Chongzhu Paul Zhang"
+      ],
+      "published_at": "2026-12-12T00:00:00-05:00",
+      "visibility": "public",
+      "access_level": "public",
+      "seo": {}
+    }
+  ],
+  "units": [
+    {
+      "canonical_id": "book001-copyright",
+      "order": 1
+    },
+    {
+      "canonical_id": "book001-dedication",
+      "order": 2
+    },
+    {
+      "canonical_id": "book001-preface",
+      "order": 3
+    },
+    {
+      "canonical_id": "book001-acknowledgments",
+      "order": 4
+    },
+    {
+      "canonical_id": "book001-reader-guide",
+      "order": 5
+    },
+    {
+      "canonical_id": "book001-use",
+      "order": 6
+    },
+    {
+      "canonical_id": "book001-introduction",
+      "order": 7
+    },
+    {
+      "canonical_id": "book001-part-one",
+      "order": 8
+    },
+    {
+      "canonical_id": "james-lesson-01",
+      "order": 9
+    },
+    {
+      "canonical_id": "james-lesson-02",
+      "order": 10
+    },
+    {
+      "canonical_id": "james-lesson-03",
+      "order": 11
+    },
+    {
+      "canonical_id": "james-lesson-04",
+      "order": 12
+    },
+    {
+      "canonical_id": "book001-part-two",
+      "order": 13
+    },
+    {
+      "canonical_id": "james-lesson-05",
+      "order": 14
+    },
+    {
+      "canonical_id": "james-lesson-06",
+      "order": 15
+    },
+    {
+      "canonical_id": "james-lesson-07",
+      "order": 16
+    },
+    {
+      "canonical_id": "james-lesson-08",
+      "order": 17
+    },
+    {
+      "canonical_id": "james-lesson-09",
+      "order": 18
+    },
+    {
+      "canonical_id": "james-lesson-10",
+      "order": 19
+    },
+    {
+      "canonical_id": "book001-part-three",
+      "order": 20
+    },
+    {
+      "canonical_id": "james-lesson-11",
+      "order": 21
+    },
+    {
+      "canonical_id": "james-lesson-12",
+      "order": 22
+    },
+    {
+      "canonical_id": "james-lesson-13",
+      "order": 23
+    },
+    {
+      "canonical_id": "james-lesson-14",
+      "order": 24
+    },
+    {
+      "canonical_id": "book001-looking-back",
+      "order": 25
+    },
+    {
+      "canonical_id": "book001-appendix",
+      "order": 26
+    },
+    {
+      "canonical_id": "book001-about-author",
+      "order": 27
+    }
+  ]
+}

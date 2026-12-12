@@ -1,3 +1,4 @@
+import { FaithThatWorksCard } from "@/components/content/faith-that-works";
 import Link from "next/link";
 import type {Route} from "next";
 import {Container, ReadingContainer} from "@/components/layout/container";
@@ -23,6 +24,7 @@ function ParticipationAction({locale,section}:{locale:ContentLanguage;section:st
 function RecommendedEbooks({locale}:{locale:ContentLanguage}){
   const chinese = locale === "zh-CN";
   return <div className="mt-6">
+    <div className="mb-8"><FaithThatWorksCard locale={locale} recommendation /></div>
     <p className="mb-6 leading-7 text-muted-foreground">{chinese ? "《删不掉的光》系列 · 中英文双语 · 免费 PDF 电子书" : "The Light They Could Not Erase · Bilingual Chinese–English · Free PDF E-books"}</p>
     <div className="grid gap-6 md:grid-cols-2">
       {ebooks.map(book => <article key={book.volume} className="flex flex-col overflow-hidden rounded-lg border bg-surface">

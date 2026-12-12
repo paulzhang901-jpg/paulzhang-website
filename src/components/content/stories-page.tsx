@@ -46,7 +46,7 @@ export function StoriesPage({locale, contentRepository, workRepository}: {
             <p className="text-sm font-semibold text-primary">{work.canonicalId === "work-little-wheat-v1" ? (locale === "zh-CN" ? "小麦子生命故事" : "Little Wheat Life Story") : (locale === "zh-CN" ? "完整作品" : "Complete work")}</p>
             <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl"><Link className="hover:underline" href={workPath(representation.slug, locale) as Route}>{representation.title}</Link></h2>
             <p className="mt-4 text-lg leading-8 text-muted-foreground">{representation.summary}</p>
-            <Link href={workPath(representation.slug, locale) as Route} className="mt-6 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">{locale === "zh-CN" ? "进入《麦子落地》" : "Open the work"} →</Link>
+            <Link href={workPath(representation.slug, locale) as Route} className="mt-6 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">{locale === "zh-CN" ? `进入《${representation.title.replace(/^《|》$/g, "")}》` : "Open the work"} →</Link>
           </article>)}
           {stories.map((item) => <article key={item.id} className="rounded-[var(--radius-lg)] border bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-8">
             <p className="text-sm font-semibold text-primary">{locale === "zh-CN" ? "生命故事" : "Life story"}</p>

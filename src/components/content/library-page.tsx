@@ -1,3 +1,4 @@
+import { FaithThatWorksCard } from "@/components/content/faith-that-works";
 import Link from "next/link";
 import {OnePhraseOneStoryEbooks} from "@/components/content/one-phrase-one-story-ebooks";
 import {JohnTextbooks} from "@/components/content/john-textbooks";
@@ -35,6 +36,7 @@ function FreeEbooks({locale}: {locale: ContentLanguage}) {
         <p className="mt-4 leading-7 text-muted-foreground">{chinese ? "免费阅读与下载 · 中文及英文电子书" : "Read and download free Chinese and English e-books"}</p>
       </header>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <FaithThatWorksCard locale={locale} />
         {ebooks.map((book) => {
           const url = ebookPdfUrl(book.volume);
           return <article key={book.volume} className="flex h-full flex-col overflow-hidden rounded-lg border bg-surface">
