@@ -19,5 +19,5 @@ export function metadataForUnit(work: ContentWork, workRepresentation: PublicWor
   const languages: Record<string, string> = {};
   if (zh.available) languages["zh-CN"] = new URL(unitPath(zh.workRepresentation.slug, zh.unit.slug, "zh-CN"), siteUrl).toString();
   if (en.available) languages["en-US"] = new URL(unitPath(en.workRepresentation.slug, en.unit.slug, "en-US"), siteUrl).toString();
-  return {title: unit.seo.title ?? unit.title, alternates: {canonical: new URL(unitPath(workRepresentation.slug, unit.slug, unit.language), siteUrl), languages}, description: work.representations.find((representation) => representation.language === unit.language)?.summary};
+  return {title: unit.seo.title ?? unit.title, alternates: {canonical: new URL(unitPath(workRepresentation.slug, unit.slug, unit.language), siteUrl), languages}, description: unit.seo.description ?? work.representations.find((representation) => representation.language === unit.language)?.summary};
 }

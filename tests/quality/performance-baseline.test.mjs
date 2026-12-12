@@ -81,9 +81,22 @@ test("raw public assets retain the V1 budget except exact owner-approved media",
     assert.equal(content.length, bytes);
     assert.equal(createHash("sha256").update(content).digest("hex"), path.basename(relative, path.extname(relative)));
   }
+  // BOOK-001 release downloads. Bind the exception to the authorized file bytes.
+  const approvedBooks = {
+    "ebooks/faith-that-works/en.epub": [9537953, "7f6ef0e21bf1e2420cb21f7bbeea441b368c2dd917b543261830a05b3b275435"],
+    "ebooks/faith-that-works/en.pdf": [18644856, "492b6bede1b58d6c857765ca98da0945e9599d9205775c7b3d9a6acf96aded4a"],
+    "ebooks/faith-that-works/zh.epub": [9427197, "7492ed23f068a936edc60d6928a9b708747ee5a24923c44955c3472e38dec80e"],
+    "ebooks/faith-that-works/zh.pdf": [21283816, "a4428aea63453bce4fefa07aebff95bc6618f1782defb5f3d8561b091a29ed4e"],
+  };
+  for (const [relative, [bytes, hash]] of Object.entries(approvedBooks)) {
+    const content = read(path.join("public", relative));
+    assert.equal(content.length, bytes);
+    assert.equal(createHash("sha256").update(content).digest("hex"), hash);
+  }
   const oversized = filesWithin(publicRoot)
     .filter((file) => !/^ebooks\/[^/]+\.pdf$/.test(path.relative(publicRoot, file)))
     .filter((file) => !Object.hasOwn(approved, path.relative(publicRoot, file)))
+    .filter((file) => !Object.hasOwn(approvedBooks, path.relative(publicRoot, file)))
     .filter((file) => fs.statSync(file).size > 1024 * 1024)
     .map((file) => path.relative(root, file));
   assert.deepEqual(oversized, []);
