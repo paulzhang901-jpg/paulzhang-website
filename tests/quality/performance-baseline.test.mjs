@@ -81,8 +81,12 @@ test("raw public assets retain the V1 budget except exact owner-approved media",
     assert.equal(content.length, bytes);
     assert.equal(createHash("sha256").update(content).digest("hex"), path.basename(relative, path.extname(relative)));
   }
-  // BOOK-001 release downloads. Bind the exception to the authorized file bytes.
+  // Authorized book downloads. Bind each exception to its exact file bytes.
   const approvedBooks = {
+    "ebooks/finding-grace-in-everyday-life/en.epub": [3074316, "78ead6139b6276d4935003609f4006e67f72c087a462827d9e24b3075c9c4c76"],
+    "ebooks/finding-grace-in-everyday-life/en.pdf": [3980661, "b0ad779562afae3fb74903d7b08cb65f6ad5b3144ea70085ada1872d2a80752b"],
+    "ebooks/finding-grace-in-everyday-life/zh.epub": [3025908, "8cf24ebc9a3ef651a5bd00fb3236e7c749cd1d9609c0303516632923e1269208"],
+    "ebooks/finding-grace-in-everyday-life/zh.pdf": [4658762, "fc716a00710d0339dfa57cc1e9dee538b8189e6b01764ab1688afaba4ac53916"],
     "ebooks/faith-that-works/en.epub": [9537953, "7f6ef0e21bf1e2420cb21f7bbeea441b368c2dd917b543261830a05b3b275435"],
     "ebooks/faith-that-works/en.pdf": [18644856, "492b6bede1b58d6c857765ca98da0945e9599d9205775c7b3d9a6acf96aded4a"],
     "ebooks/faith-that-works/zh.epub": [9427197, "7492ed23f068a936edc60d6928a9b708747ee5a24923c44955c3472e38dec80e"],

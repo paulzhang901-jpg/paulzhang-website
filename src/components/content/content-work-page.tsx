@@ -1,3 +1,5 @@
+import { FindingGraceCover, FindingGraceDownloads } from "@/components/content/finding-grace";
+import { findingGraceCopy, findingGraceId, findingGraceParts } from "@/lib/content/finding-grace";
 import Link from "next/link";
 import type { Route } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -19,18 +21,20 @@ function AlternateWork({work, representation, repository}: {work: ContentWork; r
 export function ContentWorkPage({work, representation, units, repository}: {work: ContentWork; representation: PublicWorkRepresentation; units: ContentUnit[]; repository: ContentWorkRepository}) {
   const storiesPath = `${representation.language === "en-US" ? "/en" : ""}/stories` as Route;
   const james = work.canonicalId === faithThatWorksId;
+  const grace = work.canonicalId === findingGraceId;
   const firstUnit = james ? units.find((unit) => unit.slug === "dedication") : units[0];
-  const landingParent = james && representation.language === "zh-CN" ? "/library" as Route : storiesPath;
+  const landingParent = grace ? (representation.language === "zh-CN" ? "/library" : "/en/library") as Route : james && representation.language === "zh-CN" ? "/library" as Route : storiesPath;
   return <>
-    <Section className="border-b bg-muted/40"><Container><ReadingContainer className={james ? "flow-root px-0" : "px-0"}>
-      <nav aria-label={representation.language === "zh-CN" ? "面包屑" : "Breadcrumbs"} className="mb-8 text-sm text-muted-foreground"><Link href={landingParent}>{james && representation.language === "zh-CN" ? faithThatWorksCopy[representation.language].library : representation.language === "zh-CN" ? "生命故事" : "Life Stories"}</Link></nav>
+    <Section className="border-b bg-muted/40"><Container><ReadingContainer className={james || grace ? "flow-root px-0" : "px-0"}>
+      <nav aria-label={representation.language === "zh-CN" ? "面包屑" : "Breadcrumbs"} className="mb-8 text-sm text-muted-foreground"><Link href={landingParent}>{grace ? findingGraceCopy[representation.language].library : james && representation.language === "zh-CN" ? faithThatWorksCopy[representation.language].library : representation.language === "zh-CN" ? "生命故事" : "Life Stories"}</Link></nav>
       {james ? <FaithThatWorksCover locale={representation.language} className="mb-7 h-auto w-40 rounded-sm shadow-sm sm:float-right sm:mb-6 sm:ml-8 sm:w-52" /> : null}
+      {grace ? <FindingGraceCover locale={representation.language} className="mb-7 h-auto w-40 rounded-sm shadow-sm sm:float-right sm:mb-6 sm:ml-8 sm:w-52" /> : null}
       <p className="text-sm font-semibold text-primary">{representation.language === "zh-CN" ? "完整作品" : "Complete work"}</p>
       <h1 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">{representation.title}</h1>
       {representation.subtitle ? <p className="mt-3 text-xl text-muted-foreground">{representation.subtitle}</p> : null}
       <p className="mt-5 text-lg leading-8 text-muted-foreground">{representation.summary}</p>
       {representation.authors.length ? <p className="mt-5 text-sm text-muted-foreground">{representation.language === "zh-CN" ? "作者" : "By"} {representation.authors.join(", ")}</p> : null}
-      {firstUnit ? <Link href={unitPath(representation.slug, firstUnit.slug, representation.language) as Route} className="mt-7 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{representation.language === "zh-CN" ? (james ? "开始阅读" : work.canonicalId === "work-luke-journey-v1" ? "开始阅读《路加福音》" : "开始阅读《麦子落地》") : "Begin reading"} →</Link> : null}
+      {firstUnit ? <Link href={unitPath(representation.slug, firstUnit.slug, representation.language) as Route} className="mt-7 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{representation.language === "zh-CN" ? (james || grace ? "开始阅读" : work.canonicalId === "work-luke-journey-v1" ? "开始阅读《路加福音》" : "开始阅读《麦子落地》") : "Begin reading"} →</Link> : null}
       {work.canonicalId === "work-luke-journey-v1" ? <div className="mt-7 space-y-4 text-base leading-8">
         <p>张崇助（Paul Zhang）牧师于2022年来到印第安纳波利斯，参与印城第一华人循理会牧养事工。本书源于早晨八点的圣经讲解与分享。</p>
         <p>作者已批准本版公开分享。下载文件保留既有“作者审阅稿／印刷校样”标签，版次为2026.10.28-author-approved。</p>
@@ -38,17 +42,25 @@ export function ContentWorkPage({work, representation, units, repository}: {work
         <p><Link className="underline" href={"/library/luke-journey" as Route}>书籍介绍与版本说明</Link></p>
       </div> : null}
       {james ? <div className="mt-3"><FaithThatWorksDownloads locale={representation.language} /></div> : null}
+      {grace ? <div className="mt-3"><FindingGraceDownloads locale={representation.language} /></div> : null}
       <AlternateWork work={work} representation={representation} repository={repository} />
     </ReadingContainer></Container></Section>
     <Section><Container><ReadingContainer className="px-0">
       <h2 className="font-serif text-3xl">{representation.language === "zh-CN" ? "目录" : "Contents"}</h2>
-      <ol className="mt-7 divide-y border-y">{units.map((unit) => <li key={unit.id} className="py-5"><Link className="font-serif text-xl hover:underline" href={unitPath(representation.slug, unit.slug, representation.language) as Route}>{unit.chapterNumber ? `${representation.language === "zh-CN" ? "第" : "Chapter "}${unit.chapterNumber}${representation.language === "zh-CN" ? "章　" : ": "}` : ""}{unit.title}</Link></li>)}</ol>
+      {grace ? <div className="mt-7 space-y-9">{findingGraceParts.map(part => <section key={part.from} aria-label={part[representation.language]}>
+        <h3 className="font-serif text-2xl">{part[representation.language]}</h3>
+        <ol start={part.from} className="mt-4 list-decimal divide-y border-y pl-7">{units.filter(unit => unit.order >= part.from && unit.order <= part.to).map(unit => <li key={unit.id} className="py-4 pl-1">
+          <Link className="font-serif text-xl hover:underline" href={unitPath(representation.slug, unit.slug, representation.language) as Route}>{unit.title}</Link>
+        </li>)}</ol>
+      </section>)}</div> : <ol className="mt-7 divide-y border-y">{units.map((unit) => <li key={unit.id} className="py-5"><Link className="font-serif text-xl hover:underline" href={unitPath(representation.slug, unit.slug, representation.language) as Route}>{unit.chapterNumber ? `${representation.language === "zh-CN" ? "第" : "Chapter "}${unit.chapterNumber}${representation.language === "zh-CN" ? "章　" : ": "}` : ""}{unit.title}</Link></li>)}</ol>}
+      {grace ? <figure className="mt-12"><figcaption className="mb-4 font-serif text-2xl">{findingGraceCopy[representation.language].back}</figcaption><FindingGraceCover locale={representation.language} back className="h-auto w-full max-w-sm rounded-sm shadow-sm" /></figure> : null}
     </ReadingContainer></Container></Section>
   </>;
 }
 
 export function ContentUnitPage({work, workRepresentation, unit, repository}: {work: ContentWork; workRepresentation: PublicWorkRepresentation; unit: ContentUnit; repository: ContentWorkRepository}) {
   const james = work.canonicalId === faithThatWorksId;
+  const grace = work.canonicalId === findingGraceId;
   const allUnits = repository.getOrderedUnits(work.canonicalId, unit.language);
   const ordered = james && unit.slug.startsWith("lesson-") ? allUnits.filter((entry) => entry.slug.startsWith("lesson-")) : allUnits;
   const index = ordered.findIndex((candidate) => candidate.canonicalId === unit.canonicalId);
@@ -58,7 +70,7 @@ export function ContentUnitPage({work, workRepresentation, unit, repository}: {w
   return <>
     <Section className="border-b bg-muted/40"><Container><ReadingContainer className="px-0">
       <nav aria-label={unit.language === "zh-CN" ? "面包屑" : "Breadcrumbs"} className="mb-8 text-sm text-muted-foreground"><Link href={workPath(workRepresentation.slug, unit.language) as Route}>{workRepresentation.title}</Link></nav>
-      {!james ? <p className="text-sm font-semibold text-primary">{unit.chapterNumber ? `${unit.language === "zh-CN" ? "第" : "Chapter "}${unit.chapterNumber}${unit.language === "zh-CN" ? "章" : ""}` : unit.unitType}</p> : null}
+      {!james ? <p className="text-sm font-semibold text-primary">{grace ? (unit.language === "zh-CN" ? `第${unit.order}篇` : `Essay ${unit.order}`) : unit.chapterNumber ? `${unit.language === "zh-CN" ? "第" : "Chapter "}${unit.chapterNumber}${unit.language === "zh-CN" ? "章" : ""}` : unit.unitType}</p> : null}
       <h1 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">{unit.title}</h1>
       {!alternate.available ? <p data-translation-unavailable className="mt-5 text-sm text-muted-foreground">{unit.language === "zh-CN" ? "英文版本尚未发布。" : "A Chinese edition is not currently available."}</p> : <Link className="mt-5 inline-flex font-medium underline underline-offset-4" href={unitPath(alternate.workRepresentation.slug, alternate.unit.slug, alternate.unit.language) as Route}>{alternate.unit.language === "zh-CN" ? "阅读中文" : "Read in English"}</Link>}
     </ReadingContainer></Container></Section>
