@@ -977,6 +977,40 @@
       "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
       "sourceSermonId": "sermon-revelation-12-1-6",
       "sourceCanonicalEditionHash": "83066a219d33ef7d2d378969622e294b010af6e64c639f82d59733d56d386863"
+    },
+    {
+      "sermonId": "sermon-revelation-12-7-9",
+      "title": "天上的争战——撒但被摔下",
+      "subtitle": "",
+      "scriptureRange": "启示录12:7–9",
+      "sermonSeries": "属灵争战中的得胜教会",
+      "themes": [],
+      "canonicalEditionHash": "0dd072a702e3ac3de85161f75e26dcd180d2e675925e3686b4b7d53bdeceebc1",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/zh-CN/library/war-in-heaven-satan-cast-down.mdx",
+      "publicRoute": "/library/war-in-heaven-satan-cast-down",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION"
+    },
+    {
+      "sermonId": "sermon-revelation-12-7-9-en",
+      "title": "War in Heaven — Satan Cast Down",
+      "subtitle": "",
+      "scriptureRange": "Revelation 12:7–9",
+      "sermonSeries": "The Victorious Church in Spiritual Warfare",
+      "themes": [],
+      "canonicalEditionHash": "5728011fd2a7e1fed75a14f1a4b55dbbbb215c544086b4b981b88401ddd0def5",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/en-US/library/war-in-heaven-satan-cast-down.mdx",
+      "publicRoute": "/en/library/war-in-heaven-satan-cast-down",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
+      "sourceSermonId": "sermon-revelation-12-7-9",
+      "sourceCanonicalEditionHash": "0dd072a702e3ac3de85161f75e26dcd180d2e675925e3686b4b7d53bdeceebc1"
     }
   ]
 }
