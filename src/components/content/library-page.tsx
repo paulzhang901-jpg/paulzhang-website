@@ -1,3 +1,4 @@
+import { FindingGraceCard } from "@/components/content/finding-grace";
 import { FaithThatWorksCard } from "@/components/content/faith-that-works";
 import Link from "next/link";
 import {OnePhraseOneStoryEbooks} from "@/components/content/one-phrase-one-story-ebooks";
@@ -37,6 +38,7 @@ function FreeEbooks({locale}: {locale: ContentLanguage}) {
       </header>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         <FaithThatWorksCard locale={locale} />
+        <FindingGraceCard locale={locale} />
         {ebooks.map((book) => {
           const url = ebookPdfUrl(book.volume);
           return <article key={book.volume} className="flex h-full flex-col overflow-hidden rounded-lg border bg-surface">

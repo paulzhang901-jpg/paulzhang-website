@@ -1,0 +1,251 @@
+{
+  "id": "work-finding-grace-in-everyday-life",
+  "canonical_id": "work-finding-grace-in-everyday-life",
+  "work_type": "story_book",
+  "representations": [
+    {
+      "language": "zh-CN",
+      "slug": "finding-grace-in-everyday-life",
+      "status": "published",
+      "title": "在日常里看见恩典",
+      "published_at": "2026-12-13T04:26:09Z",
+      "visibility": "public",
+      "access_level": "public",
+      "seo": {},
+      "subtitle": "生活、信仰与牧养随笔",
+      "summary": "从后院的一碗丝瓜粉干，到异乡的课堂和牧养路上的相伴。五辑五十三篇随笔，写平凡生活里的信仰、感恩与爱。",
+      "authors": [
+        "张崇助"
+      ]
+    },
+    {
+      "language": "en-US",
+      "slug": "finding-grace-in-everyday-life",
+      "status": "published",
+      "title": "Finding Grace in Everyday Life",
+      "published_at": "2026-12-13T04:26:09Z",
+      "visibility": "public",
+      "access_level": "public",
+      "seo": {},
+      "subtitle": "Essays on Life, Faith, and Pastoral Ministry",
+      "summary": "From a bowl of rice noodles and backyard gourd to a classroom in a new country, these fifty-three essays trace faith, gratitude, and care in the course of ordinary life.",
+      "authors": [
+        "Chongzhu “Paul” Zhang"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "canonical_id": "finding-grace-essay-01",
+      "order": 1
+    },
+    {
+      "canonical_id": "finding-grace-essay-02",
+      "order": 2
+    },
+    {
+      "canonical_id": "finding-grace-essay-03",
+      "order": 3
+    },
+    {
+      "canonical_id": "finding-grace-essay-04",
+      "order": 4
+    },
+    {
+      "canonical_id": "finding-grace-essay-05",
+      "order": 5
+    },
+    {
+      "canonical_id": "finding-grace-essay-06",
+      "order": 6
+    },
+    {
+      "canonical_id": "finding-grace-essay-07",
+      "order": 7
+    },
+    {
+      "canonical_id": "finding-grace-essay-08",
+      "order": 8
+    },
+    {
+      "canonical_id": "finding-grace-essay-09",
+      "order": 9
+    },
+    {
+      "canonical_id": "finding-grace-essay-10",
+      "order": 10
+    },
+    {
+      "canonical_id": "finding-grace-essay-11",
+      "order": 11
+    },
+    {
+      "canonical_id": "finding-grace-essay-12",
+      "order": 12
+    },
+    {
+      "canonical_id": "finding-grace-essay-13",
+      "order": 13
+    },
+    {
+      "canonical_id": "finding-grace-essay-14",
+      "order": 14
+    },
+    {
+      "canonical_id": "finding-grace-essay-15",
+      "order": 15
+    },
+    {
+      "canonical_id": "finding-grace-essay-16",
+      "order": 16
+    },
+    {
+      "canonical_id": "finding-grace-essay-17",
+      "order": 17
+    },
+    {
+      "canonical_id": "finding-grace-essay-18",
+      "order": 18
+    },
+    {
+      "canonical_id": "finding-grace-essay-19",
+      "order": 19
+    },
+    {
+      "canonical_id": "finding-grace-essay-20",
+      "order": 20
+    },
+    {
+      "canonical_id": "finding-grace-essay-21",
+      "order": 21
+    },
+    {
+      "canonical_id": "finding-grace-essay-22",
+      "order": 22
+    },
+    {
+      "canonical_id": "finding-grace-essay-23",
+      "order": 23
+    },
+    {
+      "canonical_id": "finding-grace-essay-24",
+      "order": 24
+    },
+    {
+      "canonical_id": "finding-grace-essay-25",
+      "order": 25
+    },
+    {
+      "canonical_id": "finding-grace-essay-26",
+      "order": 26
+    },
+    {
+      "canonical_id": "finding-grace-essay-27",
+      "order": 27
+    },
+    {
+      "canonical_id": "finding-grace-essay-28",
+      "order": 28
+    },
+    {
+      "canonical_id": "finding-grace-essay-29",
+      "order": 29
+    },
+    {
+      "canonical_id": "finding-grace-essay-30",
+      "order": 30
+    },
+    {
+      "canonical_id": "finding-grace-essay-31",
+      "order": 31
+    },
+    {
+      "canonical_id": "finding-grace-essay-32",
+      "order": 32
+    },
+    {
+      "canonical_id": "finding-grace-essay-33",
+      "order": 33
+    },
+    {
+      "canonical_id": "finding-grace-essay-34",
+      "order": 34
+    },
+    {
+      "canonical_id": "finding-grace-essay-35",
+      "order": 35
+    },
+    {
+      "canonical_id": "finding-grace-essay-36",
+      "order": 36
+    },
+    {
+      "canonical_id": "finding-grace-essay-37",
+      "order": 37
+    },
+    {
+      "canonical_id": "finding-grace-essay-38",
+      "order": 38
+    },
+    {
+      "canonical_id": "finding-grace-essay-39",
+      "order": 39
+    },
+    {
+      "canonical_id": "finding-grace-essay-40",
+      "order": 40
+    },
+    {
+      "canonical_id": "finding-grace-essay-41",
+      "order": 41
+    },
+    {
+      "canonical_id": "finding-grace-essay-42",
+      "order": 42
+    },
+    {
+      "canonical_id": "finding-grace-essay-43",
+      "order": 43
+    },
+    {
+      "canonical_id": "finding-grace-essay-44",
+      "order": 44
+    },
+    {
+      "canonical_id": "finding-grace-essay-45",
+      "order": 45
+    },
+    {
+      "canonical_id": "finding-grace-essay-46",
+      "order": 46
+    },
+    {
+      "canonical_id": "finding-grace-essay-47",
+      "order": 47
+    },
+    {
+      "canonical_id": "finding-grace-essay-48",
+      "order": 48
+    },
+    {
+      "canonical_id": "finding-grace-essay-49",
+      "order": 49
+    },
+    {
+      "canonical_id": "finding-grace-essay-50",
+      "order": 50
+    },
+    {
+      "canonical_id": "finding-grace-essay-51",
+      "order": 51
+    },
+    {
+      "canonical_id": "finding-grace-essay-52",
+      "order": 52
+    },
+    {
+      "canonical_id": "finding-grace-essay-53",
+      "order": 53
+    }
+  ]
+}
