@@ -85,6 +85,21 @@ for (const relative of ["404.html", "fiction.html", "en/fiction.html", "robots.t
   if (!fs.existsSync(path.join(output, relative))) fail(`missing ${relative}`);
 }
 
+const sermonFeed = JSON.parse(fs.readFileSync(path.join(output, "community/sunday/sermons.json"), "utf8"));
+if (sermonFeed.version !== 1 || !Array.isArray(sermonFeed.sermons) || !sermonFeed.sermons.length || sermonFeed.sermons.length > 100) fail("invalid church sermon feed envelope");
+const sermonIds = new Set();
+let lastSermonDate = "9999-12-31";
+for (const record of sermonFeed.sermons) {
+  if (!record.id || sermonIds.has(record.id) || !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || record.date > lastSermonDate) fail("duplicate or unsorted church sermon");
+  sermonIds.add(record.id);
+  lastSermonDate = record.date;
+  for (const [field, locale] of [["urlZh", ""], ["urlEn", "/en"]]) {
+    if (field === "urlEn" && record[field] === null) continue;
+    const url = new URL(record[field]);
+    if (url.origin !== "https://paulzhang.org" || url.search || url.hash || !url.pathname.startsWith(locale + "/library/") || !resolvesPublicPath(url.pathname)) fail(`invalid public sermon URL in ${field} for ${record.id}`);
+  }
+}
+
 const registry = JSON.parse(fs.readFileSync(path.join(root, "config/fiction/intake/canonical-registry/registry.json"), "utf8"));
 if (registry.works.length !== 12) fail(`expected 12 fiction works, found ${registry.works.length}`);
 for (const work of registry.works) {
