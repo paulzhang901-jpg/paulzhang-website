@@ -14,6 +14,8 @@ import { seriesEpisodes, seriesLocales, seriesRoute } from "@/lib/content/one-ph
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const gameLanguages = {"zh-CN": new URL("/library/games", siteUrl).href, "en-US": new URL("/en/library/games", siteUrl).href};
+  const gameEntries = Object.values(gameLanguages).map(url => ({url, alternates: {languages: gameLanguages}}));
   const routeEntries = routes.flatMap((route) => (["zh-CN", "en-US"] as const).map((locale) => ({
     url: new URL(localizedPath(route.id, locale), siteUrl).toString(),
     alternates: {languages: {
@@ -33,5 +35,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const videoEntries = (["zh-CN", "en-US"] as const).flatMap(locale => getPublishedVideos(contentRepository, locale).flatMap(video => video.detail ? [{url: new URL(video.detail, siteUrl).toString()}] : []));
   const seriesEntries = [undefined, ...seriesEpisodes.map(({episode}) => episode)]
     .flatMap(episode => seriesLocales.map(locale => ({url: new URL(seriesRoute(locale, episode), siteUrl).toString()})));
-  return [...new Map([...seriesEntries, ...videoEntries, ...routeEntries, ...journeyEntries, ...workEntries, ...fictionEntries, ...contentEntries].map((entry) => [entry.url, entry])).values()];
+  return [...new Map([...gameEntries, ...seriesEntries, ...videoEntries, ...routeEntries, ...journeyEntries, ...workEntries, ...fictionEntries, ...contentEntries].map((entry) => [entry.url, entry])).values()];
 }

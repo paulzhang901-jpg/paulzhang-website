@@ -51,3 +51,5 @@ Approved Standalone Videos (ADR-0037 amendment) extend the existing Video Librar
 ADR-0037 also permits approved standalone `reading-notes` videos on the existing localized `/videos/[slug]` detail route, with the same registry, player and all existing release gates.
 
 [ADR-0046](../adr/0046-one-phrase-one-story-001.md) adds the One Phrase, One Story series and Episode 001 below the Chinese Video Library, with bilingual series and episode copy on those pages.
+
+[ADR-0047](../adr/0047-library-learning-games.md) adds the Learning Games collection at `/library/games` and `/en/library/games`. Both link to the same Chinese-guided English exercise at `/library/games/ea`. These are Library resources, outside the article taxonomy.
