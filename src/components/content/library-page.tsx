@@ -1,4 +1,4 @@
-import { GamesLink } from "@/components/content/learning-games";
+import { GamesLink, BibleEnglishAdventureIntro } from "@/components/content/learning-games";
 import { FindingGraceCard } from "@/components/content/finding-grace";
 import { FaithThatWorksCard } from "@/components/content/faith-that-works";
 import Link from "next/link";
@@ -111,6 +111,7 @@ export async function LibraryPage({locale, repository}: {locale: ContentLanguage
         <ReadingContainer className="mx-0 px-0">
           <SectionHeading eyebrow={copy.eyebrow} title={copy.title}><p>{copy.introduction}</p></SectionHeading>
           <GamesLink locale={locale} />
+          <BibleEnglishAdventureIntro locale={locale} compact />
           {items.length ? <p className="text-sm text-muted-foreground">{items.length} {items.length === 1 ? copy.resourceSingular : copy.resource}</p> : null}
         </ReadingContainer>
       </Container>
