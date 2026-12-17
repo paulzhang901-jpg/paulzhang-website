@@ -1,0 +1,10 @@
+{
+  "edition": "World English Bible Classic (American English, WEB/WEBUS)",
+  "publisherId": "eng-web",
+  "url": "https://ebible.org/Scriptures/eng-web_vpl.zip",
+  "license": "Public Domain",
+  "licenseUrl": "https://ebible.org/find/show.php?id=eng-web",
+  "archiveSha256": "7101ebad4b893aefb965fcb7f067cc6a93f6d6a54cfb9e71e6e6854a3ac74773",
+  "textUnmodified": true,
+  "fetched": "2026-12-17"
+}

@@ -227,6 +227,7 @@
     {"path": "/library/games", "domain": "content", "release": "v1"},
     {"path": "/library/games/ea", "domain": "content", "release": "v1"},
     {"path": "/library/games/bible", "domain": "content", "release": "v1"},
+    {"path": "/library/games/john", "domain": "content", "release": "v1"},
     {"path": "/videos/[slug]", "domain": "content", "release": "v1"},
     {
       "path": "/fiction/[slug]",
