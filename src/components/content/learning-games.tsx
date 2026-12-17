@@ -40,6 +40,31 @@ const games = [{
   },
 }];
 
+export function BibleEnglishAdventureIntro({locale, compact = false}: {locale: Locale; compact?: boolean}) {
+  const zh = locale === "zh-CN";
+  const title = zh ? "圣经伴你学英语 · Bible English Adventure" : "Bible English Adventure — Learning Through the Gospel of John";
+  const description = zh
+    ? "从一个词、一组意思，到一句能够说出口的英语。跟着《约翰福音》第一章和第二章，在理解中学习，在练习中成长。"
+    : "Move from a word to a thought group, then to a sentence you can say with confidence. Learn through understanding and practice with John chapters 1 and 2.";
+  return <section id="bible-english-adventure" aria-labelledby="bible-english-adventure-title" className="mt-8 rounded-2xl border bg-surface p-6 sm:p-8">
+    <p className="text-sm font-semibold text-primary">{zh ? "圣经学习 · 英语提升 · 生命成长" : "Bible Study · English Learning · Spiritual Growth"}</p>
+    <h2 id="bible-english-adventure-title" className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">{title}</h2>
+    <p className="mt-4 leading-7">{description}</p>
+    <p className="mt-4 font-medium">{zh ? "第一章 51 关 ＋ 第二章 25 关 · 共 76 关、608 项互动挑战" : "51 lessons in John 1 + 25 in John 2 · 76 lessons and 608 interactive challenges"}</p>
+    {!compact ? <>
+      <ul className="mt-5 list-disc space-y-2 pl-5 leading-7">
+        <li>{zh ? "学习核心词汇、发音和日常例句。" : "Explore key vocabulary, pronunciation, and everyday examples."}</li>
+        <li>{zh ? "排列意群、重建句子，理解英语的表达顺序。" : "Arrange thought groups and rebuild sentences to understand English word order."}</li>
+        <li>{zh ? "结合语法、词组搭配与口语练习，学习实际表达。" : "Practice grammar, useful expressions, and everyday communication."}</li>
+        <li>{zh ? "理解经文背景，思考生命应用；积分只记录学习进度。" : "Explore biblical context and reflect on practical application. Points record learning progress only."}</li>
+      </ul>
+      <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "由张崇助牧师编写的现有教材改编，保留中文引导与英语学习内容。界面适配手机、平板和电脑；个人学习进度保存在当前浏览器，不上传个人练习录音。" : "Adapted from Rev. Paul Zhang’s existing textbook, with Chinese guidance and English learning activities. The interface is designed for phones, tablets, and computers. Personal progress stays in the current browser, and practice recordings are not uploaded."}</p>
+    </> : null}
+    <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "本页先开放游戏介绍。在线体验和下载将另行提供。" : "The game introduction is available now. Online play and downloads will be offered separately."}</p>
+    {compact ? <Link href={`${zh ? "" : "/en"}/library/games#bible-english-adventure` as Route} className="mt-5 inline-flex min-h-12 items-center rounded-lg border px-5 font-medium text-primary hover:underline">{zh ? "了解这款学习游戏 →" : "Explore this learning game →"}</Link> : null}
+  </section>;
+}
+
 export function gamesMetadata(locale: Locale) {
   const base = metadataForCollectionRoute("library", "games", locale);
   const zh = locale === "zh-CN";
@@ -62,6 +87,7 @@ export function LearningGames({locale}: {locale: Locale}) {
     <Link href={(zh ? "/library" : "/en/library") as Route} className="text-sm text-primary underline">{zh ? "← 返回真理资料库" : "← Back to the Library"}</Link>
     <h1 className="mt-6 font-serif text-4xl sm:text-5xl">{zh ? "学习游戏" : "Learning Games"}</h1>
     <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{zh ? "选一款游戏，听一句，跟读一句。答错的内容会存入错题本，随时可以再练。" : "Choose a game, listen and repeat. Missed questions are saved on this device for another try."}</p>
+    <BibleEnglishAdventureIntro locale={locale} />
     {games.map(game => {
       const copy = zh ? game.zh : game.en;
       return <article key={game.slug} className="mt-8 grid overflow-hidden rounded-2xl border bg-surface lg:grid-cols-2">
