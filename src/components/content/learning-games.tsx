@@ -21,13 +21,30 @@ const games = [{
     detail: "32 weeks · 192 stops · Chinese instructions with spoken English",
     note: "Unofficial exercises for tax year 2025. Check the rules for the applicable year before filing.",
   },
+}, {
+  slug: "bible",
+  image: "/library/games/bible-cover.svg",
+  zh: {
+    title: "圣经大冒险",
+    label: "圣经英语 · 家庭与青少年",
+    description: "马太福音有没有说来了几位博士？从圣诞故事启航，听英文、拼问句，再翻开圣经找答案。也可以选感恩节或夏令营主题，邀请朋友分队抢答。",
+    detail: "圣经 66 卷 · 100 题 · 英语朗读与中文解析",
+    note: "家庭模式可随时复习。团体活动由主持人用一台电脑投影，支持 2–6 队抢答、计分和打印奖状。",
+  },
+  en: {
+    title: "Bible Voyage",
+    label: "Bible English · Families and youth",
+    description: "Does Matthew say how many wise men came? Listen in English, rebuild the question and check the passage together. Choose a Christmas, Thanksgiving or summer camp round for your group.",
+    detail: "66 books · 100 questions · English audio and Chinese explanations",
+    note: "Practice at home or host a quiz for 2–6 teams on one shared screen. Keep score and print a certificate.",
+  },
 }];
 
 export function gamesMetadata(locale: Locale) {
   const base = metadataForCollectionRoute("library", "games", locale);
   const zh = locale === "zh-CN";
   const title = zh ? "学习游戏" : "Learning Games";
-  const description = zh ? "用听辨、拼句和案例练习英语，从云海税务探险开始。" : "Practice English with listening games, sentence puzzles and everyday cases.";
+  const description = zh ? "在圣经大冒险和云海税务探险中练听力、拼问句，也可以分队挑战圣经知识。" : "Practice English with Bible Voyage and Tax Adventure in the Clouds.";
   return {...base, title, description, openGraph: {title, description, locale}};
 }
 
@@ -49,7 +66,7 @@ export function LearningGames({locale}: {locale: Locale}) {
       const copy = zh ? game.zh : game.en;
       return <article key={game.slug} className="mt-8 grid overflow-hidden rounded-2xl border bg-surface lg:grid-cols-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={game.image} alt="" width="1000" height="394" className="h-full w-full bg-muted object-cover object-left" />
+        <img src={game.image} alt="" width="1000" height="394" className={`h-full w-full bg-muted object-cover ${game.slug === "bible" ? "object-right" : "object-left"}`} />
         <div className="p-6 sm:p-9">
           <p className="text-sm font-semibold text-primary">{copy.label}</p>
           <h2 className="mt-3 font-serif text-3xl">{copy.title}</h2>
@@ -60,6 +77,6 @@ export function LearningGames({locale}: {locale: Locale}) {
         </div>
       </article>;
     })}
-    <p className="mt-6 max-w-3xl text-sm leading-7 text-muted-foreground">{zh ? "手机、平板和电脑都能直接玩，无需注册。听不到声音时，请点「再听」。进度只保存在当前浏览器，换设备前可在「语音与存档」导出进度。" : "Play on a phone, tablet or computer without signing in. Tap 再听 to replay audio. Progress stays in this browser. Export it from 语音与存档 before switching devices."}</p>
+    <p className="mt-6 max-w-3xl text-sm leading-7 text-muted-foreground">{zh ? "手机、平板和电脑都能直接玩，无需注册。请保持联网，点击播放按钮听英语。个人进度只保存在当前浏览器。税务游戏支持手动导出进度，圣经分队赛的积分仅本场有效。" : "Play on a phone, tablet or computer without signing in. Stay online for audio. Personal progress stays in this browser. The tax game supports manual exports. Bible Voyage team scores last for one session."}</p>
   </Container>;
 }

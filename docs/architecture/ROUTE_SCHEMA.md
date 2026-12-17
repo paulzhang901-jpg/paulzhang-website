@@ -31,4 +31,4 @@ Proposed temporary, unlinked diagnostic utility /internal/audio-diagnostics is d
 
 Video detail routes `/videos/[slug]` and `/en/videos/[slug]` reference the same canonical article and media identity; no article body copy. See [ADR-0035](../adr/0035-faith-multimedia-local-preparation.md).
 
-[ADR-0047](../adr/0047-library-learning-games.md) adds the Learning Games collection at `/library/games` and `/en/library/games`. Both link to the same Chinese-guided English exercise at `/library/games/ea`. These are Library resources, outside the article taxonomy.
+[ADR-0047](../adr/0047-library-learning-games.md) adds the Learning Games collection at `/library/games` and `/en/library/games`. Both link to the shared exercises at `/library/games/ea` and `/library/games/bible`. These are Library resources, outside the article taxonomy.

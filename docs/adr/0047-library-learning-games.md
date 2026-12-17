@@ -13,3 +13,7 @@ Keep exercise content, on-demand same-origin audio and the player under public/l
 ## Acceptance and release
 
 Scope includes these public assets, localized listing pages, Home and Library links, sitemap, route records, tests and documentation. Check both locales, responsive navigation, audio, local progress, review, and static export. Use the existing protected PR and main-only deployment. Revert the scoped change to withdraw the release.
+
+## Bible Voyage · 2026-12-17
+
+V1 architecture-compliant Library addition requested by the owner. Both catalogue locales link to the same bilingual Bible practice at /library/games/bible. Review covers the 66-book order, scripture references, clearly identified teaching paraphrases, 100 questions and on-demand local audio. Host mode is a single-screen activity for 2–6 teams. Keep names and scores in page memory only, without remote input or participant accounts. Practice progress uses a separate browser key. Do not publish source documents, host notes or local play history. Verify both entries, team lockout, scoring, timeout, review, audio, mobile layout and print before release. Existing publication gates apply.
