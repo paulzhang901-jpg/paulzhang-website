@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="canonical" href="https://paulzhang.org/library/games/ea"><title>云海税务探险 · Paul EA Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f5e9;color:#143847;font:16px/1.55 system-ui,"PingFang SC",sans-serif}main,header,footer{max-width:1100px;margin:auto;padding:16px 24px}header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{min-height:82px}b,strong,h1,h2{font-weight:800}h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(24px,3vw,34px)}small,footer,.dim{font-size:14px;color:#536972}.push{margin-right:auto}button,select,input{font:inherit;color:inherit;padding:10px 15px;border:1px solid #d6dacc;background:#fffef8;border-radius:14px;cursor:pointer;font-weight:650;max-width:100%}button:hover{transform:translateY(-2px);border-color:#2b867d}button:active{transform:translateY(1px)}.cta,.active{background:#12645e;color:white;border-color:#12645e;box-shadow:0 4px #094641}.cta{padding:13px 26px;font-size:18px}.sound{color:#146660;padding:5px 10px;border-color:#bfdcd2;background:#effaf5;font-size:15px}.brand{font:bold 21px Georgia;cursor:pointer}.tag{font-size:13px;font-weight:800;letter-spacing:1.5px;color:#a45124}.panel,article{padding:24px;border:1px solid #e3dcc7;border-radius:24px;background:#fffef9;box-shadow:0 5px #eee6d1;margin:12px 0}.scene{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 5px #d3cba9;background:#89d6e0}.scene svg{width:100%;display:block}.node{position:absolute;transform:translate(-50%,-50%);width:6%;aspect-ratio:1;background:#fffae1;border-radius:50%;padding:0;border:4px solid #71402d;box-shadow:0 5px #703e2a;font-size:clamp(14px,2vw,26px);color:#724129}.node:hover{transform:translate(-50%,-55%) scale(1.08)}.current{background:#ffd355;outline:4px solid #fff9d6;animation:pulse 2s infinite}.done{background:#14675c;color:white;border-color:white}.float{animation:bob 3s ease-in-out infinite alternate}.drift{animation:drift 20s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(75px)}}@keyframes bob{to{transform:translateY(-11px)}}@keyframes pulse{50%{outline-offset:6px}}@keyframes drop{from{opacity:0;transform:translateY(8px)}}article{animation:drop .26s ease-out}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}.grid button{text-align:left}progress{width:100%;accent-color:#148175;height:13px}.big{font-size:clamp(23px,3vw,34px);line-height:1.3;font-weight:750;margin:15px 0}.choice{display:flex;gap:8px;margin:10px 0}.choice button:first-child{flex:1;text-align:left;padding:14px 18px;font-size:18px}.good,.bad{padding:18px;border-radius:15px;background:#ddf3e1;margin:15px 0;white-space:pre-line}.bad{background:#ffebd7}.token{padding:9px 12px}.line{min-height:75px;background:#f5f2e6;padding:14px;border-radius:14px;margin:14px 0}.book{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;user-select:text}.book div:hover{background:#fff1bf}.book div{cursor:pointer;border-bottom:1px solid #eee9dc}.book div:before{content:'▷ ';color:#148175}footer{padding-bottom:35px}a{color:#146660}button:disabled{opacity:.5;cursor:default}.coin{position:fixed;pointer-events:none;top:-40px;animation:fall 2s both;color:#eea71c;font-size:32px}@keyframes fall{to{transform:translateY(105vh) rotate(510deg)}}#msg{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#153845;color:white;border-radius:16px;padding:12px 24px;z-index:3}#msg:empty{display:none}
+@media(max-width:650px){header,main,footer{padding:10px 12px}header{gap:6px}button,select{padding:8px 10px;font-size:14px}.brand{font-size:17px}.panel,article{padding:15px}.node{width:9%;border-width:2px}.scene{border-radius:15px}.cta{width:100%}.choice button:first-child{font-size:16px}.row{gap:7px}.scene svg{height:210px}.current{outline-width:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.flying{margin-top:14px;box-shadow:none}.flying svg{height:clamp(95px,14vw,165px)}.flying .float{animation:glide .8s ease-out,bob 2s .8s ease-in-out infinite alternate}@keyframes glide{from{transform:translate(var(--dx),8px)}}.currentWeek{background:#def3e9;border-color:#146660}
+</style><header id="head"></header><main id="app"></main><footer id="foot"></footer><div id="msg" role=status></div>
+<script src="/library/games/course.js"></script>
+<script>
+const key='paul-ea-sky-v1', $=s=>document.getElementById(s),esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let S={n:0,passed:{},miss:{},rate:.9,auto:true},memory=false
+try{const state=JSON.parse(localStorage.getItem(key)||'{}');if(Number.isInteger(state.n)&&state.n>=0&&state.n<192&&state.passed&&state.miss)Object.assign(S,state)}catch{memory=true}
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{memory=true;toast('浏览器无法保存，请导出进度')}}
+let timer,player,run=0,syn=window.speechSynthesis
+function toast(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',4000)}
+function stop(){run++;player?.pause();syn?.cancel()}
+let pinnedVoice=null
+function englishVoice(){
+ const voices=(syn?.getVoices()||[]).filter(v=>/^en[-_]/i.test(v.lang))
+ const chosen=voices.find(v=>v.name===S.voice)
+ if(chosen)return chosen
+ if(pinnedVoice)return pinnedVoice
+ const us=voices.filter(v=>/^en[-_]US$/i.test(v.lang))
+ pinnedVoice=us.find(v=>/^Samantha( |$)/i.test(v.name)&&v.localService)
+  ||us.find(v=>/^Samantha( |$)/i.test(v.name))
+  ||us.find(v=>/^(Ava|Allison|Susan|Zoe|Alex|Tom|Evan|Karen|Google US English|Microsoft (Aria|Jenny|Zira))\b/i.test(v.name))
+  ||us.find(v=>v.default)||voices.find(v=>v.default)||null
+ return pinnedVoice
+}
+function say(t,rate=S.rate){stop();let r=run
+ if(!t)return
+ if(!S.voice&&Object.hasOwn(A,t)){player=new Audio(A[t]);player.playbackRate=rate;player.play().catch(()=>{if(r===run)talk(t)});return}
+ talk(t)
+ function talk(t){if(!syn)return toast('此浏览器没有英语语音，请用 Safari 或 Chrome')
+ let chunks=t.match(/[^。！？\n]{1,165}(?:\s|$)|[^。！？\n]{1,165}/g)?.filter(x=>/[a-z]/i.test(x))||[]
+ function read(){if(r!==run||!chunks.length)return;let u=new SpeechSynthesisUtterance(chunks.shift().replace(/[\u3400-\u9fff]+/g,' ').replace(/\b(IRS|AGI|EA|SSN|ITIN|EIN|SECA|FICA|PTIN|SSA)\b/g,m=>['FICA','SECA'].includes(m)?m:m.split('').join(' ')));u.lang='en-US';u.rate=rate;let voice=englishVoice();if(voice){u.voice=voice;u.lang=voice.lang}u.onend=read;u.onerror=e=>{if(r===run)toast('朗读不可用，请检查设备英语语音或更换浏览器')};syn.speak(u)}read()}}
+syn?.getVoices()
+let sounds=[],audio=(t,label='▶',rate='S.rate')=>/<[a-z]|[a-z]/i.test(t)?`<button class=sound title="朗读英文" onclick="say(sounds[${sounds.push(t)-1}],${rate})">${label}</button>`:''
+const speak=t=>esc(t)+' '+audio(t),btn=(v,f,c='')=>`<button class="${c}" onclick="${f}">${v}</button>`,pad=n=>String(n).padStart(2,'0'),week=()=>Math.floor(S.n/6),area=()=>Math.floor(week()/8),names=['启航港','翡翠群岛','金枫峡谷','极光之巅'],count=()=>Object.keys(S.passed).length
+function show(h){stop();$('head').innerHTML=`<a href="${location.search==='?en'?'/en':''}/library/games">← 游戏区</a><div class="brand push" onclick="home()">🧭 Paul EA Academy</div>${audio('Paul EA Academy')} <b>⭐ ${count()} / 192</b> ${btn('航线','home()')}${btn('错题 '+Object.keys(S.miss).length,'review()')}${btn('词汇检索','book()')}${btn('语音与存档','settings()')}`
+$('app').innerHTML=h
+$('foot').innerHTML=`<span class=push>教材基准为 2025 纳税年度 · 非官方练习 · 实务及应考请核对适用年度</span>${memory?'仅本次有效，请导出进度':'进度保存在本浏览器'}`
+scrollTo(0,0)}
+const points=[[95,302],[255,221],[410,280],[580,202],[730,260],[903,177]]
+function scene(fly=false){let k=area(),m=S.n%6,[x,y]=points[m],sky=['#64c6ef','#69d7cc','#eba078','#555693'][k],grass=['#7eca75','#49b99b','#e6a247','#a7d4de'][k]
+if(fly){x=86+pos*824/Math.max(1,queue.length-1);y=183}
+return `<div class="scene ${fly?'flying':''}"><svg viewBox="${fly?'0 0 1000 164':'0 0 1000 394'}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="#ffefb7"/></linearGradient><linearGradient id="sea" x2=".2" y2="1"><stop stop-color="#70d6d2"/><stop offset="1" stop-color="#248ba7"/></linearGradient>
+<g id="cloud" fill="#fffaf0"><path d="M0 38Q0 15 29 19C38 -10 82 -6 85 18Q115 11 125 38Z"/></g>
+<g id="tree"><path d="M0 0V-27" stroke="#704831" stroke-width="6"/><path d="M-14 -9L-6 -24H-11L0 -49L12 -24H7L16 -9Z" fill="#19665e"/><path d="M0 -49V-9H-14L-6 -24H-11Z" fill="#329074"/></g>
+<g id="isle"><ellipse rx="106" ry="38" cy="25" fill="#dbfbe9"/><path d="M-98 1L-80 37L-38 50L40 49L89 32L98 2Z" fill="#ae7048"/><path d="M-63 30L-55 44L-31 48L-34 33M46 30L42 47L69 39L77 25" fill="#82523d"/><ellipse rx="99" ry="35" fill="#ffde91"/><ellipse rx="95" ry="32" cy="-6" fill="${grass}"/><use href="#tree" x="-60" y="-13"/><use href="#tree" x="-39" y="-21" transform="scale(.76)"/><circle cx="54" cy="-5" r="6" fill="#ffe58c"/></g></defs>
+<rect width="1000" height="394" fill="url(#sky)"/><circle cx="782" cy="84" r="54" fill="#fff7bd" opacity=".4"/><circle cx="782" cy="84" r="42" fill="#fff4be"/>
+<g class="drift" opacity=".83"><use href="#cloud" x="42" y="35"/><use href="#cloud" x="353" y="67"/><use href="#cloud" x="818" y="26"/></g>
+<path d="M0 155L125 81L196 151L322 62L423 153L492 111L600 163L675 95L752 161L945 72L1000 130V211H0" fill="#72a5a6"/><path d="M256 109L322 62L381 115L339 99L323 112L300 95ZM90 102L125 81L160 115L120 99Z" fill="#fff7dc"/>
+<path d="M0 132Q127 188 203 156T420 165T630 153T840 154T1000 140V220H0" fill="#428b82"/>
+<path d="M0 175H1000V394H0Z" fill="url(#sea)"/>
+${Array.from({length:85},(_,i)=>`<rect x="${i*173%1000}" y="${182+i*53%212}" rx="3" width="${10+i%6*7}" height="3" fill="#cef7e9" opacity=".55"/>`).join('')}
+${points.map(([a,b],i)=>`<g transform="translate(${a} ${b+12})"><use href="#isle"/>${i===5?'<path d="M23 -20L32 -97H53L64 -20" fill="#fff4df"/><path d="M28 -65H58L61 -47H26ZM25 -95V-115H60V-95Z" fill="#d35432"/><path d="M19 -115L42 -136L67 -115Z" fill="#203f51"/><path d="M31 -110H54V-98H31Z" fill="#ffe477"/>':'<path d="M28 -8V-37H63V-8" fill="#fff1c3"/><path d="M21 -35L45 -57L70 -35Z" fill="#bd5035"/><path d="M39 -8V-26H50V-8Z" fill="#623d30"/>'}</g>`).join('')}
+<path d="M95 302Q155 227 255 221T410 280Q504 265 580 202Q668 190 730 260Q831 251 903 177" fill="none" stroke="#fff6d6" stroke-width="6" stroke-dasharray="6 14" stroke-linecap="round"/>
+<g style="--dx:${fly&&pos?-92:0}px" transform="translate(${x} ${y-46})"><g class="float" stroke="#633826" stroke-width="3"><path d="M-30 -15L-41 -65L-12 -52Q0 -57 13 -52L40 -65L31 -15Z" fill="#ed7a31"/><path d="M-32 -34Q-18 -37 0 -21Q18 -37 32 -34L25 -10H-25Z" fill="#fff2cd" stroke="none"/><path d="M-35 -46Q0 -70 35 -46" stroke="#633826" stroke-width="8"/><g fill="#7ad5dd" stroke-width="5"><circle cx="-16" cy="-50" r="11"/><circle cx="16" cy="-50" r="11"/></g><path d="M-15 -33V-28M15 -33V-28M-2 -21H2" stroke-width="5" stroke-linecap="round"/><path d="M-62 -13L58 -28Q66 -4 15 1L-45 -1Z" fill="#f9b329"/><path d="M-62 -13L-72 -33L-54 -32L-42 -15M-3 -14L-22 5H12L24 -17Z" fill="#e05a32"/><path d="M64 -39V-9" stroke-width="6" stroke-linecap="round"/></g></g></svg>${fly?"":points.map(([a,b],i)=>btn(S.passed[week()*6+i]?'★':i+1,'selectStage('+i+')','node '+(m===i?'current ':'' )+(S.passed[week()*6+i]?'done':'')).replace('<button',`<button aria-label="第 ${i+1} 关" style="left:${a/10}%;top:${b/3.94}%"`)).join('')}</div>`}
+function home(){sounds=[];let w=week(),a=C[w],t=S.n%6*5
+show(`<div class=row><div class=push><div class=tag>云海税务探险　/　${names[area()]}　·　第 ${w+1} 周</div><h1>${esc(a[1])}</h1>${speak(a[0])}</div>${btn('全部 32 周　⌄','atlas()')}</div><div style="height:15px"></div>${scene()}<section class="panel row"><div class=push><div class=tag>第 ${S.n%6+1} 关　·　${S.passed[S.n]?'已抵达':'飞行任务'}</div><h2>${speak(a[4][t][0])}　${esc(a[4][t][2])}</h2><small>跟着小狐飞行员，听辨 5 个词、拼 1 句话、解 3 道税务题。</small></div>${btn('本周词卡','cards()')}${btn(S.resume?.n===S.n&&S.resume.pos?'继续闯关 ↗':S.passed[S.n]?'再玩一次 ↗':'开始闯关 ↗','start()','cta')}</section><div class=row>${btn('上一个航点','go('+Math.max(0,S.n-1)+')')}${btn('下一个航点','go('+Math.min(191,S.n+1)+')')}<span class=push></span>${btn('本章练习解析','answers()')}</div>`)}
+function go(n){S.n=n;save();home()}
+function selectStage(i){go(week()*6+i)}
+function atlas(){show('<h1>飞行地图</h1>每一周有六关，任选起点。'+names.map((name,j)=>`<h2>${name}</h2><div class=grid>`+C.slice(j*8,j*8+8).map((a,i)=>{let n=(8*j+i)*6,r=points.filter((_,l)=>S.passed[n+l]).length;return btn(`<small>第 ${n/6+1} 周　·　${r}/6</small><br>${esc(a[1])}<progress max=6 value=${r}></progress>`,`go(${n+Math.max(0,points.findIndex((_,l)=>!S.passed[n+l]))})`,week()===n/6?'currentWeek':'')}).join('')+'</div>').join(''))}
+const hints=['所得税是税的一种。','我们准备一份联邦所得税申报表。','州所得税需要单独核查。','美国国税局发布 1040 表。','纳税人核对申报表。']
+function hint(v){let i=C[0][4].indexOf(v);return hints[i]?'<p>'+hints[i]+'</p>':''}
+function card(v){return `<div class=big>${speak(v[0])}</div><b>${esc(v[2])}</b>　<small>${esc(v[1])} ${audio(v[0],'慢读',.68)}</small><p>${speak(v[3])}</p><div>${speak(v[4])}</div>${hint(v)}`}
+function cards(){show(`<div class=row><h2 class=push>第 ${week()+1} 周 · 听读词卡</h2>${btn('开始闯关','start()','cta')}</div><p>先听单词，读中文，再跟读例句。可在语音设置中调速。</p><div class=grid>${C[week()][4].map(v=>'<article>'+card(v)+'</article>').join('')}</div>`)}
+let queue,pos,item,v,correct,opts,spoken,used,words,wrong,reviewing,missed,locked
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function route(n){let w=Math.floor(n/6),i=n%6;return [0,1,2,3,4].map(l=>[w,'v',i*5+l]).concat([[w,'s',i*5+1]], [0,1,2].map(l=>[w,'q',i*3+l]))}
+function start(){reviewing=false;queue=route(S.n);pos=S.resume?.n===S.n?S.resume.pos:0;missed=pos?S.resume.missed:0;ask()}
+function review(){let all=Object.keys(S.miss);if(!all.length)return show('<article><h2>错题本是空的</h2>答错的词、拼句和税务题会自动收在这里。复习时独立答对即可移除。<p>'+btn('回到航线','home()')+'</p></article>')
+reviewing=true;queue=shuffle(all).slice(0,9).map(k=>{let [w,t,i]=k.split(',');return [+w,t,+i]});pos=0;missed=0;ask()}
+function ask(){sounds=[];if(!reviewing){S.resume={n:S.n,pos,missed};save()}item=queue[pos];let [w,t,i]=item,a=C[w];wrong=false;locked=false;v=a[t==='q'?5:4][i];let h=`<div class=row><b class=push>🦊　${reviewing?'错题复飞':'第 '+(w+1)+' 周 · 第 '+(S.n%6+1)+' 关'}　${pos+1} / ${queue.length}</b>${btn(S.auto?'自动朗读 ✓':'自动朗读 关',"S.auto=!S.auto;save();this.textContent=S.auto?'自动朗读 ✓':'自动朗读 关';if(S.auto)say(spoken);else stop()")}</div>${scene(true)}<progress value="${pos}" max="${queue.length}"></progress><article><div class=tag>${{v:'电台听辨',s:'修复电报',q:'税务档案'}[t]}　·　第 ${w+1} 周</div>`
+ spoken=t==='s'?v[4]:v[0]
+ let play=audio(spoken,'▶ 再听')+' '+audio(spoken,'慢读',.66)+' '+btn('停止','stop()','sound')
+ if(t==='s'){words=shuffle(spoken.split(/\s+/));used=[];h+=`<h2>听例句，把电报拼完整</h2>${play}　${btn('看原句','this.nextElementSibling.hidden=false','sound')}<p hidden>${esc(spoken)}</p><div class="line row" id=line></div><div class=row id=pool></div><p>点上面的词可撤回。<p>${btn('检查电报','check()','cta')}</p>`}
+ else{
+ if(t==='v'){let others=shuffle([...new Set(a[4].map(r=>r[2]))].filter(r=>r!==v[2])).slice(0,2);opts=shuffle([v[2],...others]);correct=opts.indexOf(v[2]);h+=`<h2>耳机里传来的是哪个词？</h2>${play} ${btn('显示英文','this.nextElementSibling.hidden=false','sound')}<div hidden class=big>${esc(spoken)}</div>`}
+ else{opts=v.slice(1,5);correct=v[5];h+=`<div class=big>${esc(v[0])}</div>${play} <small>第 ${w+1} 周 · 第 ${i+1} 题</small>`}
+ h+=opts.map((o,j)=>`<div class=choice>${btn(String.fromCharCode(65+j)+'　'+esc(o),'choose('+j+',this)')}${audio(o)}</div>`).join('')}
+ show(h+'<div id=feedback aria-live=polite></div></article>');if(t==='s')pieces();if(S.auto)say(spoken)}
+function pieces(){$('line').innerHTML=used.map((i,j)=>btn(esc(words[i]),'removePiece('+j+')','token')).join('')||'在下方依次点词…';$('pool').innerHTML=words.map((s,i)=>used.includes(i)?'':btn(esc(s),'addPiece('+i+')','token')).join('')}
+function addPiece(i){if(locked)return;used.push(i);pieces();if(S.auto)say(words[i])}
+function removePiece(j){if(!locked){used.splice(j,1);pieces()}}
+function check(){if(locked)return;if(used.length!==words.length)return toast('先把所有单词放上去');if(used.map(i=>words[i]).join(' ')===spoken)return success();let parts=spoken.split(/\s+/),k=used.findIndex((i,j)=>words[i]!==parts[j]);used=used.slice(0,k);pieces();fail('前 '+k+' 个词已保留。下一个词是 '+esc(parts[k])+'。再听一次。')}
+function choose(j,b){if(locked)return;if(j===correct){b.style.background='#bcf0d0';success()}else{b.disabled=true;b.style.background='#ffe1ce';fail(item[1]==='v'?'听听这个定义，再试一次。<br>'+speak(v[3]):'再看一次题干。可先读提示，再选一次。<details><summary>查看教材解析</summary>'+speak(v[6])+'</details>')}}
+function fail(s){if(!wrong)missed++;wrong=true;S.miss[item]=true;save();$('feedback').innerHTML='<div class=bad>'+s+'</div>'}
+function success(){locked=true;stop();if(reviewing&&!wrong)delete S.miss[item];save();let t=item[1],f=$('feedback');f.innerHTML=`<div class=good><b>${wrong?'修正成功 · 已加入错题本':'★ 一次答对！'}</b>${t==='v'?card(v):t==='s'?'<p>'+speak(spoken)+'</p>'+hint(v)+'请跟读一遍，试着用中文复述。':'<p>'+speak(opts[correct])+'</p>'+speak(v[6])}</div>${btn(pos===queue.length-1?'抵达终点 ★':'继续飞行 →','next()','cta')}`;if(S.auto)say(t==='v'?v[4]:t==='s'?spoken:opts[correct]);f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function next(){if(!locked)return;locked=false;if(++pos<queue.length)return ask();if(!reviewing){S.passed[S.n]=true;delete S.resume;}save()
+show(`<article style="text-align:center"><div style="font-size:65px">🏆</div><h1>${reviewing?'复飞完成':count()===192?'全部航线已完成！':'成功抵达第 '+(S.n%6+1)+' 站！'}</h1><p>首次答对 ${queue.length-missed} / ${queue.length}　·　错题本还有 ${Object.keys(S.miss).length} 项</p>${!reviewing&&S.n<191?btn('下一站 →','go('+(S.n+1)+')','cta'):btn('查看地图','atlas()','cta')} <p>${btn('错题复飞','review()')} ${btn('回到航线','home()')}</p></article>`);for(let i=0;i<24;i++){let e=document.createElement('span');e.className='coin';e.textContent='★';e.style.left=Math.random()*95+'%';e.style.animationDelay=Math.random()+'s';$('app').append(e);setTimeout(()=>e.remove(),3200)}}
+function answers(){
+ const w=week()
+ show('<h1>第 '+(w+1)+' 周 · 练习解析</h1>'+btn('返回航线','home()')+C[w][5].map((q,i)=>'<article><b>'+(i+1)+'. '+speak(q[0])+'</b><p>'+speak(q[1+q[5]])+'</p>'+speak(q[6])+'</article>').join(''))
+}
+function book(){
+ show('<h1>税务英语词汇检索</h1><input id="term" type="search" placeholder="输入中文或英文" aria-label="搜索词条" oninput="lookup()"><div id="results"></div>')
+ lookup()
+}
+function lookup(){
+ sounds=[]
+ const q=$('term').value.trim().toLowerCase()
+ const rows=C.flatMap((a,w)=>a[4].filter(v=>q?[v[0],v[2],v[3],v[4]].some(s=>s.toLowerCase().includes(q)):week()===w).map(v=>[w,v]))
+ $('results').innerHTML='<p>'+(q?'匹配 '+rows.length+' 条，最多显示前 60 条':'当前周词卡 · 输入关键词搜索全部 32 周')+'</p><div class="grid">'+rows.slice(0,60).map(([w,v])=>'<article>第 '+(w+1)+' 周'+card(v)+'</article>').join('')+'</div>'
+}
+function settings(){let voices=syn?.getVoices().filter(v=>v.lang.startsWith('en'))||[];show(`<article><h2>英语听读</h2><div class=row><select onchange="stop();S.voice=this.value;pinnedVoice=null;save()"><option value="">默认美音 · Samantha 优先</option>${voices.map(v=>`<option ${S.voice===v.name?'selected':''} value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select><select onchange="S.rate=+this.value;save()">${[.65,.8,.9,1,1.15].map(r=>`<option ${r===S.rate?'selected':''} value="${r}">${r} 倍速</option>`).join('')}</select>${btn('试听设备语音',"say('Please check the tax year before filing.')")}${btn('停止','stop()')}</div><p><label><input type=checkbox ${S.auto?'checked':''} onchange="S.auto=this.checked;save()"> 进题自动读，答对后跟读</label></p>默认使用第一章本站录音，涵盖单词、释义、例句、题干和选项。其余内容优先使用设备的 Samantha 美式英语。手动选定声音后，全部朗读统一使用所选设备语音，部分声音需要网络。若听不到，请安装系统英语语音或换用其他浏览器。<p>缩写、税表号码和金额的读法可能有误，请以文字为准。</p></article><article><h2>我的飞行记录</h2>换浏览器或移动文件前请导出进度。导入会替换当前记录。<p>${btn('导出进度','backup()')} <input type=file accept=".json" onchange="restore(this.files[0])"></p></article>`)}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='Paul-EA-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+async function restore(file){if(!file)return;try{let s=JSON.parse(await file.text()),valid=new Set(Array.from({length:192},(_,n)=>route(n).map(String)).flat());if(!Number.isInteger(s.n)||s.n<0||s.n>=192||!Object.keys(s.passed).every(k=>/^(0|[1-9]\d*)$/.test(k)&&+k<192)||!Object.keys(s.miss).every(k=>valid.has(k))||![.65,.8,.9,1,1.15].includes(s.rate))throw 0;if(confirm('用此存档替换当前进度？')){S={n:s.n,passed:Object.fromEntries(Object.keys(s.passed).map(k=>[k,true])),miss:Object.fromEntries(Object.keys(s.miss).map(k=>[k,true])),auto:!!s.auto,rate:s.rate,voice:String(s.voice||'')};save();home()}}catch{toast('无法读取这个存档')}}
+home()
+</script></html>
