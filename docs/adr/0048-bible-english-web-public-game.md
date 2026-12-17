@@ -1,0 +1,34 @@
+# ADR-0048 — Public Bible English Adventure (WEB edition)
+
+Status: Accepted by owner instruction, 2026-12-17
+Owner: Paul Zhang
+Classification: V1 bounded Library game extension, following ADR-0047
+
+## Decision before implementation
+
+Publish the existing eight-challenge learning engine, without redesign, at /library/games/john/. Both localized Library surfaces link directly to this one Chinese-guided English game. Use the existing static export / Cloudflare Pages path and main-only release gates (ADR-0021). The preferred root-level game address is not introduced because the existing Library games namespace already supplies the safer bounded route.
+
+The owner explicitly authorizes a legally reusable translation if NIV public permissions are unresolved. The public edition uses the exact World English Bible Classic American-English source (eng-web / WEBUS, eBible public domain) and the separately identified traditional Chinese Union Version source. Private NIV lessons and supplied NIV audio remain unchanged and excluded. Do not label changed source words as NIV or WEB; preserve cross-verse punctuation. Original educational examples and explanations are adapted to the public text, with new exercises marked teacher-review drafts. A future NIV option requires an independently recorded applicable permission, not a runtime mix.
+
+## Impact and privacy
+
+76 lessons (John1:1–51,2:1–25),608 functional challenges; no new account, cloud progress, generic analytics, spiritual scoring, paid API or backend. Local XP tracks exercise completion only. Use a separate WEB-edition browser storage namespace so NIV or other-game attempts are not silently reused.
+
+Approved Paul voice configuration may generate public-domain text narration; label it AI narration, not a real live reading. Whole-verse natural performances supply independently playable aligned thought groups. Cache same-origin audio on demand and support pitch-preserving playback rates and repeats; a clearly labelled system-voice fallback is allowed for public-domain text. Preserve approved visual layout and learning controls.
+
+Only /library/games/john/* receives a scoped replacement CSP permitting same-origin audio plus blob playback and a microphone=(self) permission. Global site microphone denial remains unchanged. A learner click precedes microphone permission; recordings stay in page memory, stop on navigation and are never uploaded. Detach earlier matching headers before setting narrower replacements per Cloudflare Pages documented behavior. No external connections or analytics in the standalone game.
+
+## Acceptance / release
+
+Validate76 exact source strings and all608 challenge answers; manually inspect adaptation exceptions (John1:18,34,39,42;2:6). Test full learning flows, replay, audio, thought groups, state persistence and mobile layout; retain teacher-review notices. Exclude private keys, raw MP3, teacher drafts and local progress. Follow PR→all blocking gates→main production deployment, then actually play the public HTTPS route and verify scoped headers. Build success alone is not release proof. Physical iPhone/Android audio behavior requires owner device review in addition to browser automation.
+
+## Sources
+
+https://ebible.org/find/show.php?id=eng-web
+https://ebible.org/cmn-cu89s/copyright.htm
+https://www.biblica.com/permissions/
+https://developers.cloudflare.com/pages/configuration/headers/
+
+## Audio transport detail
+
+Small immutable byte-range banks carry the already-verified MP3 clips verbatim. Each entry supplies byte offsets and its individual MP3 SHA256. The player checks the received bytes before creating a local audio/mpeg blob. HTTP206 is preferred; a bounded-bank HTTP200 fallback slices the requested original bytes. No isolated words are concatenated into Scripture sentences. Original individual source files remain in the author project; this is transport packing only.

@@ -32,3 +32,7 @@ Proposed temporary, unlinked diagnostic utility /internal/audio-diagnostics is d
 Video detail routes `/videos/[slug]` and `/en/videos/[slug]` reference the same canonical article and media identity; no article body copy. See [ADR-0035](../adr/0035-faith-multimedia-local-preparation.md).
 
 [ADR-0047](../adr/0047-library-learning-games.md) adds the Learning Games collection at `/library/games` and `/en/library/games`. Both link to the shared exercises at `/library/games/ea` and `/library/games/bible`. These are Library resources, outside the article taxonomy.
+
+## Bible English Adventure — ADR-0048
+
+The shared public-domain John1–2 player is a static Library game at `/library/games/john/`, linked by both discovery locales. It is not a new top-level product, content taxonomy or cloud-account surface. Its scoped recording policy is defined in ADR-0048.

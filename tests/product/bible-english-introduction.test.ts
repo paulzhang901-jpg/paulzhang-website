@@ -12,14 +12,14 @@ test("John game introduction is public discovery copy in both existing locales",
     assert.match(html, /id="bible-english-adventure"/);
     assert.match(html, /51/); assert.match(html, /25/);
     assert.doesNotMatch(html, /localhost|127\.0\.0\.1|\.zip|\.wav|\.mp3|NIV|download=|<script/);
-    assert.ok(html.includes(locale === "zh-CN" ? "在线体验和下载将另行提供" : "Online play and downloads will be offered separately"));
+    assert.ok(html.includes(locale === "zh-CN" ? "76关可直接学习" : "Play all 76 lessons"));
   }
 });
 
-test("Library intro links to the existing localized games page without publishing a player", () => {
+test("Library intro links to the existing localized games page links directly to the playable public-domain edition", () => {
   for (const locale of ["zh-CN", "en-US"] as const) {
     const html = renderToStaticMarkup(createElement(BibleEnglishAdventureIntro, {locale, compact:true}));
-    assert.ok(html.includes(`${locale === "en-US" ? "/en" : ""}/library/games#bible-english-adventure`));
+    assert.ok(html.includes("/library/games/john/"));
   }
   const library = fs.readFileSync("src/components/content/library-page.tsx", "utf8");
   assert.match(library, /<BibleEnglishAdventureIntro locale=\{locale\} compact \/>/);

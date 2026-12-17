@@ -60,8 +60,9 @@ export function BibleEnglishAdventureIntro({locale, compact = false}: {locale: L
       </ul>
       <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "由张崇助牧师编写的现有教材改编，保留中文引导与英语学习内容。界面适配手机、平板和电脑；个人学习进度保存在当前浏览器，不上传个人练习录音。" : "Adapted from Rev. Paul Zhang’s existing textbook, with Chinese guidance and English learning activities. The interface is designed for phones, tablets, and computers. Personal progress stays in the current browser, and practice recordings are not uploaded."}</p>
     </> : null}
-    <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "本页先开放游戏介绍。在线体验和下载将另行提供。" : "The game introduction is available now. Online play and downloads will be offered separately."}</p>
-    {compact ? <Link href={`${zh ? "" : "/en"}/library/games#bible-english-adventure` as Route} className="mt-5 inline-flex min-h-12 items-center rounded-lg border px-5 font-medium text-primary hover:underline">{zh ? "了解这款学习游戏 →" : "Explore this learning game →"}</Link> : null}
+    <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "公开版采用WEB美式经典版与传统和合本，76关可直接学习。无需安装或注册；新增教学适配仍待教师复核。" : "Play all 76 lessons using the World English Bible Classic and Chinese Union Version. No installation or sign-in is needed. Adapted teaching content remains subject to teacher review."}</p>
+    {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Standalone static player needs a full document navigation. */}
+    <a href="/library/games/john/" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{zh ? "开始圣经英语闯关 →" : "Start Bible English Adventure →"}</a>
   </section>;
 }
 

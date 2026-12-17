@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const gameLanguages = {"zh-CN": new URL("/library/games", siteUrl).href, "en-US": new URL("/en/library/games", siteUrl).href};
-  const gameEntries = Object.values(gameLanguages).map(url => ({url, alternates: {languages: gameLanguages}}));
+  const gameEntries = [{url: new URL("/library/games/john/", siteUrl).href}, ...Object.values(gameLanguages).map(url => ({url, alternates: {languages: gameLanguages}}))];
   const routeEntries = routes.flatMap((route) => (["zh-CN", "en-US"] as const).map((locale) => ({
     url: new URL(localizedPath(route.id, locale), siteUrl).toString(),
     alternates: {languages: {
