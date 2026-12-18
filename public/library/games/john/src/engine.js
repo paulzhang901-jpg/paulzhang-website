@@ -1,4 +1,9 @@
-export const ordered=(actual,expected)=>Array.isArray(actual)&&actual.length===expected.length&&actual.every((id,i)=>id===expected[i]);
+export function ordered(actual,expected,tokens){
+ if(!Array.isArray(actual)||actual.length!==expected.length||new Set(actual).size!==actual.length)return false;
+ if(!tokens)return actual.every((id,i)=>id===expected[i]);
+ const text=new Map(tokens.map(t=>[t.id,t.text]));
+ return actual.every((id,i)=>text.has(id)&&text.has(expected[i])&&text.get(id)===text.get(expected[i]));
+}
 export const stars=score=>score>=90?3:score>=80?2:score>=60?1:0;
 export const createProgress=()=>({version:1,levels:{},xp:0,activity:[],daily:{},attempts:{}});
 export function award(progress,lessonId,challengeId,points,date){
