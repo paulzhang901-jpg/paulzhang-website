@@ -19,3 +19,6 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 .solo-certificate-tier progress{display:block;width:100%;margin:.4rem 0}
 .solo-certificate-tier form{margin-top:.7rem}
 .solo-certificate-tier input{max-width:100%}
+/* The chapter selector must wrap as later certificate tiers open. */
+.chapter-tabs{flex-wrap:wrap}
+@media(max-width:720px){.solo-certificates>.dashboard-grid{grid-template-columns:minmax(0,1fr)}}
