@@ -58,7 +58,7 @@ progress{width:100%;height:7px;display:block;accent-color:var(--green);margin-bo
 
 <script>
 'use strict';
-const D={groups:BN_GROUPS,en:BN_EN,zh:BN_ZH}, $=id=>document.getElementById(id);
+const D={groups:globalThis.BN_GROUPS,en:globalThis.BN_EN,zh:globalThis.BN_ZH}, $=id=>document.getElementById(id);
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n};
 if(new URLSearchParams(location.search).has('en')) $('mode').value='en';
 for(const g of D.groups) $('group').add(new Option(String(g.id).padStart(3,'0')+' · '+g.title+' / '+g.title_en,g.id));
