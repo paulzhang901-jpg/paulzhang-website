@@ -40,3 +40,7 @@ Owner authorized on 2026-12-19. Preserve the public Chapters 1–2 lesson files,
 ## Incremental public chapter 5
 
 Continue the same owner-authorized public route with 47 more verse lessons, 376 challenges and the existing authorized, source-matched AI narration. Publish chapter-scoped audio, not a growing whole-book index, and preserve the 166 already published lessons and local progress. Use the original WEB 5:4 reading with its edition note, and keep 5:27 vocabulary/grammar matched to WEB rather than another English translation. Later drafts remain out of discovery until their own required audio, accessibility and browser checks pass. A scoped importer verifies chapter order, both Scripture sources, and audio slice hashes without replacing immutable earlier banks.
+
+### Solo completion certificates
+
+Foundations (John 1–5), Intermediate (6–12), and Advanced (13–21) each have a bilingual completion certificate. The solo player checks the full canonical verse range against the released catalog and existing, per-learner mastery records. Each tier requires eight passed challenges per verse; unopened chapters never count. The last correct answer can offer the certificate immediately, and the journey map retains access. PNG generation and the optional learner name stay in the browser. No room ranking, accounts, server-side issuance, or change to the QR game.

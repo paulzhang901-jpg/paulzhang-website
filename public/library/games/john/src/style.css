@@ -12,3 +12,10 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 .region-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.region-tabs button{font-size:.78rem;padding:8px 12px}.region-tabs button[aria-pressed=true]{background:#e3ebdc;border-color:#839e75;color:#214b35}.landscape[data-scene=word] svg{filter:hue-rotate(10deg) saturate(.7)}.landscape[data-scene=witness] svg{filter:sepia(.23)}.landscape[data-scene=lamb] svg{filter:saturate(.65) brightness(1.06)}.landscape[data-scene=disciples] svg{filter:hue-rotate(18deg)}.landscape[data-scene=calling] svg{filter:hue-rotate(-20deg)}.landscape[data-scene=temple] svg{filter:sepia(.45) saturate(.8)}
 
 .live-entry{max-width:1080px;margin:12px auto;padding:0 16px}.live-entry a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid #90a99a;border-radius:9px;background:#f5fbf7;color:#143c2f;font-weight:700;text-decoration:underline}
+
+.solo-certificates{margin-top:1.5rem;scroll-margin-top:1.5rem}
+.solo-certificates small{display:block;font-size:.8em;font-weight:500}
+.solo-certificate-tier{border:1px solid #b7c9b8;border-radius:14px;padding:1rem;min-width:0}
+.solo-certificate-tier progress{display:block;width:100%;margin:.4rem 0}
+.solo-certificate-tier form{margin-top:.7rem}
+.solo-certificate-tier input{max-width:100%}
