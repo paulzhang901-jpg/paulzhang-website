@@ -1,8 +1,9 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>圣经数字与真理 · 现场抢答</title><link rel="stylesheet" href="./style.css">
+<title>圣经数字与真理 · 现场抢答</title><link rel="stylesheet" href="./style.css?v=prizes-1">
 </head><body><header><div class="shell"><a href="../">‹ 返回英语闯关练习</a><h1>圣经数字与真理 · 现场抢答</h1><p lang="en">Bible Numbers &amp; Truth · Live Quiz</p></div></header>
 <main class="shell">
+<div class="room-settings"><button id="sound" type="button" aria-pressed="true">🔊 礼花声音：开 · Sound on</button></div>
 <section id="entry">
 <h2>一起玩 · Play together</h2>
 <form id="joinForm"><label for="code">房间码 · Room code</label><input id="code" required minlength="7" maxlength="7" pattern="[A-Za-z0-9]{7}" autocapitalize="characters" spellcheck="false" autocomplete="off"><label for="name">昵称 · Nickname</label><input id="name" required maxlength="18" autocomplete="off"><button type="submit" class="primary">加入抢答 · Join</button></form>
@@ -15,7 +16,17 @@
 <h2 id="phaseTitle" aria-live="polite" tabindex="-1"></h2>
 <div id="questionArea" hidden><p id="subline"></p><h3 id="questionEn" lang="en"></h3><p id="questionZh"></p><button id="listen" type="button">▶ 听英文题 · Listen</button><div id="choices"></div><p id="result" aria-live="polite"></p></div>
 <button id="advance" class="primary" hidden type="button"></button>
-<h3 id="scoreTitle">房间名单 · Players</h3><ol id="players"></ol>
+<div class="score-header"><h3 id="scoreTitle">房间名单 · Players</h3><strong id="roomCount"></strong></div><ol id="players" aria-labelledby="scoreTitle"></ol>
+<p id="rankStatus" class="small"></p>
+<section id="certificate" class="award" aria-labelledby="certificateTitle" hidden>
+<div class="award-medal" aria-hidden="true">1</div>
+<h3 id="certificateTitle">荣誉证书 <small lang="en">Certificate of Achievement</small></h3>
+<p id="certificateName" class="award-name"></p>
+<p id="certificateDetails" class="award-details"></p>
+<div id="certificateChoice" hidden><label for="certificateSelect">选择并列冠军 · Choose recipient</label><select id="certificateSelect"></select></div>
+<button id="certificateDownload" class="primary" type="button">下载荣誉证书 · Save PNG</button>
+</section>
 <p class="small">每题 20 秒；答对得 100 分，服务器最先收到的正确答案额外加 50 分。每人每题只能提交一次。</p></section>
 <p role="status" id="notice"></p></main>
-<script src="./settings.js"></script><script type="module" src="./app.js"></script></body></html>
+<canvas id="celebrationCanvas" aria-hidden="true" hidden></canvas><div id="celebrationBadge" aria-hidden="true" hidden></div>
+<script src="./settings.js"></script><script type="module" src="./app.js?v=prizes-1"></script></body></html>
