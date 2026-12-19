@@ -52,3 +52,7 @@ Add John 6's 71 WEBUS/CUV verse lessons and 568 challenges with their verified n
 ## Incremental public chapter 7
 
 Adds 53 public WEBUS/CUV levels, 424 challenges and exact-text audio, bringing the public course to 337 levels. The verified lesson-range import retains release-scoped audio, local progress and certificates, and the existing QR game. Chapters 8–21 remain unpublished until verified.
+
+## Incremental public chapter 8
+
+Adds 59 exact WEBUS/CUV verse levels and 472 activities, with authorized local narration for all verses and the existing learning controls. Totals: 396 levels and 3,168 interactions. Protected release preserves independent personal certificates and QR quiz.
