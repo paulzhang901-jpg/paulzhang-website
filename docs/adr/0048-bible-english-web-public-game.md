@@ -48,3 +48,7 @@ Foundations (John 1–5), Intermediate (6–12), and Advanced (13–21) each hav
 ## Incremental public chapter 6
 
 Add John 6's 71 WEBUS/CUV verse lessons and 568 challenges with their verified narration and chapter-scoped audio. Existing 213 levels, audiobook voice policy, live mode and stored progress remain intact. Later chapters are not released until verified. No release-gate, permissions or Bible-edition change.
+
+## Incremental public chapter 7
+
+Adds 53 public WEBUS/CUV levels, 424 challenges and exact-text audio, bringing the public course to 337 levels. The verified lesson-range import retains release-scoped audio, local progress and certificates, and the existing QR game. Chapters 8–21 remain unpublished until verified.
