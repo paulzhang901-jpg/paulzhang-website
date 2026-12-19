@@ -44,3 +44,7 @@ Continue the same owner-authorized public route with 47 more verse lessons, 376 
 ### Solo completion certificates
 
 Foundations (John 1–5), Intermediate (6–12), and Advanced (13–21) each have a bilingual completion certificate. The solo player checks the full canonical verse range against the released catalog and existing, per-learner mastery records. Each tier requires eight passed challenges per verse; unopened chapters never count. The last correct answer can offer the certificate immediately, and the journey map retains access. PNG generation and the optional learner name stay in the browser. No room ranking, accounts, server-side issuance, or change to the QR game.
+
+## Incremental public chapter 6
+
+Add John 6's 71 WEBUS/CUV verse lessons and 568 challenges with their verified narration and chapter-scoped audio. Existing 213 levels, audiobook voice policy, live mode and stored progress remain intact. Later chapters are not released until verified. No release-gate, permissions or Bible-edition change.
