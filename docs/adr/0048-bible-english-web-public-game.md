@@ -96,3 +96,7 @@ John 17 adds 26 narrated verse levels and 208 bilingual activities without chang
 ## Incremental public chapter 18
 
 John 18 adds 40 narrated verse levels and 320 bilingual activities without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
+
+## Incremental public chapter 19
+
+John 19 adds 42 narrated verse levels and 336 bilingual activities without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
