@@ -60,3 +60,7 @@ Adds 59 exact WEBUS/CUV verse levels and 472 activities, with authorized local n
 ## Incremental public chapter 9
 
 Adds 41 exact WEBUS/CUV verse levels and 328 activities, for a total of 437 levels and 3,496 interactions. Full verse, practice, and aligned thought-group audio are chapter scoped and validated. Personal progress, certificates, and QR quiz remain independent and intact.
+
+## Incremental public chapter 10
+
+Adds 42 WEBUS/CUV verse levels, 336 activities and verified chapter audio. Total: 479 levels and 3,832 interactions. Prior lessons, scores, QR and certificate qualification remain unchanged.
