@@ -76,3 +76,7 @@ Adds 50 public WEBUS/CUV verse levels and 400 activities. This completes the pub
 ## Incremental public chapter 13
 
 John 13 adds 38 narrated verse levels (304 bilingual activities), beginning the Advanced tier without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
+
+## Incremental public chapter 14
+
+John 14 adds 31 narrated verse levels and 248 bilingual activities without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
