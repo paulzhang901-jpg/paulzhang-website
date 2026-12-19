@@ -19,7 +19,7 @@ async function audioIndex(reference=''){
  const key=/^JOHN-(0[1-9]|1[0-9]|2[01])-\d{2}$/.exec(reference)?.[1]??'all';
  if(!chapterIndexes.has(key)){
   const file=key==='all'?'index.json':'chapter-'+key+'-index.json';
-  chapterIndexes.set(key,fetch(new URL('media/audio/'+file+'?v=john-public-ch6-1',document.baseURI)).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>{chapterIndexes.delete(key);return {entries:{}};}));
+  chapterIndexes.set(key,fetch(new URL('media/audio/'+file+'?v=john-public-ch7-1',document.baseURI)).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>{chapterIndexes.delete(key);return {entries:{}};}));
  }
  return chapterIndexes.get(key);
 }
