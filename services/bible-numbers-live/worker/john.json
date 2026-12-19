@@ -1,0 +1,1112 @@
+[
+  {
+    "title": "道、生命与光（约翰福音 1:1–5）",
+    "title_en": "The Word, Life, and Light (John 1:1–5)",
+    "items": [
+      {
+        "id": "JNL-01-01",
+        "prompt": "约翰福音 1:1 用哪个英文称谓开启全书？",
+        "prompt_en": "Which title opens the Gospel in John 1:1?",
+        "reference": "约翰福音 1:1",
+        "reference_en": "John 1:1",
+        "options": [
+          "the Word",
+          "the Witness",
+          "the Servant",
+          "the Shepherd"
+        ],
+        "optionsZh": [
+          "道",
+          "见证人",
+          "仆人",
+          "牧人"
+        ],
+        "answer_en": "the Word",
+        "answer": "道"
+      },
+      {
+        "id": "JNL-01-02",
+        "prompt": "补全英文经文：The same was in the beginning ___ God.",
+        "prompt_en": "Complete the verse: The same was in the beginning ___ God.",
+        "reference": "约翰福音 1:2",
+        "reference_en": "John 1:2",
+        "options": [
+          "with",
+          "without",
+          "after",
+          "instead of"
+        ],
+        "optionsZh": [
+          "与……同在",
+          "没有",
+          "在……之后",
+          "代替"
+        ],
+        "answer_en": "with",
+        "answer": "与……同在"
+      },
+      {
+        "id": "JNL-01-03",
+        "prompt": "经文说万物是怎样被造的？",
+        "prompt_en": "How were all things made in John 1:3?",
+        "reference": "约翰福音 1:3",
+        "reference_en": "John 1:3",
+        "options": [
+          "Through him",
+          "Without him",
+          "Through John",
+          "Through Moses"
+        ],
+        "optionsZh": [
+          "借着他",
+          "没有借着他",
+          "借着约翰",
+          "借着摩西"
+        ],
+        "answer_en": "Through him",
+        "answer": "借着他"
+      },
+      {
+        "id": "JNL-01-04",
+        "prompt": "经文说，在他里面有什么？",
+        "prompt_en": "What was in him, according to the verse?",
+        "reference": "约翰福音 1:4",
+        "reference_en": "John 1:4",
+        "options": [
+          "Life",
+          "Darkness",
+          "Fear",
+          "Silence"
+        ],
+        "optionsZh": [
+          "生命",
+          "黑暗",
+          "惧怕",
+          "寂静"
+        ],
+        "answer_en": "Life",
+        "answer": "生命"
+      },
+      {
+        "id": "JNL-01-05",
+        "prompt": "哪一项符合经文对黑暗的描述？",
+        "prompt_en": "What does the verse say about the darkness?",
+        "reference": "约翰福音 1:5",
+        "reference_en": "John 1:5",
+        "options": [
+          "It hasn’t overcome the light",
+          "It created the light",
+          "It swallowed the light",
+          "It became the light"
+        ],
+        "optionsZh": [
+          "它没有胜过光",
+          "它创造了光",
+          "它吞没了光",
+          "它变成了光"
+        ],
+        "answer_en": "It hasn’t overcome the light",
+        "answer": "它没有胜过光"
+      }
+    ]
+  },
+  {
+    "title": "见证人与神的儿女（约翰福音 1:6–13）",
+    "title_en": "The Witness and God’s Children (John 1:6–13)",
+    "items": [
+      {
+        "id": "JNL-01-06",
+        "prompt": "神差来的那个人叫什么？",
+        "prompt_en": "What was the name of the man sent from God?",
+        "reference": "约翰福音 1:6",
+        "reference_en": "John 1:6",
+        "options": [
+          "John",
+          "Moses",
+          "Peter",
+          "Philip"
+        ],
+        "optionsZh": [
+          "约翰",
+          "摩西",
+          "彼得",
+          "腓力"
+        ],
+        "answer_en": "John",
+        "answer": "约翰"
+      },
+      {
+        "id": "JNL-01-07",
+        "prompt": "约翰以什么身份来到？",
+        "prompt_en": "In what role did John come?",
+        "reference": "约翰福音 1:7",
+        "reference_en": "John 1:7",
+        "options": [
+          "A witness",
+          "A judge",
+          "A king",
+          "A merchant"
+        ],
+        "optionsZh": [
+          "见证人",
+          "审判官",
+          "君王",
+          "商人"
+        ],
+        "answer_en": "A witness",
+        "answer": "见证人"
+      },
+      {
+        "id": "JNL-01-08",
+        "prompt": "约翰被差来做什么？",
+        "prompt_en": "What was John sent to do?",
+        "reference": "约翰福音 1:8",
+        "reference_en": "John 1:8",
+        "options": [
+          "Testify about the light",
+          "Become the light",
+          "Hide the light",
+          "Judge the light"
+        ],
+        "optionsZh": [
+          "为光作见证",
+          "成为光",
+          "藏起光",
+          "审断这光"
+        ],
+        "answer_en": "Testify about the light",
+        "answer": "为光作见证"
+      },
+      {
+        "id": "JNL-01-10",
+        "prompt": "世人对来到世上的那一位有什么反应？",
+        "prompt_en": "How did the world respond to the one who was in it?",
+        "reference": "约翰福音 1:10",
+        "reference_en": "John 1:10",
+        "options": [
+          "It didn’t recognize him",
+          "It made him king",
+          "It knew him by name",
+          "It asked him to stay"
+        ],
+        "optionsZh": [
+          "世人没有认出他",
+          "世人立他作王",
+          "世人知道他的名字",
+          "世人请他留下"
+        ],
+        "answer_en": "It didn’t recognize him",
+        "answer": "世人没有认出他"
+      },
+      {
+        "id": "JNL-01-12",
+        "prompt": "接待他、信他名的人得到什么权利？",
+        "prompt_en": "What right was given to those who received him and believed in his name?",
+        "reference": "约翰福音 1:12",
+        "reference_en": "John 1:12",
+        "options": [
+          "To become God’s children",
+          "To become priests",
+          "To rule over the nations",
+          "To decide the law"
+        ],
+        "optionsZh": [
+          "成为神的儿女",
+          "成为祭司",
+          "统治列国",
+          "制定律法"
+        ],
+        "answer_en": "To become God’s children",
+        "answer": "成为神的儿女"
+      }
+    ]
+  },
+  {
+    "title": "道成肉身（约翰福音 1:14–18）",
+    "title_en": "The Word Became Flesh (John 1:14–18)",
+    "items": [
+      {
+        "id": "JNL-01-14",
+        "prompt": "经文用什么英文表达道成为有血肉之身？",
+        "prompt_en": "Which English phrase describes what the Word became?",
+        "reference": "约翰福音 1:14",
+        "reference_en": "John 1:14",
+        "options": [
+          "Became flesh",
+          "Became a shadow",
+          "Became a city",
+          "Became a sound"
+        ],
+        "optionsZh": [
+          "成了肉身",
+          "成了影子",
+          "成了一座城",
+          "成了一种声音"
+        ],
+        "answer_en": "Became flesh",
+        "answer": "成了肉身"
+      },
+      {
+        "id": "JNL-01-15",
+        "prompt": "在「he was before me」中，before 表达什么？",
+        "prompt_en": "What does “before” express in “he was before me”?",
+        "reference": "约翰福音 1:15",
+        "reference_en": "John 1:15",
+        "options": [
+          "Earlier in time",
+          "Farther away",
+          "Higher up",
+          "Closer at hand"
+        ],
+        "optionsZh": [
+          "时间上在先",
+          "距离更远",
+          "位置更高",
+          "就在近处"
+        ],
+        "answer_en": "Earlier in time",
+        "answer": "时间上在先"
+      },
+      {
+        "id": "JNL-01-16",
+        "prompt": "经文说，从他的丰盛中众人都领受了什么？",
+        "prompt_en": "What does the verse say we received from his fullness?",
+        "reference": "约翰福音 1:16",
+        "reference_en": "John 1:16",
+        "options": [
+          "Grace upon grace",
+          "Wealth upon wealth",
+          "Power upon power",
+          "Work upon work"
+        ],
+        "optionsZh": [
+          "恩上加恩",
+          "财富加增",
+          "权力加增",
+          "工作加增"
+        ],
+        "answer_en": "Grace upon grace",
+        "answer": "恩上加恩"
+      },
+      {
+        "id": "JNL-01-17",
+        "prompt": "律法是借着谁赐下的？",
+        "prompt_en": "Through whom was the law given?",
+        "reference": "约翰福音 1:17",
+        "reference_en": "John 1:17",
+        "options": [
+          "Moses",
+          "Elijah",
+          "Isaiah",
+          "Andrew"
+        ],
+        "optionsZh": [
+          "摩西",
+          "以利亚",
+          "以赛亚",
+          "安得烈"
+        ],
+        "answer_en": "Moses",
+        "answer": "摩西"
+      },
+      {
+        "id": "JNL-01-18",
+        "prompt": "经文说是谁将神显明出来？",
+        "prompt_en": "Who, according to the verse, made God known?",
+        "reference": "约翰福音 1:18",
+        "reference_en": "John 1:18",
+        "options": [
+          "The only born Son",
+          "The priests",
+          "The crowd",
+          "A Roman ruler"
+        ],
+        "optionsZh": [
+          "独生子",
+          "祭司们",
+          "群众",
+          "一位罗马官员"
+        ],
+        "answer_en": "The only born Son",
+        "answer": "独生子"
+      }
+    ]
+  },
+  {
+    "title": "旷野里的声音（约翰福音 1:19–28）",
+    "title_en": "A Voice in the Wilderness (John 1:19–28)",
+    "items": [
+      {
+        "id": "JNL-01-19",
+        "prompt": "谁从耶路撒冷来询问约翰？",
+        "prompt_en": "Who came from Jerusalem to question John?",
+        "reference": "约翰福音 1:19",
+        "reference_en": "John 1:19",
+        "options": [
+          "Priests and Levites",
+          "Fishermen and shepherds",
+          "Soldiers and tax collectors",
+          "Merchants and builders"
+        ],
+        "optionsZh": [
+          "祭司和利未人",
+          "渔夫和牧羊人",
+          "士兵和税吏",
+          "商人和工匠"
+        ],
+        "answer_en": "Priests and Levites",
+        "answer": "祭司和利未人"
+      },
+      {
+        "id": "JNL-01-20",
+        "prompt": "约翰公开说自己不是谁？",
+        "prompt_en": "Who did John openly say he was not?",
+        "reference": "约翰福音 1:20",
+        "reference_en": "John 1:20",
+        "options": [
+          "The Christ",
+          "A Levite",
+          "A disciple",
+          "The governor"
+        ],
+        "optionsZh": [
+          "基督",
+          "利未人",
+          "门徒",
+          "总督"
+        ],
+        "answer_en": "The Christ",
+        "answer": "基督"
+      },
+      {
+        "id": "JNL-01-23",
+        "prompt": "约翰所引用的话出自哪位先知？",
+        "prompt_en": "Which prophet is named in the words John quoted?",
+        "reference": "约翰福音 1:23",
+        "reference_en": "John 1:23",
+        "options": [
+          "Isaiah",
+          "Jeremiah",
+          "Ezekiel",
+          "Daniel"
+        ],
+        "optionsZh": [
+          "以赛亚",
+          "耶利米",
+          "以西结",
+          "但以理"
+        ],
+        "answer_en": "Isaiah",
+        "answer": "以赛亚"
+      },
+      {
+        "id": "JNL-01-26",
+        "prompt": "约翰说自己用什么施洗？",
+        "prompt_en": "What did John say he baptized in?",
+        "reference": "约翰福音 1:26",
+        "reference_en": "John 1:26",
+        "options": [
+          "Water",
+          "Oil",
+          "Wine",
+          "Milk"
+        ],
+        "optionsZh": [
+          "水",
+          "油",
+          "酒",
+          "奶"
+        ],
+        "answer_en": "Water",
+        "answer": "水"
+      },
+      {
+        "id": "JNL-01-28",
+        "prompt": "这一段记载的事发生在哪里？",
+        "prompt_en": "Where did these events take place?",
+        "reference": "约翰福音 1:28",
+        "reference_en": "John 1:28",
+        "options": [
+          "In Bethany beyond the Jordan",
+          "In Galilee near Cana",
+          "In Jerusalem near the temple",
+          "In Capernaum by the lake"
+        ],
+        "optionsZh": [
+          "在约旦河外的伯大尼",
+          "在靠近迦拿的加利利",
+          "在耶路撒冷的圣殿附近",
+          "在湖边的迦百农"
+        ],
+        "answer_en": "In Bethany beyond the Jordan",
+        "answer": "在约旦河外的伯大尼"
+      }
+    ]
+  },
+  {
+    "title": "羔羊与圣灵（约翰福音 1:29–36）",
+    "title_en": "The Lamb and the Spirit (John 1:29–36)",
+    "items": [
+      {
+        "id": "JNL-01-29",
+        "prompt": "约翰如何称呼向他走来的耶稣？",
+        "prompt_en": "What did John call Jesus as Jesus came toward him?",
+        "reference": "约翰福音 1:29",
+        "reference_en": "John 1:29",
+        "options": [
+          "The Lamb of God",
+          "The shepherd of Israel",
+          "The king of Rome",
+          "The priest of Jerusalem"
+        ],
+        "optionsZh": [
+          "神的羔羊",
+          "以色列的牧者",
+          "罗马的君王",
+          "耶路撒冷的祭司"
+        ],
+        "answer_en": "The Lamb of God",
+        "answer": "神的羔羊"
+      },
+      {
+        "id": "JNL-01-31",
+        "prompt": "约翰用水施洗，是要让耶稣向谁显明？",
+        "prompt_en": "John baptized in water so Jesus would be revealed to whom?",
+        "reference": "约翰福音 1:31",
+        "reference_en": "John 1:31",
+        "options": [
+          "Israel",
+          "Rome",
+          "Egypt",
+          "Babylon"
+        ],
+        "optionsZh": [
+          "以色列",
+          "罗马",
+          "埃及",
+          "巴比伦"
+        ],
+        "answer_en": "Israel",
+        "answer": "以色列"
+      },
+      {
+        "id": "JNL-01-32",
+        "prompt": "圣灵降临的样子被比作什么？",
+        "prompt_en": "What was the Spirit’s descent compared to?",
+        "reference": "约翰福音 1:32",
+        "reference_en": "John 1:32",
+        "options": [
+          "A dove",
+          "A lamb",
+          "An eagle",
+          "A lion"
+        ],
+        "optionsZh": [
+          "一只鸽子",
+          "一只羔羊",
+          "一只老鹰",
+          "一只狮子"
+        ],
+        "answer_en": "A dove",
+        "answer": "一只鸽子"
+      },
+      {
+        "id": "JNL-01-33",
+        "prompt": "那位圣灵降在他身上并停留的人，要用什么施洗？",
+        "prompt_en": "What would the one on whom the Spirit remained baptize in?",
+        "reference": "约翰福音 1:33",
+        "reference_en": "John 1:33",
+        "options": [
+          "The Holy Spirit",
+          "Water from the Jordan",
+          "Oil from the temple",
+          "Wine from Cana"
+        ],
+        "optionsZh": [
+          "圣灵",
+          "约旦河水",
+          "圣殿的油",
+          "迦拿的酒"
+        ],
+        "answer_en": "The Holy Spirit",
+        "answer": "圣灵"
+      },
+      {
+        "id": "JNL-01-34",
+        "prompt": "约翰见证耶稣是怎样的一位？",
+        "prompt_en": "How did John identify Jesus in his testimony?",
+        "reference": "约翰福音 1:34",
+        "reference_en": "John 1:34",
+        "options": [
+          "The Son of God",
+          "One of John’s disciples",
+          "A Roman teacher",
+          "A temple official"
+        ],
+        "optionsZh": [
+          "神的儿子",
+          "约翰的一个门徒",
+          "罗马的教师",
+          "圣殿的一位官员"
+        ],
+        "answer_en": "The Son of God",
+        "answer": "神的儿子"
+      }
+    ]
+  },
+  {
+    "title": "来看！跟随耶稣（约翰福音 1:37–51）",
+    "title_en": "Come and See: Following Jesus (John 1:37–51)",
+    "items": [
+      {
+        "id": "JNL-01-37",
+        "prompt": "两个门徒听了约翰说的话，接着做了什么？",
+        "prompt_en": "What did the two disciples do after hearing John speak?",
+        "reference": "约翰福音 1:37",
+        "reference_en": "John 1:37",
+        "options": [
+          "They followed Jesus",
+          "They returned to Jerusalem",
+          "They went fishing",
+          "They stayed with John"
+        ],
+        "optionsZh": [
+          "他们跟随了耶稣",
+          "他们回了耶路撒冷",
+          "他们去捕鱼",
+          "他们留在约翰身边"
+        ],
+        "answer_en": "They followed Jesus",
+        "answer": "他们跟随了耶稣"
+      },
+      {
+        "id": "JNL-01-38",
+        "prompt": "经文怎样解释称呼 Rabbi 的含义？",
+        "prompt_en": "How does the verse explain the title “Rabbi”?",
+        "reference": "约翰福音 1:38",
+        "reference_en": "John 1:38",
+        "options": [
+          "Teacher",
+          "Brother",
+          "Friend",
+          "Judge"
+        ],
+        "optionsZh": [
+          "老师",
+          "弟兄",
+          "朋友",
+          "审判官"
+        ],
+        "answer_en": "Teacher",
+        "answer": "老师"
+      },
+      {
+        "id": "JNL-01-39",
+        "prompt": "耶稣怎样邀请他们来亲自了解？",
+        "prompt_en": "How did Jesus invite them to find out for themselves?",
+        "reference": "约翰福音 1:39",
+        "reference_en": "John 1:39",
+        "options": [
+          "Come and see",
+          "Go and tell",
+          "Wait here",
+          "Follow John"
+        ],
+        "optionsZh": [
+          "你们来看",
+          "去告诉别人",
+          "留在这里等",
+          "跟随约翰"
+        ],
+        "answer_en": "Come and see",
+        "answer": "你们来看"
+      },
+      {
+        "id": "JNL-01-41",
+        "prompt": "安得烈先找到了哪位亲人？",
+        "prompt_en": "Which family member did Andrew find first?",
+        "reference": "约翰福音 1:41",
+        "reference_en": "John 1:41",
+        "options": [
+          "His brother Simon",
+          "His father Jonah",
+          "His cousin Philip",
+          "His uncle John"
+        ],
+        "optionsZh": [
+          "他的兄弟西门",
+          "他的父亲约拿",
+          "他的表亲腓力",
+          "他的叔叔约翰"
+        ],
+        "answer_en": "His brother Simon",
+        "answer": "他的兄弟西门"
+      },
+      {
+        "id": "JNL-01-48",
+        "prompt": "耶稣说在腓力叫拿但业之前，在哪里看见了他？",
+        "prompt_en": "Where did Jesus say he saw Nathanael before Philip called him?",
+        "reference": "约翰福音 1:48",
+        "reference_en": "John 1:48",
+        "options": [
+          "Under the fig tree",
+          "Beside the river",
+          "Outside the temple",
+          "Along the road"
+        ],
+        "optionsZh": [
+          "在无花果树下",
+          "在河边",
+          "在圣殿外面",
+          "在路旁"
+        ],
+        "answer_en": "Under the fig tree",
+        "answer": "在无花果树下"
+      }
+    ]
+  },
+  {
+    "title": "迦拿的婚宴（约翰福音 2:1–5）",
+    "title_en": "The Wedding at Cana (John 2:1–5)",
+    "items": [
+      {
+        "id": "JNL-02-01",
+        "prompt": "婚宴在哪里举行？",
+        "prompt_en": "Where did the wedding take place?",
+        "reference": "约翰福音 2:1",
+        "reference_en": "John 2:1",
+        "options": [
+          "In Cana of Galilee",
+          "In Bethany beyond the Jordan",
+          "In Jerusalem",
+          "In Nazareth"
+        ],
+        "optionsZh": [
+          "在加利利的迦拿",
+          "在约旦河外的伯大尼",
+          "在耶路撒冷",
+          "在拿撒勒"
+        ],
+        "answer_en": "In Cana of Galilee",
+        "answer": "在加利利的迦拿"
+      },
+      {
+        "id": "JNL-02-02",
+        "prompt": "除了耶稣，还有谁受邀参加婚宴？",
+        "prompt_en": "Who was invited to the wedding along with Jesus?",
+        "reference": "约翰福音 2:2",
+        "reference_en": "John 2:2",
+        "options": [
+          "His disciples",
+          "The Roman soldiers",
+          "The chief priests",
+          "The money changers"
+        ],
+        "optionsZh": [
+          "他的门徒",
+          "罗马士兵",
+          "祭司长",
+          "兑换银钱的人"
+        ],
+        "answer_en": "His disciples",
+        "answer": "他的门徒"
+      },
+      {
+        "id": "JNL-02-03",
+        "prompt": "酒用尽时，耶稣的母亲说了什么？",
+        "prompt_en": "What did Jesus’ mother say when the wine ran out?",
+        "reference": "约翰福音 2:3",
+        "reference_en": "John 2:3",
+        "options": [
+          "They have no wine",
+          "They need more bread",
+          "They have no water",
+          "They have plenty of wine"
+        ],
+        "optionsZh": [
+          "他们没有酒了",
+          "他们还需要饼",
+          "他们没有水了",
+          "他们还有很多酒"
+        ],
+        "answer_en": "They have no wine",
+        "answer": "他们没有酒了"
+      },
+      {
+        "id": "JNL-02-04",
+        "prompt": "补全耶稣的英文回答：My hour has not ___ come.",
+        "prompt_en": "Complete Jesus’ reply: My hour has not ___ come.",
+        "reference": "约翰福音 2:4",
+        "reference_en": "John 2:4",
+        "options": [
+          "yet",
+          "already",
+          "always",
+          "twice"
+        ],
+        "optionsZh": [
+          "还；尚",
+          "已经",
+          "一直",
+          "两次"
+        ],
+        "answer_en": "yet",
+        "answer": "还；尚"
+      },
+      {
+        "id": "JNL-02-05",
+        "prompt": "耶稣的母亲嘱咐仆人做什么？",
+        "prompt_en": "What did Jesus’ mother tell the servants to do?",
+        "reference": "约翰福音 2:5",
+        "reference_en": "John 2:5",
+        "options": [
+          "Whatever Jesus told them",
+          "Whatever the guests requested",
+          "Whatever the bridegroom decided",
+          "Whatever they had done before"
+        ],
+        "optionsZh": [
+          "照耶稣说的去做",
+          "照客人要求的去做",
+          "照新郎决定的去做",
+          "照从前的做法去做"
+        ],
+        "answer_en": "Whatever Jesus told them",
+        "answer": "照耶稣说的去做"
+      }
+    ]
+  },
+  {
+    "title": "水变为酒（约翰福音 2:6–12）",
+    "title_en": "Water Becomes Wine (John 2:6–12)",
+    "items": [
+      {
+        "id": "JNL-02-06",
+        "prompt": "那里放着几个石缸？",
+        "prompt_en": "How many stone water pots were there?",
+        "reference": "约翰福音 2:6",
+        "reference_en": "John 2:6",
+        "options": [
+          "Six",
+          "Three",
+          "Ten",
+          "Twelve"
+        ],
+        "optionsZh": [
+          "六个",
+          "三个",
+          "十个",
+          "十二个"
+        ],
+        "answer_en": "Six",
+        "answer": "六个"
+      },
+      {
+        "id": "JNL-02-07",
+        "prompt": "「up to the brim」说明石缸被倒得有多满？",
+        "prompt_en": "How full were the pots if they were filled “up to the brim”?",
+        "reference": "约翰福音 2:7",
+        "reference_en": "John 2:7",
+        "options": [
+          "Right to the top",
+          "Only halfway",
+          "Just above the bottom",
+          "No water at all"
+        ],
+        "optionsZh": [
+          "一直到容器的边缘",
+          "只到一半",
+          "刚刚盖住底部",
+          "一点水也没有"
+        ],
+        "answer_en": "Right to the top",
+        "answer": "一直到容器的边缘"
+      },
+      {
+        "id": "JNL-02-08",
+        "prompt": "仆人舀出来以后，耶稣叫他们把它送给谁？",
+        "prompt_en": "After drawing some out, to whom were the servants told to take it?",
+        "reference": "约翰福音 2:8",
+        "reference_en": "John 2:8",
+        "options": [
+          "The ruler of the feast",
+          "The bridegroom’s father",
+          "The Roman governor",
+          "The keeper of the temple"
+        ],
+        "optionsZh": [
+          "宴席的总管",
+          "新郎的父亲",
+          "罗马总督",
+          "守殿的人"
+        ],
+        "answer_en": "The ruler of the feast",
+        "answer": "宴席的总管"
+      },
+      {
+        "id": "JNL-02-10",
+        "prompt": "宴席总管说，新郎把什么留到了现在？",
+        "prompt_en": "What did the ruler of the feast say the bridegroom had kept until now?",
+        "reference": "约翰福音 2:10",
+        "reference_en": "John 2:10",
+        "options": [
+          "The good wine",
+          "The fresh bread",
+          "The best fruit",
+          "The clean water"
+        ],
+        "optionsZh": [
+          "好酒",
+          "新鲜的饼",
+          "最好的果子",
+          "干净的水"
+        ],
+        "answer_en": "The good wine",
+        "answer": "好酒"
+      },
+      {
+        "id": "JNL-02-11",
+        "prompt": "耶稣在迦拿行了这个神迹以后，门徒有什么反应？",
+        "prompt_en": "How did the disciples respond to Jesus’ sign at Cana?",
+        "reference": "约翰福音 2:11",
+        "reference_en": "John 2:11",
+        "options": [
+          "They believed in him",
+          "They asked for payment",
+          "They sent him away",
+          "They returned to John"
+        ],
+        "optionsZh": [
+          "他们信了他",
+          "他们要求报酬",
+          "他们请他离开",
+          "他们回到约翰那里"
+        ],
+        "answer_en": "They believed in him",
+        "answer": "他们信了他"
+      }
+    ]
+  },
+  {
+    "title": "洁净圣殿（约翰福音 2:13–18）",
+    "title_en": "Jesus Clears the Temple (John 2:13–18)",
+    "items": [
+      {
+        "id": "JNL-02-13",
+        "prompt": "临近哪个节期时，耶稣上了耶路撒冷？",
+        "prompt_en": "Which festival was near when Jesus went up to Jerusalem?",
+        "reference": "约翰福音 2:13",
+        "reference_en": "John 2:13",
+        "options": [
+          "Passover",
+          "Pentecost",
+          "The Feast of Booths",
+          "The Feast of Dedication"
+        ],
+        "optionsZh": [
+          "逾越节",
+          "五旬节",
+          "住棚节",
+          "修殿节"
+        ],
+        "answer_en": "Passover",
+        "answer": "逾越节"
+      },
+      {
+        "id": "JNL-02-14",
+        "prompt": "下面哪一组动物是商人在圣殿里卖的？",
+        "prompt_en": "Which animals were the sellers offering in the temple?",
+        "reference": "约翰福音 2:14",
+        "reference_en": "John 2:14",
+        "options": [
+          "Oxen, sheep, and doves",
+          "Horses, goats, and ducks",
+          "Camels, doves, and fish",
+          "Donkeys, lambs, and geese"
+        ],
+        "optionsZh": [
+          "牛、羊和鸽子",
+          "马、山羊和鸭子",
+          "骆驼、鸽子和鱼",
+          "驴、羔羊和鹅"
+        ],
+        "answer_en": "Oxen, sheep, and doves",
+        "answer": "牛、羊和鸽子"
+      },
+      {
+        "id": "JNL-02-15",
+        "prompt": "耶稣把兑换银钱之人的桌子怎样处理了？",
+        "prompt_en": "What did Jesus do to the money changers’ tables?",
+        "reference": "约翰福音 2:15",
+        "reference_en": "John 2:15",
+        "options": [
+          "He overturned them",
+          "He covered them",
+          "He bought them",
+          "He repaired them"
+        ],
+        "optionsZh": [
+          "他推翻了桌子",
+          "他把桌子盖上了",
+          "他把桌子买下了",
+          "他修好了桌子"
+        ],
+        "answer_en": "He overturned them",
+        "answer": "他推翻了桌子"
+      },
+      {
+        "id": "JNL-02-16",
+        "prompt": "耶稣说不要把他父的家变成什么？",
+        "prompt_en": "What did Jesus say not to turn his Father’s house into?",
+        "reference": "约翰福音 2:16",
+        "reference_en": "John 2:16",
+        "options": [
+          "A marketplace",
+          "A school",
+          "A garden",
+          "A fishing village"
+        ],
+        "optionsZh": [
+          "买卖的场所",
+          "学校",
+          "花园",
+          "渔村"
+        ],
+        "answer_en": "A marketplace",
+        "answer": "买卖的场所"
+      },
+      {
+        "id": "JNL-02-17",
+        "prompt": "经文里的 zeal 表达怎样的态度？",
+        "prompt_en": "What attitude does “zeal” express in this verse?",
+        "reference": "约翰福音 2:17",
+        "reference_en": "John 2:17",
+        "options": [
+          "Strong devotion",
+          "Complete indifference",
+          "Sudden confusion",
+          "Quiet doubt"
+        ],
+        "optionsZh": [
+          "强烈的热心",
+          "漠不关心",
+          "突如其来的困惑",
+          "暗自怀疑"
+        ],
+        "answer_en": "Strong devotion",
+        "answer": "强烈的热心"
+      }
+    ]
+  },
+  {
+    "title": "圣殿与耶稣的身体（约翰福音 2:19–25）",
+    "title_en": "The Temple and Jesus’ Body (John 2:19–25)",
+    "items": [
+      {
+        "id": "JNL-02-19",
+        "prompt": "在耶稣的英文话语里，哪组动词构成对照？",
+        "prompt_en": "Which two actions are contrasted in Jesus’ English words?",
+        "reference": "约翰福音 2:19",
+        "reference_en": "John 2:19",
+        "options": [
+          "Destroy and raise up",
+          "Enter and leave",
+          "Buy and sell",
+          "Read and write"
+        ],
+        "optionsZh": [
+          "拆毁与建立起来",
+          "进入与离开",
+          "买入与卖出",
+          "阅读与写作"
+        ],
+        "answer_en": "Destroy and raise up",
+        "answer": "拆毁与建立起来"
+      },
+      {
+        "id": "JNL-02-20",
+        "prompt": "民众说建造这座殿用了多久？",
+        "prompt_en": "How long did the people say it had taken to build the temple?",
+        "reference": "约翰福音 2:20",
+        "reference_en": "John 2:20",
+        "options": [
+          "Forty-six years",
+          "Thirty years",
+          "Six years",
+          "Three days"
+        ],
+        "optionsZh": [
+          "四十六年",
+          "三十年",
+          "六年",
+          "三天"
+        ],
+        "answer_en": "Forty-six years",
+        "answer": "四十六年"
+      },
+      {
+        "id": "JNL-02-21",
+        "prompt": "叙述者解释，耶稣所说的殿是指什么？",
+        "prompt_en": "What did the narrator explain Jesus meant by the temple?",
+        "reference": "约翰福音 2:21",
+        "reference_en": "John 2:21",
+        "options": [
+          "His body",
+          "The entire city",
+          "The wedding hall",
+          "The disciples’ boat"
+        ],
+        "optionsZh": [
+          "他的身体",
+          "整座城",
+          "婚宴场地",
+          "门徒的船"
+        ],
+        "answer_en": "His body",
+        "answer": "他的身体"
+      },
+      {
+        "id": "JNL-02-22",
+        "prompt": "门徒何时想起耶稣说过的话？",
+        "prompt_en": "When did the disciples remember what Jesus had said?",
+        "reference": "约翰福音 2:22",
+        "reference_en": "John 2:22",
+        "options": [
+          "When he was raised from the dead",
+          "Before they went to Cana",
+          "As soon as the temple opened",
+          "While they were crossing the Jordan"
+        ],
+        "optionsZh": [
+          "他从死里复活之后",
+          "去迦拿之前",
+          "圣殿刚开放时",
+          "渡过约旦河时"
+        ],
+        "answer_en": "When he was raised from the dead",
+        "answer": "他从死里复活之后"
+      },
+      {
+        "id": "JNL-02-24",
+        "prompt": "经文为什么说耶稣没有把自己交托给众人？",
+        "prompt_en": "Why does the verse say Jesus did not entrust himself to them?",
+        "reference": "约翰福音 2:24",
+        "reference_en": "John 2:24",
+        "options": [
+          "He knew everyone",
+          "He had forgotten their names",
+          "He had never met them",
+          "He was waiting for someone else"
+        ],
+        "optionsZh": [
+          "他知道万人的心",
+          "他忘了他们的名字",
+          "他从未见过他们",
+          "他在等候别人"
+        ],
+        "answer_en": "He knew everyone",
+        "answer": "他知道万人的心"
+      }
+    ]
+  }
+]

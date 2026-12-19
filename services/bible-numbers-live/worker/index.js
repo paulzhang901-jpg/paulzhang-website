@@ -1,5 +1,10 @@
 /* eslint-disable import/no-anonymous-default-export -- Preserve the Cloudflare Worker entry-point shape. */
 import bank from './bank.json';
+import bible from './bible.json';
+import ea from './ea.json';
+import john from './john.json';
+import {parseRoomRoute, roomObjectName} from './routes.mjs';
+const banks={numbers:bank,bible:bible.map(s=>s.items),ea:ea.map(s=>s.items),john:john.map(s=>s.items)};
 const TTL=4*60*60*1000, LIMIT=50;
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fault=(status,message)=>({status,message});
@@ -35,28 +40,29 @@ export default {async fetch(req,env){
     if(req.method==='OPTIONS')return cors(new Response(null,{status:204}),origin);
     const path=new URL(req.url).pathname;
     if(path==='/health'&&req.method==='GET')return cors(json({ok:true,service:'bible-numbers-live'}),origin);
-    if(path==='/rooms'&&req.method==='POST'){
+    const route=parseRoomRoute(path,req.method);
+    if(!route)throw fault(404,'not_found');
+    const {game,key,action}=route;
+    const room=k=>env.ROOM.get(env.ROOM.idFromName(roomObjectName(game,k)));
+    if(action==='create'){
       const params=await body(req);const group=Number(params.group);
-      if(!Number.isInteger(group)||group<1||group>200)throw fault(400,'group_invalid');
+      if(!Number.isInteger(group)||group<1||group>banks[game].length)throw fault(400,'group_invalid');
       for(let i=0;i<3;i++){
-        const key=code(),stub=env.ROOM.get(env.ROOM.idFromName(key));
-        const r=await stub.fetch('https://internal/create',{method:'POST',body:JSON.stringify({group,key})});
+        const createdKey=code(),stub=room(createdKey);
+        const r=await stub.fetch('https://internal/create',{method:'POST',body:JSON.stringify({group,key:createdKey,game})});
         if(r.status!==409)return cors(r,origin);
       }
       throw fault(503,'try_again');
     }
-    const m=path.match(/^\/rooms\/([0-9A-Z]{7})\/(state|join|answer|advance)$/);
-    if(!m||req.method!==(m[2]==='state'?'GET':'POST'))throw fault(404,'not_found');
-    const stub=env.ROOM.get(env.ROOM.idFromName(m[1]));
-    // Only the matched public verbs are forwarded. The initialization endpoint is private.
-    const r=await stub.fetch('https://internal/'+m[2],{method:req.method,headers:{'Authorization':req.headers.get('Authorization')||''},body:req.method==='POST'?JSON.stringify(await body(req)):undefined});
+    // Only matched public verbs are forwarded; initialization stays private.
+    const r=await room(key).fetch('https://internal/'+action,{method:req.method,headers:{'Authorization':req.headers.get('Authorization')||''},body:req.method==='POST'?JSON.stringify(await body(req)):undefined});
     return cors(r,origin);
   }catch(e){return cors(json({error:e.status?e.message:'try_again'},e.status||500),origin)}
 }};
 export class QuizRoom{
   constructor(state){this.storage=state.storage}
   async alarm(){await this.storage.deleteAll()}
-  questions(s){return bank[s.group-1]}
+  questions(s){return banks[s.game||'numbers'][s.group-1]}
   snapshot(s,who,now){
     const q=this.questions(s)[s.index];
     const open=s.phase==='question'&&now<s.deadline;
@@ -65,10 +71,13 @@ export class QuizRoom{
     const result={key:s.key,group:s.group,phase:closed?'reveal':s.phase,index:s.index,count:5,deadline:s.deadline,serverTime:now,maxPlayers:LIMIT,players:members.map(([t,p])=>({name:p.name,points:p.points-(open?(s.answers[t]?.points||0):0)})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name)),host:who===s.host};
     if(q){
       result.question={id:q.id,en:q.prompt_en,zh:q.prompt,options:s.options};
+      if(q.optionsZh)result.question.optionsZh=s.options.map(en=>q.optionsZh[q.options.indexOf(en)]);
+      if(q.audioPath)result.question.audioPath=q.audioPath;
       result.submitted=s.answers[who]!==undefined;
       if(closed){
         result.correct=q.answer_en;result.correctZh=q.answer;
         result.ref=q.reference+' / '+q.reference_en;
+        if(q.explanation)result.explanation=q.explanation;
         result.first=s.first?s.players[s.first]?.name:null;
         if(result.submitted)result.earned=s.answers[who].points;
       }

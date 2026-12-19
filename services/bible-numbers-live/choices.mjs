@@ -4,7 +4,7 @@ export function optionZh(en) {
   return Object.hasOwn(labels, en) ? labels[en] : '';
 }
 
-export function createBilingualChoice(document, en, index) {
+export function createBilingualChoice(document, en, index, chineseLabel = optionZh(en)) {
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.index = String(index);
@@ -18,7 +18,7 @@ export function createBilingualChoice(document, en, index) {
   english.lang = 'en';
   english.textContent = en;
   copy.append(english);
-  const zh = optionZh(en);
+  const zh = chineseLabel;
   if (zh) {
     const chinese = document.createElement('span');
     chinese.lang = 'zh-Hans';
