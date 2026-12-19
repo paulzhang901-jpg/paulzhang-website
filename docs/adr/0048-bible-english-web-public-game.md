@@ -84,3 +84,7 @@ John 14 adds 31 narrated verse levels and 248 bilingual activities without chang
 ## Incremental public chapter 15
 
 John 15 adds 27 narrated verse levels and 216 bilingual activities without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
+
+## Incremental public chapter 16
+
+John 16 adds 33 narrated verse levels and 264 bilingual activities without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
