@@ -8,11 +8,13 @@ import {BibleEnglishAdventureIntro} from "../../src/components/content/learning-
 test("John game introduction is public discovery copy in both existing locales", () => {
   for (const locale of ["zh-CN", "en-US"] as const) {
     const html = renderToStaticMarkup(createElement(BibleEnglishAdventureIntro, {locale}));
-    assert.match(html, /166/); assert.match(html, /1,328/);
+    const release = JSON.parse(fs.readFileSync("public/library/games/john/data/release.json", "utf8"));
+    const levels = release.levels.toLocaleString("en-US");
+    assert.ok(html.includes(levels)); assert.ok(html.includes(release.challenges.toLocaleString("en-US")));
     assert.match(html, /id="bible-english-adventure"/);
-    assert.match(html, /1–4/);
+    assert.ok(html.includes(`1–${release.chapters.at(-1)}`));
     assert.doesNotMatch(html, /localhost|127\.0\.0\.1|\.zip|\.wav|\.mp3|NIV|download=|<script/);
-    assert.ok(html.includes(locale === "zh-CN" ? "166 关可直接学习" : "Play all 166 currently available lessons"));
+    assert.ok(html.includes(locale === "zh-CN" ? `${levels} 关可直接学习` : `Play all ${levels} currently available lessons`));
   }
 });
 
