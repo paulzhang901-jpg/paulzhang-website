@@ -14,7 +14,10 @@ export function findingsInText(text) {
 }
 
 export function scanTrackedFiles() {
-  const listed = spawnSync("git", ["ls-files", "-z"], {encoding: "utf8"});
+  // The tracked audio catalog can exceed Node's default 1 MiB output buffer.
+  const listed = spawnSync("git", ["ls-files", "-z"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  // A partial listing must never be treated as a passing scan.
+  if (listed.error) throw listed.error;
   if (listed.status !== 0) throw new Error(listed.stderr || "git ls-files failed");
   const findings = [];
   for (const file of listed.stdout.split("\0").filter(Boolean)) {
