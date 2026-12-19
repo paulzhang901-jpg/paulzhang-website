@@ -72,3 +72,7 @@ Adds 57 public WEBUS/CUV verse levels and 456 challenges, for 536 levels and 4,2
 ## Incremental public chapter 12
 
 Adds 50 public WEBUS/CUV verse levels and 400 activities. This completes the public intermediate certificate range (John 6–12), bringing the course to 586 levels and 4,688 interactions. Preserve existing lessons, audio, certificates and QR entry.
+
+## Incremental public chapter 13
+
+John 13 adds 38 narrated verse levels (304 bilingual activities), beginning the Advanced tier without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
