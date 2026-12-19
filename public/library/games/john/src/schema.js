@@ -1,3 +1,4 @@
+const validGroupRole = role => typeof role==='string'&&(/^[\u3400-\u9fff]{1,30}$/u.test(role)||['time','subject','verb','place','location','complement','object','address','cause','command','condition','context','contrast','order','purpose','question','quote','result'].includes(role));
 import {CHAPTER_COUNTS,isLessonId} from './chapters.js';
 const spaces=s=>String(s).trim().replace(/\s+/g,' ');
 const str=x=>typeof x==='string'&&x.trim().length>0;
@@ -13,7 +14,7 @@ export function validateLesson(l){
  if(l.scripture?.audioPermission!==true||l.edition!=='WEBUS'||l.scripture?.textAudioLicense!=='PUBLIC_DOMAIN')fail('公开版必须使用已记录的公有领域WEB文本');
  for(const k of ['vocabulary','thoughtGroups','grammar','collocations','everyday'])if(!Array.isArray(l[k])||!l[k].length)fail('缺少 '+k);
  for(const v of l.vocabulary??[])if(['id','word','ipa','pos','zh','example','exampleZh'].some(k=>!str(v[k]))||!safeAudio(v.audio))fail('词汇或音频格式无效');
- const gs=l.thoughtGroups??[];if(gs.some(g=>!ident(g.id)||!['time','subject','verb','place','location','complement','object'].includes(g.role)))fail('意群标识或角色无效');
+ const gs=l.thoughtGroups??[];if(gs.some(g=>!ident(g.id)||!validGroupRole(g.role)))fail('意群标识或角色无效');
  if(new Set(gs.map(g=>g.id)).size!==gs.length)fail('意群 ID 重复');
  for(const g of gs)if(['id','text','zh','role','note','practice'].some(k=>!str(g[k]))||(!Number.isInteger(g.sentence)||g.sentence<1||g.sentence>30))fail('意群内容不完整');
  for(const g of l.grammar??[])if(['title','explanation','example'].some(k=>!str(g[k])))fail('语法内容不完整');
