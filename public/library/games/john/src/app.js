@@ -1,12 +1,12 @@
 import {CHAPTER_COUNTS,isLessonId,levelId} from './chapters.js';
 import {ordered,stars,award,createProgress,nextIndex,restoreProgress,routeState,activitySummary,localDate,shuffled} from './engine.js?v=20261217-audio2';
-import {validateLesson,parseImport} from './schema.js';import {speak,stopAudio,startRecording,stopRecording,clearRecording} from './audio.js?v=john-public-ch4-1';
+import {validateLesson,parseImport} from './schema.js';import {speak,stopAudio,startRecording,stopRecording,clearRecording} from './audio.js?v=john-public-ch5-1';
 const root=document.querySelector('#app');let learner='default';try{learner=localStorage.getItem('bea-webus-current-learner')||'default';}catch{}let KEY=learner==='default'?'bea-webus-progress-v1':'bea-webus-progress-v1:'+learner;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let previewBackup=null;
 let progress=createProgress(),storageError='',catalog=[],lesson,chapter=2,view='map',step=0,word=2,group=0,teacher=false,draft=null,preview=false,feedback='',recordURL=null,recording=false,dragged=null;
 let regionFilter='all';let navigationRequest=0;
 const REGIONS={1:[['word','道成肉身','1–18'],['witness','约翰的见证','19–28'],['lamb','神的羔羊','29–34'],['disciples','最初的门徒','35–42'],['calling','腓力与拿但业','43–51']],2:[['cana','迦拿婚筵','1–12'],['temple','耶路撒冷圣殿','13–25']]};
-const CHAPTER_LABELS={1:['道成肉身','The Word Became Flesh','光与生命 · 施洗约翰 · 门徒的呼召'],2:['迦拿与圣殿','The Wedding at Cana & the Temple','迦拿婚筵 · 头一个神迹 · 耶路撒冷的圣殿'],3:['重生与见证','New Birth and the Witness to Jesus','尼哥底母 · 从上头生 · 为基督作见证'],4:['活水与信靠','Living Water and Trust in Jesus’ Word','活水 · 敬拜 · 见证 · 相信耶稣的话']};
+const CHAPTER_LABELS={1:['道成肉身','The Word Became Flesh','光与生命 · 施洗约翰 · 门徒的呼召'],2:['迦拿与圣殿','The Wedding at Cana & the Temple','迦拿婚筵 · 头一个神迹 · 耶路撒冷的圣殿'],3:['重生与见证','New Birth and the Witness to Jesus','尼哥底母 · 从上头生 · 为基督作见证'],4:['活水与信靠','Living Water and Trust in Jesus’ Word','活水 · 敬拜 · 见证 · 相信耶稣的话'],5:['医治、生命与见证','Healing, Life, and Witness','毕士大池 · 赐生命的子 · 为耶稣作见证']};
 REGIONS[3]=[['newbirth','尼哥底母、重生与信','1–21'],['witness','约翰的见证','22–36']];
 REGIONS[4]=[['journey','经过撒玛利亚','1–6'],['living-water','活水与敬拜','7–26'],['witness-harvest','见证与收割','27–42'],['word-trust','话语与信靠','43–54']];
 let released=[];
