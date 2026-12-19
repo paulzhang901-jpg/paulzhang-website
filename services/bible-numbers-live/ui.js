@@ -1,5 +1,6 @@
 import QRCode from 'qrcode';
 import titles from './titles.js';
+import {createBilingualChoice} from './choices.mjs';
 import {rankPlayers,certificateRecipients,correctCelebration,createCelebration,saveCertificate} from './prizes.mjs';
 const API_BASE=globalThis.BIBLE_LIVE_API||'';
 const $=id=>document.getElementById(id);
@@ -69,7 +70,7 @@ function show(s){
  if(s.question){
   $('questionEn').textContent=s.question.en;$('questionZh').textContent=s.question.zh;
   const focus=document.activeElement?.dataset?.index;
-  $('choices').replaceChildren(...s.question.options.map((t,i)=>{const b=document.createElement('button');b.type='button';b.lang='en';b.dataset.index=i;b.textContent='ABCD'[i]+'  '+t;b.disabled=s.host||s.phase!=='question'||s.submitted||busy;b.classList.toggle('correct',s.phase==='reveal'&&t===s.correct);b.onclick=()=>submit(i);return b}));
+  $('choices').replaceChildren(...s.question.options.map((t,i)=>{const b=createBilingualChoice(document,t,i);b.disabled=s.host||s.phase!=='question'||s.submitted||busy;b.classList.toggle('correct',s.phase==='reveal'&&t===s.correct);b.onclick=()=>submit(i);return b}));
   if(!changed&&focus!==undefined){const btn=$('choices').querySelector(`[data-index="${focus}"]`);if(btn&&!btn.disabled)btn.focus({preventScroll:true})}
   $('result').textContent=s.phase==='reveal'?[
     '正确答案 · '+s.correct+' ／ '+s.correctZh,s.ref,s.first?'最快答对 · '+s.first:'',s.earned!==undefined?'本题得分 · '+s.earned:''].filter(Boolean).join('　｜　'):s.submitted?'已提交，等候公布 · Answer sent':'';

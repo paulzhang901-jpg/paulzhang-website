@@ -15,3 +15,8 @@
 .award .award-details{margin:0 0 1rem;color:#71501b;font-weight:720}.award select{max-width:18rem;margin:.35rem auto 1rem}
 #celebrationCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100}
 #celebrationBadge{position:fixed;z-index:101;pointer-events:none;left:50%;top:17%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 2rem);text-align:center;background:#153f34;border:2px solid #ecca72;color:#fffaf0;border-radius:99px;padding:.6rem 1rem;font-weight:780;box-shadow:0 4px 20px #183a3044;overflow-wrap:anywhere}
+
+#choices button{display:grid;grid-template-columns:1.2em minmax(0,1fr);align-items:start;gap:.5em}
+.choice-letter{font-weight:800}
+.choice-copy{display:grid;gap:.15em;overflow-wrap:anywhere}
+.choice-copy [lang="zh-Hans"]{font-size:.95em;font-weight:500;color:#304f41}
