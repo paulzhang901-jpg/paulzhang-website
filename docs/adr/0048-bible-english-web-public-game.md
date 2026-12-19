@@ -104,3 +104,7 @@ John 19 adds 42 narrated verse levels and 336 bilingual activities without chang
 ## Incremental public chapter 20
 
 John 20 adds 31 narrated verse levels and 248 bilingual activities without changing earlier progress. Preserve existing lessons, audio, certificates and QR entry.
+
+## Incremental public chapter 21
+
+John 21 adds the final 25 narrated verse levels and 200 bilingual activities. The full solo game now covers all 21 chapters with 879 verse levels and 7,032 activities. Completing all 293 advanced levels unlocks a personalized bilingual certificate. Preserve existing lessons, audio, certificates and QR entry.
