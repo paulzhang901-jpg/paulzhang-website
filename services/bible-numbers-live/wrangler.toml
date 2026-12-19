@@ -1,0 +1,14 @@
+name = "paulzhang-bible-numbers-live"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+[vars]
+ALLOWED_ORIGINS = "https://paulzhang.org,https://www.paulzhang.org"
+[durable_objects]
+bindings = [{name="ROOM",class_name="QuizRoom"}]
+[[migrations]]
+tag="v1"
+new_sqlite_classes=["QuizRoom"]
+
+[observability]
+enabled = false

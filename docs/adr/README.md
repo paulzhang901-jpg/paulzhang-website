@@ -84,3 +84,5 @@ None.
 - [0046 One Phrase, One Story and Episode 001](./0046-one-phrase-one-story-001.md) — Existing Video Library entry and exact original direct delivery for Episode 001.
 
 - [0047 Library learning games](./0047-library-learning-games.md) — V1 bilingual catalogue and shared EA exercise.
+
+- [0049 Bible Numbers live rounds](./0049-bible-numbers-live.md) — Owner-authorized live classroom mode and bounded separate room service.

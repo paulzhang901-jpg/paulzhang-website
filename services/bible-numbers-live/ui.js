@@ -1,0 +1,105 @@
+import QRCode from 'qrcode';
+import titles from './titles.js';
+const API_BASE=globalThis.BIBLE_LIVE_API||'';
+const $=id=>document.getElementById(id);
+const api=(API_BASE||((location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:8787':'')).replace(/\/$/,'');
+const errorText={room_missing:'房间已结束或房间码不正确。', already_started:'已经开赛，暂时不能加入这一场。',room_full:'房间已满（最多 50 人）。',name_invalid:'请填写不超过 18 个字的昵称。',name_taken:'这个昵称已有人使用。',no_players:'至少一人加入才可开始。',closed:'这一题已截止。',duplicate:'本题已经提交过了。',state_changed:'题目或时间已改变，请查看当前状态。',not_member:'连接已过期，请重新加入。',try_again:'连接失败，请重试。'};
+let session=null,last=null,nextPoll,tick=null,busy=false,audio=null,delta=0,drawKey='';
+const msg=t=>$('notice').textContent=t||'';
+const requested=new URL(location.href).searchParams.get('room')?.toUpperCase();
+$('code').value=/^[A-Z0-9]{7}$/.test(requested||'')?requested:'';
+for(let i=0;i<200;i++)$('group').add(new Option(`${i+1} · ${titles[i]}`,i+1));
+if(!api){msg('扫码抢答服务器尚未连接。现场功能暂不可用。');$('joinForm').querySelector('button').disabled=true;$('createForm').querySelector('button').disabled=true;}
+if(requested&&$('code').value)$('name').focus();
+function cache(){try{sessionStorage.setItem('bible-live:'+session.key,JSON.stringify(session))}catch{}}
+function cached(key){try{return JSON.parse(sessionStorage.getItem('bible-live:'+key))}catch{return null}}
+async function req(path,params,token){
+ const headers={};if(params)headers['Content-Type']='application/json';if(token)headers.Authorization='Bearer '+token;
+ const r=await fetch(api+path,{method:params?'POST':'GET',headers,body:params?JSON.stringify(params):undefined,cache:'no-store',signal:AbortSignal.timeout(6000)});
+ const value=await r.json();
+ if(!r.ok)throw Error(value.error||'try_again');return value;
+}
+function error(e){msg(errorText[e.message]||errorText.try_again)}
+function joinURL(key){const url=new URL(location.pathname,location.origin);url.searchParams.set('room',key);return url.href}
+function start(s){
+ session=s;cache();history.replaceState(null,'',joinURL(s.key));$('entry').hidden=true;$('stage').hidden=false;
+ $('invite').hidden=!s.host;
+ if(s.host){const url=joinURL(s.key);$('joinLink').href=url;QRCode.toCanvas($('qr'),url,{width:230,margin:3,errorCorrectionLevel:'M'}).catch(error);}
+ poll();
+}
+function leave(){
+ const id=session?.key;
+ clearTimeout(nextPoll);clearInterval(tick);tick=null;if(audio){audio.pause();audio=null;}
+ session=null;last=null;drawKey='';$('stage').hidden=true;$('entry').hidden=false;
+ if(id)try{sessionStorage.removeItem('bible-live:'+id)}catch{}
+ $('code').value=id||'';history.replaceState(null,'',location.pathname);
+}
+function show(s){
+ const old=last;if(old && s.serverTime<old.serverTime)return;last=s;delta=s.serverTime-Date.now();
+ const key=JSON.stringify([s.phase,s.index,s.submitted,s.earned,s.players,s.first]);
+ if(drawKey===key)return;
+ const changed=!old||s.phase!==old.phase||s.index!==old.index;
+ drawKey=key;
+ $('roomID').textContent='房间码 · '+s.key;
+ let title={lobby:'等待加入 · Waiting to start',question:'抢答开始 · Answer now',reveal:'公布答案 · Answer revealed',ended:'本场结束 · Final results'}[s.phase];
+ $('phaseTitle').textContent=title;
+ $('invite').hidden=!(s.host&&s.phase==='lobby');
+ $('questionArea').hidden=!s.question;
+ $('scoreTitle').textContent=s.phase==='lobby'?'房间名单 · Players':'排行榜 · Leaderboard';
+ $('players').replaceChildren(...s.players.map(p=>{const li=document.createElement('li');li.textContent=p.name+(s.phase==='lobby'?'':' · '+p.points);return li}));
+ $('advance').hidden=!s.host||s.phase==='ended';
+ $('advance').disabled=s.phase==='lobby'&&!s.players.length;
+ $('advance').textContent=s.phase==='lobby'?'开始抢答 · Start':s.phase==='question'?'提前公布 · Close question':s.index===4?'看总成绩 · Finish':'下一题 · Next';
+ if(s.question){
+  $('questionEn').textContent=s.question.en;$('questionZh').textContent=s.question.zh;
+  const focus=document.activeElement?.dataset?.index;
+  $('choices').replaceChildren(...s.question.options.map((t,i)=>{const b=document.createElement('button');b.type='button';b.lang='en';b.dataset.index=i;b.textContent='ABCD'[i]+'  '+t;b.disabled=s.host||s.phase!=='question'||s.submitted||busy;b.classList.toggle('correct',s.phase==='reveal'&&t===s.correct);b.onclick=()=>submit(i);return b}));
+  if(!changed&&focus!==undefined){const btn=$('choices').querySelector(`[data-index="${focus}"]`);if(btn&&!btn.disabled)btn.focus({preventScroll:true})}
+  $('result').textContent=s.phase==='reveal'?[
+    '正确答案 · '+s.correct+' ／ '+s.correctZh,s.ref,s.first?'最快答对 · '+s.first:'',s.earned!==undefined?'本题得分 · '+s.earned:''].filter(Boolean).join('　｜　'):s.submitted?'已提交，等候公布 · Answer sent':'';
+ }
+ if(changed){
+   if(audio){audio.pause();audio=null;}
+   $('phaseTitle').focus({preventScroll:true});
+ }
+ countdown();
+}
+function countdown(){const s=last;if(!s?.question)return;const ms=Math.max(0,s.deadline-Date.now()-delta);
+ $('subline').textContent=(s.index+1)+' / '+s.count+(s.phase==='question'?' · '+Math.ceil(ms/1000)+' 秒 / s':'');
+ if(s.phase==='question'&&!ms)for(const b of $('choices').children)b.disabled=true;
+}
+async function poll(){
+ const s=session;if(!s)return;
+ try{const data=await req('/rooms/'+s.key+'/state',null,s.token);if(session===s){show(data);if(!tick)tick=setInterval(countdown,160);}}
+ catch(e){if(session===s){if(e.message==='room_missing'||e.message==='not_member')leave();error(e)}}
+ finally{if(session===s&&last?.phase!=='ended')nextPoll=setTimeout(poll,document.hidden?3000:last?.phase==='lobby'?1400:900);}
+}
+async function act(which,data){
+ if(busy||!session)return;
+ const s=session;
+ busy=true;msg('');
+ try{
+  if(which==='answer')for(const b of $('choices').children)b.disabled=true;
+  const value=await req('/rooms/'+s.key+'/'+which,data,s.token);
+  if(session!==s)return;
+  if(which==='answer'){show({...last,submitted:true});}
+  else show(value);
+ }catch(e){error(e);if(session===s&&last){drawKey='';busy=false;show({...last,serverTime:Date.now()+delta})}}
+ finally{busy=false;}
+}
+function submit(i){if(last?.phase==='question'&&!last?.submitted)act('answer',{index:last.index,choice:i});}
+$('joinForm').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;busy=true;msg('');
+ const key=$('code').value.trim().toUpperCase();
+ try{const previous=cached(key);if(previous){start(previous);return}
+ const r=await req('/rooms/'+key+'/join',{name:$('name').value});start({key,token:r.playerToken,host:false});}catch(e){error(e)}finally{busy=false;}
+};
+$('createForm').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;busy=true;msg('');
+ try{const r=await req('/rooms',{group:Number($('group').value)});start({key:r.key,token:r.hostToken,host:true})}catch(e){error(e)}finally{busy=false;}
+};
+$('advance').onclick=()=>last&&act('advance',{index:last.index,phase:last.phase});
+$('leave').onclick=()=>{msg('');leave()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('joinLink').href);msg('加入链接已复制。')}catch{msg('可以长按或右键「打开加入链接」来复制。')}};
+$('listen').onclick=()=>{const id=last?.question?.id;if(!id)return;if(audio)audio.pause();audio=new Audio(new URL('../audio/'+id+'-q.mp3',location.href));audio.play().catch(()=>msg('这段音频暂时无法播放。'));};
+if(api&&requested&&$('code').value){const prior=cached(requested);if(prior)start(prior);}

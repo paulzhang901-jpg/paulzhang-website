@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>圣经数字与真理 · 现场抢答</title><link rel="stylesheet" href="./style.css">
+</head><body><header><div class="shell"><a href="../">‹ 返回英语闯关练习</a><h1>圣经数字与真理 · 现场抢答</h1><p lang="en">Bible Numbers &amp; Truth · Live Quiz</p></div></header>
+<main class="shell">
+<section id="entry">
+<h2>一起玩 · Play together</h2>
+<form id="joinForm"><label for="code">房间码 · Room code</label><input id="code" required minlength="7" maxlength="7" pattern="[A-Za-z0-9]{7}" autocapitalize="characters" spellcheck="false" autocomplete="off"><label for="name">昵称 · Nickname</label><input id="name" required maxlength="18" autocomplete="off"><button type="submit" class="primary">加入抢答 · Join</button></form>
+<details id="createArea"><summary>我是主持人 · Host a room</summary>
+<form id="createForm"><label for="group">选题组（共 200 组，每组 5 题）</label><select id="group"></select><button type="submit">创建房间 · Create room</button></form></details>
+<p class="small">只填昵称，不用注册。昵称只在本房间显示，房间最多保留四小时。请不要填写全名或联系方式。</p></section>
+<section id="stage" hidden>
+<div class="top"><strong id="roomID"></strong><button id="leave" type="button">退出 · Leave</button></div>
+<div id="invite" hidden><h2>用手机相机扫码加入</h2><p lang="en">Scan to join with your phone camera.</p><canvas id="qr" role="img" aria-label="扫码加入房间"></canvas><p><a id="joinLink" rel="noreferrer">打开加入链接 · Join link</a></p><button id="copy" type="button">复制加入链接 · Copy</button></div>
+<h2 id="phaseTitle" aria-live="polite" tabindex="-1"></h2>
+<div id="questionArea" hidden><p id="subline"></p><h3 id="questionEn" lang="en"></h3><p id="questionZh"></p><button id="listen" type="button">▶ 听英文题 · Listen</button><div id="choices"></div><p id="result" aria-live="polite"></p></div>
+<button id="advance" class="primary" hidden type="button"></button>
+<h3 id="scoreTitle">房间名单 · Players</h3><ol id="players"></ol>
+<p class="small">每题 20 秒；答对得 100 分，服务器最先收到的正确答案额外加 50 分。每人每题只能提交一次。</p></section>
+<p role="status" id="notice"></p></main>
+<script src="./settings.js"></script><script type="module" src="./app.js"></script></body></html>
