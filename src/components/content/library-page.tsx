@@ -1,3 +1,4 @@
+import { BibleNumbersBookCard } from "@/components/content/bible-numbers-book";
 import { GamesLink, BibleEnglishAdventureIntro } from "@/components/content/learning-games";
 import { FindingGraceCard } from "@/components/content/finding-grace";
 import { FaithThatWorksCard } from "@/components/content/faith-that-works";
@@ -40,6 +41,7 @@ function FreeEbooks({locale}: {locale: ContentLanguage}) {
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         <FaithThatWorksCard locale={locale} />
         <FindingGraceCard locale={locale} />
+        <BibleNumbersBookCard locale={locale} />
         {ebooks.map((book) => {
           const url = ebookPdfUrl(book.volume);
           return <article key={book.volume} className="flex h-full flex-col overflow-hidden rounded-lg border bg-surface">

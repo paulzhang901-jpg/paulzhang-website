@@ -14,7 +14,9 @@ for (const locale of ["zh-CN", "en-US"] as const) {
     const page = React.createElement(TogetherSectionPage, {locale, section: "resources", repository});
     const html = await new Response(await renderToReadableStream(page)).text();
     const cards = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
-    assert.equal(cards.length, 5);
+    assert.equal(cards.length, 6);
+    assert.ok(cards[2].includes('href="/ebooks/bible-numbers-and-truth-bilingual.pdf"'));
+    assert.ok(cards[2].includes('download=""'));
     assert.ok(cards[0].includes("Faith That Works"));
     assert.ok(cards[0].includes(`href="${locale === "zh-CN" ? "" : "/en"}/stories/faith-that-works"`));
     for (const file of ["zh.pdf", "zh.epub", "en.pdf", "en.epub"]) {
@@ -30,7 +32,7 @@ for (const locale of ["zh-CN", "en-US"] as const) {
     assert.ok(!html.includes("这个栏目目前还没有已公开的内容。"));
     assert.ok(!html.includes("No published content is available in this section yet."));
     for (const [index, book] of ebooks.entries()) {
-      const card = cards[index + 2];
+      const card = cards[index + 3];
       assert.ok(card.includes(book.zhTitle));
       assert.ok(card.includes(book.enTitle));
       assert.ok(card.includes(locale === "zh-CN" ? book.zhDescription : book.enDescription));

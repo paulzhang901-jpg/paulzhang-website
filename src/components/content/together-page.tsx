@@ -1,3 +1,4 @@
+import { BibleNumbersBookCard } from "@/components/content/bible-numbers-book";
 import { FindingGraceCard } from "@/components/content/finding-grace";
 import { FaithThatWorksCard } from "@/components/content/faith-that-works";
 import Link from "next/link";
@@ -27,6 +28,7 @@ function RecommendedEbooks({locale}:{locale:ContentLanguage}){
   return <div className="mt-6">
     <div className="mb-8"><FaithThatWorksCard locale={locale} recommendation /></div>
     <div className="mb-8"><FindingGraceCard locale={locale} /></div>
+    <div className="mb-8"><BibleNumbersBookCard locale={locale} /></div>
     <p className="mb-6 leading-7 text-muted-foreground">{chinese ? "《删不掉的光》系列 · 中英文双语 · 免费 PDF 电子书" : "The Light They Could Not Erase · Bilingual Chinese–English · Free PDF E-books"}</p>
     <div className="grid gap-6 md:grid-cols-2">
       {ebooks.map(book => <article key={book.volume} className="flex flex-col overflow-hidden rounded-lg border bg-surface">
