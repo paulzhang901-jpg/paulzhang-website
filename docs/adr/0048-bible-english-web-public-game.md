@@ -56,3 +56,7 @@ Adds 53 public WEBUS/CUV levels, 424 challenges and exact-text audio, bringing t
 ## Incremental public chapter 8
 
 Adds 59 exact WEBUS/CUV verse levels and 472 activities, with authorized local narration for all verses and the existing learning controls. Totals: 396 levels and 3,168 interactions. Protected release preserves independent personal certificates and QR quiz.
+
+## Incremental public chapter 9
+
+Adds 41 exact WEBUS/CUV verse levels and 328 activities, for a total of 437 levels and 3,496 interactions. Full verse, practice, and aligned thought-group audio are chapter scoped and validated. Personal progress, certificates, and QR quiz remain independent and intact.
