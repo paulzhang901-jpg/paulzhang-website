@@ -4,7 +4,11 @@ import {readFileSync,readdirSync,statSync} from "node:fs";
 const base = "public/library/games/bible-numbers/";
 test("Bible Numbers ships the complete public bank with local audio", () => {
   const html = readFileSync(base + "index.html", "utf8");
-  const data = JSON.parse(html.match(/<script id="dataset" type="application\/json">([\s\S]+?)<\/script>/)[1]);
+  const data = Object.fromEntries(["groups","en","zh"].map(name => {
+    assert.ok(html.includes(`/library/games/bible-numbers/bank-${name}.js`));
+    const script = readFileSync(base + `bank-${name}.js`, "utf8");
+    return [name, JSON.parse(script.slice(script.indexOf("=")+1).trim().slice(0,-1))];
+  }));
   assert.equal(data.groups.length, 200);
   const all = data.groups.flatMap(g => g.items);
   assert.equal(all.length, 1000);
