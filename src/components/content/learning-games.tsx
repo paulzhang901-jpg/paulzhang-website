@@ -89,6 +89,13 @@ export function LearningGames({locale}: {locale: Locale}) {
     <h1 className="mt-6 font-serif text-4xl sm:text-5xl">{zh ? "学习游戏" : "Learning Games"}</h1>
     <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{zh ? "选一款游戏，听一句，跟读一句。答错的内容会存入错题本，随时可以再练。" : "Choose a game, listen and repeat. Missed questions are saved on this device for another try."}</p>
     <BibleEnglishAdventureIntro locale={locale} />
+    <section id="bible-numbers" aria-labelledby="bible-numbers-title" className="mt-8 rounded-2xl border bg-surface p-6 sm:p-8">
+      <p className="text-sm font-semibold text-primary">{zh ? "圣经知识 · 美式英语" : "Bible knowledge · American English"}</p>
+      <h2 id="bible-numbers-title" className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">{zh ? "圣经数字与真理知识大全" : "Bible Numbers & Truth Quiz"}</h2>
+      <p className="mt-4 leading-7">{zh ? "200 组、1,000 道双语题。点选英文作答，卡住时可求助或查经。答完听美式女声，再跟读一遍。" : "Explore 200 sets and 1,000 bilingual questions. Choose an answer in English, ask for a clue or read Scripture, then listen and repeat with American English audio."}</p>
+      <a href={zh ? "/library/games/bible-numbers/" : "/library/games/bible-numbers/?en"} className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{zh ? "开始个人练习 →" : "Start solo practice →"}</a>
+    </section>
+
     {games.map(game => {
       const copy = zh ? game.zh : game.en;
       return <article key={game.slug} className="mt-8 grid overflow-hidden rounded-2xl border bg-surface lg:grid-cols-2">
