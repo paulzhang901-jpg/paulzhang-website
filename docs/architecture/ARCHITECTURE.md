@@ -77,3 +77,5 @@ ADR-0040 authorizes only the two fixed No More Delay YouTube bindings and locale
 [ADR-0047](../adr/0047-library-learning-games.md) adds the Learning Games collection at `/library/games` and `/en/library/games`. Both link to the shared exercises at `/library/games/ea` and `/library/games/bible`. These are Library resources, outside the article taxonomy.
 
 The dedicated live-room extension under the existing Library game, its 4-hour room state and single Worker origin are recorded separately in [ADR-0049](../adr/0049-bible-numbers-live.md). The main website is still a static export.
+
+The same [ADR-0049](../adr/0049-bible-numbers-live.md) Worker also serves an allowlisted separate room namespace for Bible Voyage, EA and John under `/library/games/live/`, without changing their existing solo paths. Solo games and main-site hosting remain separate.

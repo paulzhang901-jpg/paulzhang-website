@@ -78,7 +78,7 @@ export function createCelebration(canvas,badge) {
   return {arm,burst,reset,toggle,isSoundOn:()=>soundEnabled};
 }
 
-export function saveCertificate(player,dateText,{set,shared}) {
+export function saveCertificate(player,dateText,{set,shared,game}) {
   const canvas=document.createElement('canvas');canvas.width=1680;canvas.height=1188;
   const c=canvas.getContext('2d');if(!c)throw Error('certificate_unavailable');
   const W=canvas.width,H=canvas.height;
@@ -100,12 +100,12 @@ export function saveCertificate(player,dateText,{set,shared}) {
   let size=90;for(;size>35;size-=3){c.font='700 '+size+'px '+serif;if(c.measureText(player.name).width<=W-280)break;}
   label(player.name,640,size,serif,ink,700);
   c.strokeStyle=gold;c.lineWidth=2;c.beginPath();c.moveTo(270,673);c.lineTo(W-270,673);c.stroke();
-  label('《圣经数字与真理知识大全》现场抢答',770,40,sans,ink,600);
+  label('《'+(game?.zh||'圣经数字与真理知识大全')+'》现场抢答',770,40,sans,ink,600);
   label((shared?'并列第一名':'第一名')+'  ·  '+player.points+' 分',883,69,serif,gold,700);
   label((shared?'Joint First Place':'First Place')+'  ·  '+player.points+' points',941,29,sans,muted,500);
   label('第 '+set+' 组  ·  '+dateText,1021,31,sans,ink,600);
-  label('PaulZhang.org  ·  圣经数字与真理现场抢答',1089,24,sans,muted);
+  label('PaulZhang.org  ·  '+(game?.en||'Bible Numbers & Truth Quiz'),1089,24,sans,muted);
   const link=document.createElement('a');
   link.href=canvas.toDataURL('image/png');
-  link.download='圣经抢答-第一名荣誉证书.png';document.body.append(link);link.click();link.remove();
+  link.download=(game?.zh||'圣经抢答')+'-第一名荣誉证书.png';document.body.append(link);link.click();link.remove();
 }

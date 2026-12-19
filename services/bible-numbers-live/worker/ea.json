@@ -1,0 +1,728 @@
+[
+  {
+    "title": "税务基础",
+    "title_en": "Tax Basics",
+    "items": [
+      {
+        "id": "EA-001-1",
+        "prompt": "哪个机构负责管理美国联邦税法？",
+        "prompt_en": "Which agency administers U.S. federal tax laws?",
+        "reference": "联邦税务由美国国税局管理；州税务部门职责不同。",
+        "reference_en": "The IRS administers federal tax laws; state revenue departments have separate responsibilities.",
+        "options": [
+          "Indiana DOR",
+          "IRS",
+          "A local bank",
+          "SSA only"
+        ],
+        "optionsZh": [
+          "印第安纳州税务局",
+          "美国国税局",
+          "本地银行",
+          "仅限美国社会保障局"
+        ],
+        "answer_en": "IRS",
+        "answer": "美国国税局",
+        "sourceChapter": 1,
+        "sourceQuestion": 1
+      },
+      {
+        "id": "EA-001-2",
+        "prompt": "什么是纳税申报表？",
+        "prompt_en": "What is a tax return?",
+        "reference": "申报表和退税款是两个概念。",
+        "reference_en": "A return reports information; a refund is money returned.",
+        "options": [
+          "A guaranteed refund",
+          "A payroll deduction",
+          "A document reporting tax information",
+          "A bank loan"
+        ],
+        "optionsZh": [
+          "保证获得的退税款",
+          "一项工资扣款",
+          "用来申报税务信息的文件",
+          "银行贷款"
+        ],
+        "answer_en": "A document reporting tax information",
+        "answer": "用来申报税务信息的文件",
+        "sourceChapter": 1,
+        "sourceQuestion": 3
+      },
+      {
+        "id": "EA-001-3",
+        "prompt": "哪一项通常属于已缴联邦所得税？",
+        "prompt_en": "Which item is generally a federal income tax payment?",
+        "reference": "预扣是已支付的税，工资是收入。",
+        "reference_en": "Withholding is a tax payment; wages are income.",
+        "options": [
+          "W-2 wages",
+          "Federal income tax withheld",
+          "Taxable income",
+          "A personal grocery bill"
+        ],
+        "optionsZh": [
+          "W-2 表上的工资",
+          "已预扣的联邦所得税",
+          "应税收入",
+          "个人买菜费用"
+        ],
+        "answer_en": "Federal income tax withheld",
+        "answer": "已预扣的联邦所得税",
+        "sourceChapter": 1,
+        "sourceQuestion": 6
+      },
+      {
+        "id": "EA-001-4",
+        "prompt": "收到退税，是否就证明全年总税额为零？",
+        "prompt_en": "Does a refund by itself prove that total tax was zero?",
+        "reference": "有退税不表示全年没有税负。",
+        "reference_en": "A refund does not mean that total tax for the year was zero.",
+        "options": [
+          "Yes, always",
+          "Yes, if paid electronically",
+          "No",
+          "Only for married filers"
+        ],
+        "optionsZh": [
+          "是，任何情况下都是",
+          "是，只要采用电子付款",
+          "否",
+          "仅限已婚申报人"
+        ],
+        "answer_en": "No",
+        "answer": "否",
+        "sourceChapter": 1,
+        "sourceQuestion": 7
+      },
+      {
+        "id": "EA-001-5",
+        "prompt": "使用税表时，最好先做什么？",
+        "prompt_en": "Which is the best first step when using a tax form?",
+        "reference": "用与申报年度匹配的税表和说明。",
+        "reference_en": "Use forms and instructions that match the applicable tax year.",
+        "options": [
+          "Guess the tax rate",
+          "Copy last year's total",
+          "Ignore the title",
+          "Check the tax year"
+        ],
+        "optionsZh": [
+          "猜测税率",
+          "照抄去年的总额",
+          "忽略税表标题",
+          "核对纳税年度"
+        ],
+        "answer_en": "Check the tax year",
+        "answer": "核对纳税年度",
+        "sourceChapter": 1,
+        "sourceQuestion": 8
+      }
+    ]
+  },
+  {
+    "title": "工资、预扣与税表",
+    "title_en": "Wages, Withholding and Tax Forms",
+    "items": [
+      {
+        "id": "EA-002-1",
+        "prompt": "为什么银行实收金额可能比 W-2 表上的工资少？",
+        "prompt_en": "Why can bank deposits be less than W-2 wages?",
+        "reference": "银行入账常是扣款后的净工资。",
+        "reference_en": "The bank deposit often reflects net pay after deductions.",
+        "options": [
+          "Wages never include withholding",
+          "Payroll deductions reduce net deposits",
+          "The difference is always tax-free income",
+          "The W-2 is always wrong"
+        ],
+        "optionsZh": [
+          "工资从不包含预扣款",
+          "工资扣款使实际入账的金额减少",
+          "差额一定是免税收入",
+          "W-2 表一定有误"
+        ],
+        "answer_en": "Payroll deductions reduce net deposits",
+        "answer": "工资扣款使实际入账的金额减少",
+        "sourceChapter": 4,
+        "sourceQuestion": 5
+      },
+      {
+        "id": "EA-002-2",
+        "prompt": "一张 W-2 表有三份内容相同的雇员副本。这代表几笔工资记录？",
+        "prompt_en": "One W-2 has three identical employee copies. How many wage records does it represent?",
+        "reference": "同一张 W-2 表的副本不是不同的工资来源。",
+        "reference_en": "Copies of the same W-2 are not separate wage sources.",
+        "options": [
+          "Three",
+          "Two",
+          "One",
+          "Zero"
+        ],
+        "optionsZh": [
+          "三笔",
+          "两笔",
+          "一笔",
+          "零笔"
+        ],
+        "answer_en": "One",
+        "answer": "一笔",
+        "sourceChapter": 4,
+        "sourceQuestion": 6
+      },
+      {
+        "id": "EA-002-3",
+        "prompt": "提交申报之前，一张 W-2c 表把第 1 栏从 40,000 美元更正为 41,200 美元。这位雇主对应的工资金额应是多少？",
+        "prompt_en": "An ordinary W-2c corrects box 1 from $40,000 to $41,200 before filing. What wage amount is used for that employer?",
+        "reference": "用更正后的工资金额替换原数字，不把新旧金额相加。",
+        "reference_en": "The corrected wage amount replaces the original figure; do not add them together.",
+        "options": [
+          "$41,200",
+          "$81,200",
+          "$1,200 only",
+          "$40,000 always"
+        ],
+        "optionsZh": [
+          "41,200 美元",
+          "81,200 美元",
+          "只有 1,200 美元",
+          "始终是 40,000 美元"
+        ],
+        "answer_en": "$41,200",
+        "answer": "41,200 美元",
+        "sourceChapter": 4,
+        "sourceQuestion": 7
+      },
+      {
+        "id": "EA-002-4",
+        "prompt": "哪一张表通常帮助雇主确定今后的联邦所得税预扣额？",
+        "prompt_en": "Which form generally helps an employer determine future federal income tax withholding?",
+        "reference": "雇主使用 W-4 表上的信息计算雇员工资的联邦所得税预扣。",
+        "reference_en": "An employer uses information on Form W-4 to calculate federal income tax withholding.",
+        "options": [
+          "Form 1040-X",
+          "Form 1099-INT",
+          "Form 8332",
+          "Form W-4"
+        ],
+        "optionsZh": [
+          "1040-X 表",
+          "1099-INT 表",
+          "8332 表",
+          "W-4 表"
+        ],
+        "answer_en": "Form W-4",
+        "answer": "W-4 表",
+        "sourceChapter": 4,
+        "sourceQuestion": 8
+      },
+      {
+        "id": "EA-002-5",
+        "prompt": "哪一种文件通常用来报告银行利息？",
+        "prompt_en": "Which document commonly reports bank interest?",
+        "reference": "1099-INT 表用于报告利息收入。",
+        "reference_en": "Form 1099-INT reports interest income.",
+        "options": [
+          "W-2c",
+          "1099-INT",
+          "1099-NEC",
+          "W-4"
+        ],
+        "optionsZh": [
+          "W-2c 表",
+          "1099-INT 表",
+          "1099-NEC 表",
+          "W-4 表"
+        ],
+        "answer_en": "1099-INT",
+        "answer": "1099-INT 表",
+        "sourceChapter": 4,
+        "sourceQuestion": 9
+      }
+    ]
+  },
+  {
+    "title": "读懂 1040 申报表",
+    "title_en": "Understanding Form 1040",
+    "items": [
+      {
+        "id": "EA-003-1",
+        "prompt": "哪一项通常是减少应税收入，而不是直接等额减少税额？",
+        "prompt_en": "Which item normally reduces taxable income rather than directly reducing tax dollar for dollar?",
+        "reference": "扣除减少计算税额所依据的收入，并不是等额减税。",
+        "reference_en": "A deduction reduces the income used to calculate tax, not tax dollar for dollar.",
+        "options": [
+          "A refund",
+          "Federal withholding",
+          "A tax payment",
+          "An allowed deduction"
+        ],
+        "optionsZh": [
+          "退税款",
+          "联邦预扣税",
+          "缴付的税款",
+          "允许扣除的金额"
+        ],
+        "answer_en": "An allowed deduction",
+        "answer": "允许扣除的金额",
+        "sourceChapter": 2,
+        "sourceQuestion": 4
+      },
+      {
+        "id": "EA-003-2",
+        "prompt": "在例题 1 中，工资为 115,500 美元，应税利息为 250 美元。收入总额是多少？",
+        "prompt_en": "In Example 1, wages are $115,500 and taxable interest is $250. What is total income?",
+        "reference": "工资与应税利息相加：115,500＋250＝115,750。",
+        "reference_en": "Add wages and taxable interest: $115,500 + $250 = $115,750.",
+        "options": [
+          "$115,250",
+          "$115,500",
+          "$115,750",
+          "$100,000"
+        ],
+        "optionsZh": [
+          "115,250 美元",
+          "115,500 美元",
+          "115,750 美元",
+          "100,000 美元"
+        ],
+        "answer_en": "$115,750",
+        "answer": "115,750 美元",
+        "sourceChapter": 2,
+        "sourceQuestion": 6
+      },
+      {
+        "id": "EA-003-3",
+        "prompt": "调整后总收入（AGI）为 115,750 美元，减去允许扣除的 15,750 美元后，还剩多少？",
+        "prompt_en": "What is $115,750 of AGI minus a $15,750 allowed deduction?",
+        "reference": "这是题设给定的扣除额：115,750－15,750＝100,000；不是在计算税额。",
+        "reference_en": "Using the stated deduction: $115,750 − $15,750 = $100,000. This does not compute tax.",
+        "options": [
+          "$100,000",
+          "$131,500",
+          "$15,750",
+          "$16,914"
+        ],
+        "optionsZh": [
+          "100,000 美元",
+          "131,500 美元",
+          "15,750 美元",
+          "16,914 美元"
+        ],
+        "answer_en": "$100,000",
+        "answer": "100,000 美元",
+        "sourceChapter": 2,
+        "sourceQuestion": 7
+      },
+      {
+        "id": "EA-003-4",
+        "prompt": "以下哪一对术语不能当作同义词使用？",
+        "prompt_en": "Which pair must not be treated as interchangeable?",
+        "reference": "总税额表示税负；付款合计是另一项数字。",
+        "reference_en": "Total tax is the tax liability; total payments are a separate figure.",
+        "options": [
+          "Wages and employee compensation in a simple case",
+          "AGI and adjusted gross income",
+          "1040 and Form 1040",
+          "Total tax and total payments"
+        ],
+        "optionsZh": [
+          "简单情形中的工资与雇员薪酬",
+          "AGI 与调整后总收入",
+          "1040 与 1040 表",
+          "总税额与已付款项合计"
+        ],
+        "answer_en": "Total tax and total payments",
+        "answer": "总税额与已付款项合计",
+        "sourceChapter": 2,
+        "sourceQuestion": 8
+      },
+      {
+        "id": "EA-003-5",
+        "prompt": "某纳税人的总税额为 6,000 美元，付款合计为 5,400 美元。不计其他费用，应补缴多少？",
+        "prompt_en": "A taxpayer has total tax of $6,000 and total payments of $5,400. What is the amount owed before other charges?",
+        "reference": "总税额减去付款：6,000－5,400＝600。",
+        "reference_en": "Subtract payments from total tax: $6,000 − $5,400 = $600.",
+        "options": [
+          "$11,400",
+          "$5,400",
+          "$600",
+          "$6,000"
+        ],
+        "optionsZh": [
+          "11,400 美元",
+          "5,400 美元",
+          "600 美元",
+          "6,000 美元"
+        ],
+        "answer_en": "$600",
+        "answer": "600 美元",
+        "sourceChapter": 2,
+        "sourceQuestion": 10
+      }
+    ]
+  },
+  {
+    "title": "扣除与应税收入",
+    "title_en": "Deductions and Taxable Income",
+    "items": [
+      {
+        "id": "EA-004-1",
+        "prompt": "下面哪项最准确地描述所得税扣除？",
+        "prompt_en": "Which statement best describes an income-tax deduction?",
+        "reference": "扣除减少收入计算基础，不是等额退税。",
+        "reference_en": "A deduction reduces an income measure; it is not a dollar-for-dollar refund.",
+        "options": [
+          "It is always a refund of the same amount",
+          "It reduces an income measure at a specified stage",
+          "It is always federal withholding",
+          "It automatically eliminates all tax"
+        ],
+        "optionsZh": [
+          "总会退回同样金额的税款",
+          "在指定计算阶段减少相应的收入金额",
+          "总是指联邦预扣税",
+          "自动免除所有税款"
+        ],
+        "answer_en": "It reduces an income measure at a specified stage",
+        "answer": "在指定计算阶段减少相应的收入金额",
+        "sourceChapter": 6,
+        "sourceQuestion": 1
+      },
+      {
+        "id": "EA-004-2",
+        "prompt": "若收入和调整项不变，把可用的标准扣除改为金额更高的合规逐项扣除，调整后总收入（AGI）会怎样？",
+        "prompt_en": "A taxpayer changes from an available standard deduction to larger allowable itemized deductions. Income and adjustments remain unchanged. What happens to AGI?",
+        "reference": "在本题中，先算 AGI，再扣标准扣除额或逐项扣除额。",
+        "reference_en": "AGI is calculated before the standard or itemized deduction.",
+        "options": [
+          "It remains unchanged",
+          "It always falls by the full itemized amount",
+          "It becomes the refund",
+          "It becomes zero automatically"
+        ],
+        "optionsZh": [
+          "保持不变",
+          "总是减少全部逐项扣除金额",
+          "变成退税金额",
+          "自动变为零"
+        ],
+        "answer_en": "It remains unchanged",
+        "answer": "保持不变",
+        "sourceChapter": 6,
+        "sourceQuestion": 4
+      },
+      {
+        "id": "EA-004-3",
+        "prompt": "对于附表 A 中州及地方税的常规选项，哪项说法正确？",
+        "prompt_en": "For the ordinary Schedule A state/local tax choice, which statement is correct?",
+        "reference": "该类别通常在符合条件的所得税和一般销售税中选一。",
+        "reference_en": "Generally, eligible income taxes or general sales taxes can be chosen in this category, not both.",
+        "options": [
+          "Choose eligible state/local income taxes or general sales taxes in that category, not both",
+          "Always deduct both categories in full",
+          "Deduct federal income tax as SALT",
+          "Ignore all real estate tax rules"
+        ],
+        "optionsZh": [
+          "在这一类别中，选择符合条件的州及地方所得税或一般销售税，但不能两项都选",
+          "两类税一律全额扣除",
+          "把联邦所得税作为州及地方税扣除",
+          "忽略所有房地产税规则"
+        ],
+        "answer_en": "Choose eligible state/local income taxes or general sales taxes in that category, not both",
+        "answer": "在这一类别中，选择符合条件的州及地方所得税或一般销售税，但不能两项都选",
+        "sourceChapter": 6,
+        "sourceQuestion": 8
+      },
+      {
+        "id": "EA-004-4",
+        "prompt": "如果满足适用条件且未超出限额，哪项与房贷相关的金额可能在附表 A 上扣除？",
+        "prompt_en": "Which mortgage-related amount may be deductible on Schedule A if all applicable conditions and limits are met?",
+        "reference": "符合条件的住房房贷利息可能扣除，不是整笔月供。",
+        "reference_en": "Eligible home mortgage interest may be deductible; a full monthly payment is not the same as interest.",
+        "options": [
+          "The entire loan principal",
+          "The full monthly payment regardless of composition",
+          "Eligible home mortgage interest",
+          "The amount borrowed at closing"
+        ],
+        "optionsZh": [
+          "全部贷款本金",
+          "不论构成的全部月供",
+          "符合条件的住房抵押贷款利息",
+          "成交时借入的金额"
+        ],
+        "answer_en": "Eligible home mortgage interest",
+        "answer": "符合条件的住房抵押贷款利息",
+        "sourceChapter": 6,
+        "sourceQuestion": 9
+      },
+      {
+        "id": "EA-004-5",
+        "prompt": "义工为符合条件的慈善机构提供服务，并给自己的时间定了一个小时价格。单就这段时间的价值，可扣除多少？",
+        "prompt_en": "A volunteer provides services to a qualified charity and assigns a personal hourly value to the time. What is the ordinary charitable deduction for that time value itself?",
+        "reference": "时间或服务的价值不能作为慈善捐赠扣除；实际开支另有规定。",
+        "reference_en": "The value of time or services is not deductible as a charitable contribution; separate rules apply to actual expenses.",
+        "options": [
+          "The assigned value in full",
+          "Double the assigned value",
+          "The charity's payroll rate",
+          "No deduction for the time value itself"
+        ],
+        "optionsZh": [
+          "所估价值的全额",
+          "所估价值的两倍",
+          "慈善机构的工资标准",
+          "义工时间本身的价值不能扣除"
+        ],
+        "answer_en": "No deduction for the time value itself",
+        "answer": "义工时间本身的价值不能扣除",
+        "sourceChapter": 6,
+        "sourceQuestion": 10
+      }
+    ]
+  },
+  {
+    "title": "抵免、付款与退税",
+    "title_en": "Credits, Payments and Refunds",
+    "items": [
+      {
+        "id": "EA-005-1",
+        "prompt": "关于非退还型税收抵免，哪项说法正确？",
+        "prompt_en": "Which statement about a nonrefundable credit is correct?",
+        "reference": "非退还型抵免不会因未用完就自动变成退税。",
+        "reference_en": "An unused nonrefundable credit does not itself turn into a refund.",
+        "options": [
+          "It always refunds the full credit amount",
+          "It is limited by the tax it is legally allowed to offset",
+          "It automatically eliminates self-employment tax",
+          "It is always added to total payments"
+        ],
+        "optionsZh": [
+          "总会退回抵免额的全款",
+          "受该抵免依法可以抵减的税额限制",
+          "自动免除自雇税",
+          "总会计入付款合计"
+        ],
+        "answer_en": "It is limited by the tax it is legally allowed to offset",
+        "answer": "受该抵免依法可以抵减的税额限制",
+        "sourceChapter": 7,
+        "sourceQuestion": 1
+      },
+      {
+        "id": "EA-005-2",
+        "prompt": "总税额为 1,000 美元，预扣额为 100 美元，已核实的可退还抵免为 600 美元，没有其他付款。不计其他费用，应补缴多少？",
+        "prompt_en": "Total tax is $1,000. Withholding is $100 and a verified refundable credit is $600. No other payments exist. What is the balance due before other charges?",
+        "reference": "付款与可退还抵免合计 700 美元，再从 1,000 美元中减去。",
+        "reference_en": "Payments and refundable credits total $700; subtract that from $1,000.",
+        "options": [
+          "$300",
+          "$600",
+          "$700",
+          "$0"
+        ],
+        "optionsZh": [
+          "300 美元",
+          "600 美元",
+          "700 美元",
+          "0 美元"
+        ],
+        "answer_en": "$300",
+        "answer": "300 美元",
+        "sourceChapter": 7,
+        "sourceQuestion": 3
+      },
+      {
+        "id": "EA-005-3",
+        "prompt": "只有非退还型抵免的纳税人，仍有可能收到退税吗？",
+        "prompt_en": "Can a taxpayer who claims only nonrefundable credits still receive a refund?",
+        "reference": "税额减低后，原有付款仍可能超过总税额。",
+        "reference_en": "Existing payments may exceed total tax after the credit, creating an overpayment.",
+        "options": [
+          "No, never",
+          "Only if the credit changes into a refundable credit",
+          "Yes, if total payments exceed total tax",
+          "Only if total tax was zero before the credit"
+        ],
+        "optionsZh": [
+          "不可能",
+          "只有该抵免变成可退还型抵免才可以",
+          "可以，只要付款合计超过总税额",
+          "只有使用抵免前总税额已经为零才可以"
+        ],
+        "answer_en": "Yes, if total payments exceed total tax",
+        "answer": "可以，只要付款合计超过总税额",
+        "sourceChapter": 7,
+        "sourceQuestion": 4
+      },
+      {
+        "id": "EA-005-4",
+        "prompt": "2025 年多缴 1,200 美元，其中 300 美元留作 2026 年预估税。忽略其他抵销或调整，申请退回多少？",
+        "prompt_en": "A 2025 overpayment is $1,200 and $300 is applied to 2026 estimated tax. Ignoring offsets and adjustments, what refund is requested?",
+        "reference": "根据这个跨年度例题：1,200－300＝900。",
+        "reference_en": "In this example, $1,200 − $300 = $900 requested as a refund.",
+        "options": [
+          "$1,500",
+          "$900",
+          "$1,200",
+          "$300"
+        ],
+        "optionsZh": [
+          "1,500 美元",
+          "900 美元",
+          "1,200 美元",
+          "300 美元"
+        ],
+        "answer_en": "$900",
+        "answer": "900 美元",
+        "sourceChapter": 7,
+        "sourceQuestion": 6
+      },
+      {
+        "id": "EA-005-5",
+        "prompt": "在 2025 年例题中，没有非退还型抵免；第 18 行是 400 美元，其他税额为 300 美元，预扣为 100 美元，合规可退还抵免为 600 美元。最后的付款差额是多少？",
+        "prompt_en": "A 2025 taxpayer has no nonrefundable credit. Line 18 is $400, other taxes are $300, withholding is $100 and an allowed refundable credit is $600. What is the final payment difference?",
+        "reference": "题设总税额和付款合计均为 700 美元。",
+        "reference_en": "In this example, total tax and total payments are both $700.",
+        "options": [
+          "$600 refund",
+          "$300 due",
+          "No overpayment or balance due from this comparison",
+          "$100 refund"
+        ],
+        "optionsZh": [
+          "退税 600 美元",
+          "补缴 300 美元",
+          "依题设比较，既不多缴也无需补缴",
+          "退税 100 美元"
+        ],
+        "answer_en": "No overpayment or balance due from this comparison",
+        "answer": "依题设比较，既不多缴也无需补缴",
+        "sourceChapter": 7,
+        "sourceQuestion": 8
+      }
+    ]
+  },
+  {
+    "title": "IRS 代理与资料授权",
+    "title_en": "IRS Representation and Information Authorization",
+    "items": [
+      {
+        "id": "EA-006-1",
+        "prompt": "通常使用哪一张表授权合格人员在 IRS 面前代表纳税人？",
+        "prompt_en": "Which form ordinarily authorizes an eligible individual to represent a taxpayer before the IRS?",
+        "reference": "Form 2848 用来指定在列明事项与期间内的合格代理人。",
+        "reference_en": "Form 2848 designates an eligible representative for specified matters and periods.",
+        "options": [
+          "FormW-4",
+          "Form 8821 alone",
+          "Form 1099-INT",
+          "Form 2848"
+        ],
+        "optionsZh": [
+          "W-4 表",
+          "只有 8821 表",
+          "1099-INT 表",
+          "2848 表"
+        ],
+        "answer_en": "Form 2848",
+        "answer": "2848 表",
+        "sourceChapter": 18,
+        "sourceQuestion": 1
+      },
+      {
+        "id": "EA-006-2",
+        "prompt": "Form 8821 通常允许哪项操作？",
+        "prompt_en": "What does Form 8821 ordinarily permit?",
+        "reference": "Form 8821 是税务资料授权，不是代为出面办理的委托书。",
+        "reference_en": "Form 8821 authorizes access to information, not representation.",
+        "options": [
+          "Inspection or receipt of specified tax information",
+          "Endorsement of refund checks",
+          "Unlimited representation",
+          "Automatic Tax Court practice"
+        ],
+        "optionsZh": [
+          "查阅或接收指定税务资料",
+          "背书转让退税支票",
+          "不受限制地代理纳税人",
+          "自动获得税务法院执业权"
+        ],
+        "answer_en": "Inspection or receipt of specified tax information",
+        "answer": "查阅或接收指定税务资料",
+        "sourceChapter": 18,
+        "sourceQuestion": 2
+      },
+      {
+        "id": "EA-006-3",
+        "prompt": "仅凭一个 CAF 编号，可以确定什么？",
+        "prompt_en": "What does a CAF number establish by itself?",
+        "reference": "CAF 编号识别授权档案中的人员，不授予执业资格。",
+        "reference_en": "A CAF number identifies a participant in the authorization file; it is not a professional credential.",
+        "options": [
+          "The client's filing status",
+          "Unlimited return-signing authority",
+          "An authorization-file identifier, not professional eligibility",
+          "EA enrollment"
+        ],
+        "optionsZh": [
+          "客户的申报身份",
+          "无限制的代签权",
+          "税务授权档案中的识别编号，而非执业资格",
+          "已注册成为联邦税务师（EA）"
+        ],
+        "answer_en": "An authorization-file identifier, not professional eligibility",
+        "answer": "税务授权档案中的识别编号，而非执业资格",
+        "sourceChapter": 18,
+        "sourceQuestion": 3
+      },
+      {
+        "id": "EA-006-4",
+        "prompt": "共同报税的两位配偶都希望按一般程序用 Form 2848 委托代理。通常需要什么？",
+        "prompt_en": "Both spouses on a joint return want ordinary Form 2848 representation. What generally is required?",
+        "reference": "两位配偶各自签署授权，即使委托同一个人。",
+        "reference_en": "Each spouse executes a separate authorization, even when naming the same representative.",
+        "options": [
+          "A corporate return",
+          "One spouse's permission automatically covers both",
+          "No taxpayer signature",
+          "Separate Forms 2848 for each spouse"
+        ],
+        "optionsZh": [
+          "一份企业报税表",
+          "一位配偶的授权自动涵盖双方",
+          "不需要纳税人签名",
+          "配偶双方各自填写 Form 2848"
+        ],
+        "answer_en": "Separate Forms 2848 for each spouse",
+        "answer": "配偶双方各自填写 Form 2848",
+        "sourceChapter": 18,
+        "sourceQuestion": 4
+      },
+      {
+        "id": "EA-006-5",
+        "prompt": "一般的 Form 2848 是否自动授权代理人签署纳税人的每一份申报表？",
+        "prompt_en": "Does a general Form 2848 automatically authorize signing every taxpayer return?",
+        "reference": "代签权不是自动取得的，须符合适用规定。",
+        "reference_en": "Return-signing authority is conditional, not automatic.",
+        "options": [
+          "Yes",
+          "No, the applicable signing rules and authorization must be satisfied",
+          "Only if a CAF number exists",
+          "Only if there is a refund"
+        ],
+        "optionsZh": [
+          "是",
+          "否，必须符合适用的代签规定并取得相应授权",
+          "仅在有 CAF 编号时可以",
+          "仅在有退税时可以"
+        ],
+        "answer_en": "No, the applicable signing rules and authorization must be satisfied",
+        "answer": "否，必须符合适用的代签规定并取得相应授权",
+        "sourceChapter": 18,
+        "sourceQuestion": 5
+      }
+    ]
+  }
+]

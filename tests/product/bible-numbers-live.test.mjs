@@ -11,7 +11,7 @@ test("The live quiz uses only its approved scoped worker and preserves solo disc
   assert.match(html,/id="qr"/);
   assert.doesNotMatch(html,/https?:\/\//);
   const all=readFileSync("public/_headers","utf8");
-  assert.equal(all.split(origin).length,2);
+  assert.equal(all.split(origin).length,3);
   const suffix=all.split("/library/games/bible-numbers/live/*")[1];
   assert.ok(suffix.includes("connect-src 'self' "+origin));
   assert.ok(suffix.includes("Referrer-Policy: no-referrer"));

@@ -40,6 +40,10 @@ const games = [{
   },
 }];
 
+function LiveGameLink({game, zh}: {game: "bible" | "ea" | "john"; zh: boolean}) {
+  return <a href={`/library/games/live/${game}/`} className="ml-3 inline-flex min-h-12 items-center rounded-lg border px-5 font-medium text-primary hover:bg-muted">{zh ? "进入扫码抢答 →" : "Play live with a QR code →"}</a>;
+}
+
 export function BibleEnglishAdventureIntro({locale, compact = false}: {locale: Locale; compact?: boolean}) {
   const zh = locale === "zh-CN";
   const title = zh ? "圣经伴你学英语 · Bible English Adventure" : "Bible English Adventure — Learning Through the Gospel of John";
@@ -63,6 +67,7 @@ export function BibleEnglishAdventureIntro({locale, compact = false}: {locale: L
     <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "公开版采用WEB美式经典版与传统和合本，76关可直接学习。无需安装或注册；新增教学适配仍待教师复核。" : "Play all 76 lessons using the World English Bible Classic and Chinese Union Version. No installation or sign-in is needed. Adapted teaching content remains subject to teacher review."}</p>
     {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Standalone static player needs a full document navigation. */}
     <a href="/library/games/john/" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{zh ? "开始圣经英语闯关 →" : "Start Bible English Adventure →"}</a>
+    <LiveGameLink game="john" zh={zh} />
   </section>;
 }
 
@@ -108,6 +113,7 @@ export function LearningGames({locale}: {locale: Locale}) {
           <p className="mt-4 leading-7">{copy.description}</p>
           <p className="my-5 text-sm font-medium">{copy.detail}</p>
           <a href={`/library/games/${game.slug}${zh ? "" : "?en"}`} className="inline-flex min-h-12 items-center rounded-lg bg-primary px-6 font-medium text-primary-foreground hover:opacity-90">{zh ? "开始游戏 →" : "Play now →"}</a>
+          <LiveGameLink game={game.slug === "ea" ? "ea" : "bible"} zh={zh} />
           <p className="mt-5 text-sm leading-6 text-muted-foreground">{copy.note}</p>
         </div>
       </article>;
