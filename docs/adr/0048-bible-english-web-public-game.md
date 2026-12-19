@@ -68,3 +68,7 @@ Adds 42 WEBUS/CUV verse levels, 336 activities and verified chapter audio. Total
 ## Incremental public chapter 11
 
 Adds 57 public WEBUS/CUV verse levels and 456 challenges, for 536 levels and 4,288 activities. Source-exact audio verified, including the complete and separately audible thought groups in John 11:35. Preserve existing lessons, audio, certificates and QR entry.
+
+## Incremental public chapter 12
+
+Adds 50 public WEBUS/CUV verse levels and 400 activities. This completes the public intermediate certificate range (John 6–12), bringing the course to 586 levels and 4,688 interactions. Preserve existing lessons, audio, certificates and QR entry.
