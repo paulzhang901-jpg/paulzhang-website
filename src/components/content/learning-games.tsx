@@ -48,13 +48,13 @@ export function BibleEnglishAdventureIntro({locale, compact = false}: {locale: L
   const zh = locale === "zh-CN";
   const title = zh ? "圣经伴你学英语 · Bible English Adventure" : "Bible English Adventure — Learning Through the Gospel of John";
   const description = zh
-    ? "从一个词、一组意思，到一句能够说出口的英语。跟着《约翰福音》第一章和第二章，在理解中学习，在练习中成长。"
-    : "Move from a word to a thought group, then to a sentence you can say with confidence. Learn through understanding and practice with John chapters 1 and 2.";
+    ? "从一个词、一组意思，到一句能够说出口的英语。跟着《约翰福音》第一至第四章，在理解中学习，在练习中成长。"
+    : "Move from a word to a thought group, then to a sentence you can say with confidence. Learn through understanding and practice with John chapters 1–4.";
   return <section id="bible-english-adventure" aria-labelledby="bible-english-adventure-title" className="mt-8 rounded-2xl border bg-surface p-6 sm:p-8">
     <p className="text-sm font-semibold text-primary">{zh ? "圣经学习 · 英语提升 · 生命成长" : "Bible Study · English Learning · Spiritual Growth"}</p>
     <h2 id="bible-english-adventure-title" className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">{title}</h2>
     <p className="mt-4 leading-7">{description}</p>
-    <p className="mt-4 font-medium">{zh ? "第一章 51 关 ＋ 第二章 25 关 · 共 76 关、608 项互动挑战" : "51 lessons in John 1 + 25 in John 2 · 76 lessons and 608 interactive challenges"}</p>
+    <p className="mt-4 font-medium">{zh ? "第 1–4 章 · 共 166 关、1,328 项互动挑战" : "John 1–4 · 166 lessons and 1,328 interactive challenges"}</p>
     {!compact ? <>
       <ul className="mt-5 list-disc space-y-2 pl-5 leading-7">
         <li>{zh ? "学习核心词汇、发音和日常例句。" : "Explore key vocabulary, pronunciation, and everyday examples."}</li>
@@ -64,7 +64,7 @@ export function BibleEnglishAdventureIntro({locale, compact = false}: {locale: L
       </ul>
       <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "由张崇助牧师编写的现有教材改编，保留中文引导与英语学习内容。界面适配手机、平板和电脑；个人学习进度保存在当前浏览器，不上传个人练习录音。" : "Adapted from Rev. Paul Zhang’s existing textbook, with Chinese guidance and English learning activities. The interface is designed for phones, tablets, and computers. Personal progress stays in the current browser, and practice recordings are not uploaded."}</p>
     </> : null}
-    <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "公开版采用WEB美式经典版与传统和合本，76关可直接学习。无需安装或注册；新增教学适配仍待教师复核。" : "Play all 76 lessons using the World English Bible Classic and Chinese Union Version. No installation or sign-in is needed. Adapted teaching content remains subject to teacher review."}</p>
+    <p className="mt-5 text-sm leading-7 text-muted-foreground">{zh ? "公开版采用WEB美式经典版与传统和合本，166 关可直接学习，后续章节陆续开放。无需安装或注册；新增教学适配仍待教师复核。" : "Play all 166 currently available lessons using the World English Bible Classic and Chinese Union Version. No installation or sign-in is needed. Adapted teaching content remains subject to teacher review."}</p>
     {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Standalone static player needs a full document navigation. */}
     <a href="/library/games/john/" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{zh ? "开始圣经英语闯关 →" : "Start Bible English Adventure →"}</a>
     <LiveGameLink game="john" zh={zh} />

@@ -1,3 +1,4 @@
+import {CHAPTER_COUNTS,isLessonId} from './chapters.js';
 const spaces=s=>String(s).trim().replace(/\s+/g,' ');
 const str=x=>typeof x==='string'&&x.trim().length>0;
 const ident=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,90}$/.test(x);
@@ -5,8 +6,8 @@ const safeAudio=x=>x===undefined||x===null||x===''||(typeof x==='string'&&/^\/au
 export function validateLesson(l){
  const e=[];const fail=s=>e.push(s);
  if(!l||typeof l!=='object')return ['课程必须是对象'];
- if(l.schemaVersion!==1||!/^JOHN-(01|02)-\d{2}$/.test(l.id??''))fail('无效课程 ID / schemaVersion');
- if(!Number.isInteger(l.chapter)||!Number.isInteger(l.verse)||l.chapter<1||l.chapter>2||l.verse<1||l.verse>(l.chapter===1?51:25)||l.id!==`JOHN-${String(l.chapter).padStart(2,'0')}-${String(l.verse).padStart(2,'0')}`)fail('经节编号不一致');
+ if(l.schemaVersion!==1||!isLessonId(l.id))fail('无效课程 ID / schemaVersion');
+ if(!Number.isInteger(l.chapter)||!Number.isInteger(l.verse)||l.chapter<1||l.chapter>21||l.verse<1||l.verse>CHAPTER_COUNTS[l.chapter]||l.id!==`JOHN-${String(l.chapter).padStart(2,'0')}-${String(l.verse).padStart(2,'0')}`)fail('经节编号不一致');
  for(const k of ['title','titleEn','reference','teachingNotes'])if(!str(l[k]))fail('缺少 '+k);
  for(const k of ['en','zh','translationEn','translationZh','permissions','note'])if(!str(l.scripture?.[k]))fail('缺少经文字段 '+k);
  if(l.scripture?.audioPermission!==true||l.edition!=='WEBUS'||l.scripture?.textAudioLicense!=='PUBLIC_DOMAIN')fail('公开版必须使用已记录的公有领域WEB文本');

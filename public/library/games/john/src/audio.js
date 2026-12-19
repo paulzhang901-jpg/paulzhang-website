@@ -11,14 +11,22 @@ function unlockPlayer(){
  const u=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));a.src=u;active=a;
  const primed=a.play();Promise.resolve(primed).catch(()=>{}).finally(()=>URL.revokeObjectURL(u));return a;
 }
-let active=null,timer=null,generation=0,indexPromise=null;
+let active=null,timer=null,generation=0;
 let recorder=null,stream=null,chunks=[],blobURL=null,recordGeneration=0,recordTimer=null;
 export function stopAudio(){generation++;clearTimeout(timer);if(active?.pause){active.onended=null;active.onerror=null;active.pause();}if('speechSynthesis' in window)window.speechSynthesis.cancel();active=null;if(activeObjectURL){URL.revokeObjectURL(activeObjectURL);activeObjectURL=null;}}
-async function audioIndex(){if(!indexPromise)indexPromise=fetch(new URL('media/audio/index.json?v=20261217-audio2',document.baseURI)).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>{indexPromise=null;return {entries:{}};});return indexPromise;}
+const chapterIndexes=new Map();
+async function audioIndex(reference=''){
+ const key=/^JOHN-(0[1-9]|1[0-9]|2[01])-\d{2}$/.exec(reference)?.[1]??'all';
+ if(!chapterIndexes.has(key)){
+  const file=key==='all'?'index.json':'chapter-'+key+'-index.json';
+  chapterIndexes.set(key,fetch(new URL('media/audio/'+file+'?v=john-public-ch4-1',document.baseURI)).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>{chapterIndexes.delete(key);return {entries:{}};}));
+ }
+ return chapterIndexes.get(key);
+}
 export async function speak(text,{lang='en-US',rate=1,repeat=1,scripture=false,reference='',groupId='',onStatus=()=>{},onEnd=()=>{},onProgress=()=>{}}={}){
  stopAudio();const audio=unlockPlayer();const gen=generation;const speed=normalizeRate(rate);const repetitions=[1,2,3].includes(Number(repeat))?Number(repeat):1;
  if(!['en-US','zh-CN'].includes(lang)){onStatus('不支持的语言；不会混用中英文音色。');onEnd();return;}
- onStatus('正在准备示范朗读…');const index=await audioIndex();if(gen!==generation)return;const entry=scripture?(groupId?index.scriptureEntries?.[reference]?.groups?.[groupId]:index.scriptureEntries?.[reference]?.full):index.entries?.[lang+'\n'+text];
+ onStatus('正在准备示范朗读…');const index=await audioIndex(reference);if(gen!==generation)return;const entry=scripture?(groupId?index.scriptureEntries?.[reference]?.groups?.[groupId]:index.scriptureEntries?.[reference]?.full):index.entries?.[lang+'\n'+text];
  if(scripture&&entry&&(!canUseRecording(entry,true,reference)||entry.text!==text)){onStatus('本节经文的朗读音频暂不可用，不会改播其他译本。');onEnd();return;}
  const done=()=>{if(gen!==generation)return;clearTimeout(timer);active=null;if(activeObjectURL){URL.revokeObjectURL(activeObjectURL);activeObjectURL=null;}onEnd();};
  let fallbackStarted=false;

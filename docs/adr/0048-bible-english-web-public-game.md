@@ -32,3 +32,7 @@ https://developers.cloudflare.com/pages/configuration/headers/
 ## Audio transport detail
 
 Small immutable byte-range banks carry the already-verified MP3 clips verbatim. Each entry supplies byte offsets and its individual MP3 SHA256. The player checks the received bytes before creating a local audio/mpeg blob. HTTP206 is preferred; a bounded-bank HTTP200 fallback slices the requested original bytes. No isolated words are concatenated into Scripture sentences. Original individual source files remain in the author project; this is transport packing only.
+
+## Incremental public chapters 3–4
+
+Owner authorized on 2026-12-19. Preserve the public Chapters 1–2 lesson files, player progress key, voice controls and live-quiz entry. Import only validated WEBUS/CUV Chapters 3 and 4 (90 additional verse levels, 720 challenges), their matching on-demand audio, and the navigation needed for chapters already released. Remaining chapters are not yet playable. Keep private source textbooks/NIV, intermediate audio, checkpoints and review logs out of the website. Existing static hosting, privacy, main-only release gate and teacher-review notice remain intact. Preserve prior clip bytes and published audio mappings; use chapter indexes to limit downloads as the book grows. The original small global index remains unchanged for old browsers and the audio-check screen; new lessons read their own chapter indexes rather than an oversized whole-book manifest.
