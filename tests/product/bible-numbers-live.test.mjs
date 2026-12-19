@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const live="public/library/games/bible-numbers/live/";
+const origin="https://paulzhang-bible-numbers-live.paulzhang901.workers.dev";
+test("The live quiz uses only its approved scoped worker and preserves solo discovery",()=>{
+  const html=readFileSync(live+"index.html","utf8");
+  const settings=readFileSync(live+"settings.js","utf8");
+  assert.ok(settings.includes(origin));
+  assert.match(html,/id="joinForm"/);
+  assert.match(html,/id="qr"/);
+  assert.doesNotMatch(html,/https?:\/\//);
+  const all=readFileSync("public/_headers","utf8");
+  assert.equal(all.split(origin).length,2);
+  const suffix=all.split("/library/games/bible-numbers/live/*")[1];
+  assert.ok(suffix.includes("connect-src 'self' "+origin));
+  assert.ok(suffix.includes("Referrer-Policy: no-referrer"));
+  assert.match(readFileSync("src/components/content/learning-games.tsx","utf8"),/进入扫码抢答/);
+  assert.match(readFileSync("public/library/games/bible-numbers/index.html","utf8"),/进入扫码抢答/);
+  const bank=JSON.parse(readFileSync("services/bible-numbers-live/worker/bank.json","utf8"));
+  assert.equal(bank.length,200);
+  assert.ok(bank.every(set=>set.length===5));
+});

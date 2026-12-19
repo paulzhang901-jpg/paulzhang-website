@@ -75,3 +75,5 @@ ADR-0040 authorizes only the two fixed No More Delay YouTube bindings and locale
 [ADR-0044](../adr/0044-local-publishing-studio.md) accepts a local-only V1 editorial operations workspace and bounded Codex worker. Exact-version owner-approved finalized Markdown may proceed through protected PR merge, existing main deployment, production verification and vault archive synchronization without another routine publication confirmation. It adds no public route or reader identity feature. Required independent reviews/checks, exceptional-action stops and vault governance remain binding. Architecture acceptance is separate from implementation and Git integration.
 
 [ADR-0047](../adr/0047-library-learning-games.md) adds the Learning Games collection at `/library/games` and `/en/library/games`. Both link to the shared exercises at `/library/games/ea` and `/library/games/bible`. These are Library resources, outside the article taxonomy.
+
+The dedicated live-room extension under the existing Library game, its 4-hour room state and single Worker origin are recorded separately in [ADR-0049](../adr/0049-bible-numbers-live.md). The main website is still a static export.

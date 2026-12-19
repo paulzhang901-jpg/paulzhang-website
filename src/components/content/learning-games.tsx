@@ -94,6 +94,7 @@ export function LearningGames({locale}: {locale: Locale}) {
       <h2 id="bible-numbers-title" className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">{zh ? "圣经数字与真理知识大全" : "Bible Numbers & Truth Quiz"}</h2>
       <p className="mt-4 leading-7">{zh ? "200 组、1,000 道双语题。点选英文作答，卡住时可求助或查经。答完听美式女声，再跟读一遍。" : "Explore 200 sets and 1,000 bilingual questions. Choose an answer in English, ask for a clue or read Scripture, then listen and repeat with American English audio."}</p>
       <a href={zh ? "/library/games/bible-numbers/" : "/library/games/bible-numbers/?en"} className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{zh ? "开始个人练习 →" : "Start solo practice →"}</a>
+      <a href={zh ? "/library/games/bible-numbers/live/" : "/library/games/bible-numbers/live/?en"} className="mt-5 ml-3 inline-flex min-h-12 items-center rounded-lg border px-5 font-medium text-primary hover:bg-muted">{zh ? "进入扫码抢答 →" : "Open the live quiz →"}</a>
     </section>
 
     {games.map(game => {
