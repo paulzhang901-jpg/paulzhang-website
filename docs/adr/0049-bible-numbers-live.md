@@ -19,3 +19,7 @@ Add a separately titled live classroom mode below the existing Bible Numbers pra
 ## Verification
 
 Host plus two independent phone-size browsers must create a room, read a real QR, join, answer, verify first-correct scoring and advance. Test against the live production origins after the existing Pages deployment completes. Keep the static frontend and deployable Worker source together in the project; the Worker remains separate from the static output. The existing solo route stays available if live service is unavailable.
+
+## Celebration and certificates
+
+The participant limit remains 50 per room. Rank by server score, using the same rank for tied scores. After the server reveals a question, correct participants see confetti; the host celebrates when at least one participant got it right. The optional synthesized sound is generated on the current device, and movement respects reduced-motion settings. Final first-place certificate images are generated in the browser for the winners and host, include the nickname and score, and are never saved by the server. No certificate is awarded if nobody scores. No new permission, provider, persistent participant data or API is required.
