@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="description" content="200 组、1,000 道中英文圣经问答，内置美式英语朗读、经文和答题提示。"><link rel="canonical" href="https://paulzhang.org/library/games/bible-numbers/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圣经数字与真理知识大全 · 英语答题</title>
+<style>
+:root{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222c27;background:#ecefe7;--green:#174c3c;--ink:#183c31;--line:#d6ded5;--soft:#ecf3ea;--muted:#536862;--paper:#fcfcf7}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0} button,select{font:inherit} button{cursor:pointer} button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9b5c05;outline-offset:3px}
+header{background:#133f33;color:white;border-bottom:5px solid #c4aa65} .shell{max-width:860px;margin:auto;padding:18px clamp(14px,4vw,32px)} .kicker{font-size:.79rem;letter-spacing:.11em;color:#f1db9a;font-weight:750;margin:0 0 4px} h1{font-size:clamp(1.24rem,4.3vw,2rem);margin:0;font-weight:790} header p:last-child{margin:.28rem 0 0;color:#d4e8df;font-size:.9rem}
+.panel{margin:5px 0 17px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:clamp(14px,4vw,31px);box-shadow:0 12px 32px #172d1e0c} h2,h3,p{margin:0} h2{line-height:1.22;font-size:clamp(1.3rem,4.5vw,1.86rem);color:var(--ink)} h3{color:var(--ink)} .muted{color:var(--muted);font-size:.86rem;line-height:1.5} .intro{margin:9px 0 20px}.intro p+p{margin-top:4px} label{font-weight:760;display:block;margin:15px 0 6px}
+select{width:100%;padding:11px;border:1px solid #a8beb0;border-radius:9px;background:white;color:#18332b;text-overflow:ellipsis;min-height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.actions{margin-top:17px}.btn{border:1px solid #a9bdb1;color:#204839;background:#fff;border-radius:9px;padding:9px 13px;min-height:43px;font-weight:720}.btn:hover{background:#e6f0e9}.main{background:var(--green);border-color:var(--green);color:#fff}.main:hover{background:#23604e}.btn[aria-expanded="true"],.btn[aria-pressed="true"]{background:var(--soft);border-color:#527d67} .head{justify-content:space-between;margin-bottom:7px}.mini{font-size:.82rem;min-height:36px}.stat{display:flex;justify-content:space-between;gap:6px;align-items:center;color:#344f43;font-size:.84rem;font-weight:720;margin:4px 0 6px}
+progress{width:100%;height:7px;display:block;accent-color:var(--green);margin-bottom:19px} .tools{margin-top:11px} .zquestion{color:#324e42;font-size:1.01rem;line-height:1.48;padding:9px 0 0}.choices{display:grid;gap:8px;margin-top:15px}
+.choice{display:flex;align-items:center;gap:11px;text-align:left;background:#fff;color:#24352e;border:1px solid #bacbc0;border-radius:10px;padding:9px 12px;min-height:52px;line-height:1.3;font-weight:620;transition:background .15s}.choice:not(:disabled):hover{background:#eff6f1;border-color:#658a75}.choice:disabled{cursor:default}.choice b{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:#e8f0ea;color:#214636}.choice.ok{background:#ddf1e3;border-color:#3d8057}.choice.no{background:#fae8e5;border-color:#a6504a}.choice.ok b{background:#276542;color:#fff}.choice.no b{background:#944b41;color:#fff}
+.help{margin-top:17px;border-top:1px solid var(--line);padding-top:10px}.help .row{margin-top:8px} .support,.feedback{margin-top:10px;background:#edf3ec;border:1px solid #cfdfd2;padding:12px 14px;border-radius:10px;line-height:1.55}.support:empty{display:none}.support p+p,.feedback p+p{margin-top:7px}.scripture{max-height:320px;overflow-y:auto;overscroll-behavior:contain}.passage summary{cursor:pointer;color:#214837;font-weight:700;padding:.45em 0}.passage p{margin:4px 0}.verse-focus{border-left:3px solid #4f8464;background:#e5f0e8;padding:4px 8px}.verse-n{font-size:.8rem;color:#436151;margin-right:5px;font-weight:750}.answer{font-size:1.13rem;color:#132f29;font-weight:720}.footer{font-size:.79rem;color:#556961;line-height:1.5;margin:0 3px 14px}.footer a{color:#245e48}.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.metrics{min-width:95px;flex:1;border-radius:10px;padding:10px;background:#e9f1e9;color:#194634}.metrics strong{display:block;font-size:1.4rem}.metrics span{font-size:.85rem}.sr-only{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<header><div class="shell"><p class="kicker">BIBLE + ENGLISH · 张崇助 PAUL ZHANG</p><h1>圣经数字与真理知识大全</h1><p lang="en">Bible Numbers &amp; Truth Quiz · English Challenge · 高清女声版</p></div></header>
+<main class="shell"><p class="footer"><a href="/library/games">‹ 返回学习游戏 · Learning Games</a></p>
+<section id="setup" class="panel" aria-labelledby="startTitle">
+<h2 id="startTitle">用英语答题，用圣经找答案</h2>
+<div class="intro"><p>200 组 · 1,000 题。点选英文答案，不用打字。</p><p class="muted">看不懂可以看中文；找不到答案可以看提示、排除选项或翻读经文。答完再听一句英文，跟着读。</p></div>
+<label for="mode">学习模式 · Mode</label>
+<select id="mode"><option value="bi">中英辅助 · Bilingual support</option><option value="en">英文挑战 · English challenge</option></select>
+<label for="group">选一组 · Topic</label><select id="group"></select>
+<div class="row actions"><button class="btn main" id="start">开始本组 · Play 5</button><button class="btn" id="random">随机挑战 · Play 10</button></div>
+<p class="muted" style="margin-top:14px">两种模式都选英文答案。提示和查经不扣分，结果会区分独立答对与求助后答对。</p>
+</section>
+<section id="game" class="panel" hidden aria-labelledby="question">
+<div class="row head"><button id="home" class="btn mini">‹ 选题 · Topics</button><span id="groupName" class="muted"></span></div>
+<div class="stat"><span id="progress"></span><span id="score"></span></div>
+<progress id="meter"></progress>
+<h2 id="question" lang="en" tabindex="-1"></h2>
+<p id="questionZh" class="zquestion" hidden></p>
+<div class="row tools"><button class="btn mini" id="listenQ">▶ 听英文题 · Listen</button><button class="btn mini" id="translate" aria-expanded="false" aria-controls="questionZh">看中文 · Chinese</button><button class="btn mini" id="slowAudio" type="button" aria-pressed="false">慢速 · Slow</button></div>
+<div id="choices" class="choices" role="group" aria-label="English answer choices"></div>
+<div id="helpBar" class="help">
+<h3 id="helpTitle">需要帮忙？ · Need help?</h3>
+<div class="row"><button id="hint" class="btn mini" aria-controls="support" aria-expanded="false">💡 提示 · Hint</button><button id="half" class="btn mini">½ 排除选项 · 50:50</button><button id="bible" class="btn mini" aria-controls="support" aria-expanded="false">📖 翻看圣经 · Open Bible</button><button id="skip" class="btn mini">先跳过 · Skip</button></div>
+</div>
+<div id="feedback" class="feedback" aria-live="polite" hidden></div>
+<div id="support" class="support" aria-live="polite"></div>
+<div class="row actions"><button id="next" class="btn main" hidden>下一题 · Next ›</button></div>
+<p id="speechStatus" class="muted" role="status"></p>
+</section>
+<section id="end" class="panel" hidden>
+<h2 id="endTitle" tabindex="-1">本轮完成 · Round complete</h2>
+<div id="scoreValues" class="stats"></div>
+<p id="endDetails" class="muted" style="margin-top:12px"></p>
+<div class="row actions"><button id="review" class="btn main">重练错题和跳过的题 · Retry missed</button><button id="again" class="btn">再玩一轮 · Play again</button><button id="endHome" class="btn">返回选题 · Topics</button></div>
+</section>
+<div class="footer">经文来源 · Bible texts: <a href="https://ebible.org/details.php?id=cmn-cu89s" target="_blank" rel="noopener">简体新标点和合本</a> / <a href="https://ebible.org/details.php?id=eng-web" target="_blank" rel="noopener">World English Bible Classic</a>。两种经文已内置，可离线翻读；题目和答案使用内置的美式女声录音，不依赖系统语音。答案选项为练习设计，不是另一种经文译本。</div>
+</main>
+<script src="/library/games/bible-numbers/bank-groups.js"></script>
+<script src="/library/games/bible-numbers/bank-en.js"></script>
+<script src="/library/games/bible-numbers/bank-zh.js"></script>
+
+<script>
+'use strict';
+const D={groups:globalThis.BN_GROUPS,en:globalThis.BN_EN,zh:globalThis.BN_ZH}, $=id=>document.getElementById(id);
+const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n};
+if(new URLSearchParams(location.search).has('en')) $('mode').value='en';
+for(const g of D.groups) $('group').add(new Option(String(g.id).padStart(3,'0')+' · '+g.title+' / '+g.title_en,g.id));
+const pick=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hints={
+ 'BN-001-1':['留意创造叙事第一次提到「晚上」和「早晨」的地方。','Look for the first mention of evening and morning.'],
+ 'BN-001-2':['注意旱地出现后，神接着吩咐地做什么。','Notice God’s next command to the land.'],
+ 'BN-001-3':['这里问的是管理昼夜的光体，不是首次出现的光。','Look for the lights that govern day and night, not the first appearance of light.'],
+ 'BN-001-4':['找水里和天空同时出现生物的那一天。','Find the day when creatures appear in both water and sky.'],
+ 'BN-001-5':['找神对「这一天」做的两件事，不只是他停止了工作。','Look for two things God does to the day itself, not just what he stops doing.']
+};
+const focus={
+ boolean:['找一找经文有没有明确说明题目里的说法。','Check whether the passage actually states what the question claims.'],
+ number:['留意原文的数目和单位，也看看问的是总数还是其中一部分。','Look for the number and its unit. Is the question asking for the total or only part of it?'],
+ person:['找出做这件事或说这句话的人，留意谁在说、谁在听。','Identify who did the action or spoke the words. Notice who is speaking and who is listening.'],
+ place:['留意经文的地点，以及人物是从哪里来或往哪里去。','Look for place names and notice whether someone is arriving or leaving.'],
+ quality:['留意经文列出的品格，特别是题目提到的前后顺序。','Find the qualities listed in the passage and notice their order.'],
+ cause:['在经文里找原因或目的，而不只看发生了什么。','Look for the reason or purpose, not just what happened.'],
+ action:['留意题目所问的人物，找出描述其行动或回应的动词。','Find the person in the question and look for the verb that describes the action or response.'],
+ detail:['对照题目里的关键词，留意经文中的物件、称呼或描述。','Match the key words in the question with the object, name, or description in the passage.']
+};
+let round=[],original=[],at=0,where='',q,letters=[],cut=new Set(),used=false,locked=false,showZh=false,mode='bi',pane='',logs=[];
+function screen(id){stopAudio();for(const k of ['setup','game','end'])$(k).hidden=k!==id;window.scrollTo(0,0)}
+function begin(items,label,keep=false){if(!keep){mode=$('mode').value;original=[...items]}
+ round=items;where=label;at=0;logs=[];screen('game');render();}
+function render(){
+ stopAudio();q=round[at];locked=false;used=false;showZh=false;pane='';cut=new Set();
+ letters=pick(q.options).map((o,i)=>({o,label:'ABCD'[i]}));
+ $('groupName').textContent=where;
+ $('progress').textContent=(at+1)+' / '+round.length;
+ $('score').textContent='答对 · Correct '+logs.filter(x=>x.result==='ok').length;
+ $('meter').max=round.length;$('meter').value=at+1;
+ $('question').textContent=q.prompt_en;$('questionZh').textContent=q.prompt;
+ $('questionZh').hidden=true;$('translate').setAttribute('aria-expanded','false');$('translate').textContent='看中文 · Chinese';
+ $('translate').hidden=false;$('hint').hidden=false;$('half').hidden=q.options.length<=2;$('skip').hidden=false;
+ $('feedback').hidden=true;$('next').hidden=true;$('speechStatus').textContent='';
+ $('helpTitle').textContent='需要帮忙？ · Need help?';
+ redrawChoices(null);showPane('');$('question').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function redrawChoices(chosen){
+ $('choices').replaceChildren(...letters.map(({o,label})=>{
+    const b=el('button',undefined,'choice');b.type='button';b.lang='en';b.append(el('b',label),el('span',o));
+    b.hidden=cut.has(o);b.disabled=locked;
+    if(locked && o===q.answer_en){b.classList.add('ok');b.append(el('span','✓'))}
+    else if(locked && o===chosen){b.classList.add('no');b.append(el('span','✕'))}
+    b.onclick=()=>finish(o);return b;
+ }));
+}
+// From user-initiated clicks, play a bundled offline MP3. Never invoke browser speech synthesis.
+const player=new Audio(); player.preload='none';
+let slow=false, playToken=0;
+function stopAudio(){
+ ++playToken;
+ player.pause();
+ player.removeAttribute('src');
+ player.load();
+ $('speechStatus').textContent='';
+}
+function playClip(type){
+ stopAudio();
+ const run=playToken;
+ const st=$('speechStatus');
+ player.src='/library/games/bible-numbers/audio/'+q.id+'-'+type+'.mp3';
+ player.volume=1;
+ player.playbackRate=slow?.79:1;
+ if ('preservesPitch' in player) player.preservesPitch=true;
+ if ('webkitPreservesPitch' in player) player.webkitPreservesPitch=true;
+ const playing=player.play();
+ if(playing)playing.catch(e=>{
+  if(run===playToken&&e.name!=='AbortError')st.textContent='无法播放。请先解压整个 ZIP，并把 audio 文件夹和游戏网页放在一起。';
+ });
+}
+$('slowAudio').onclick=()=>{
+ slow=!slow;
+ $('slowAudio').setAttribute('aria-pressed',String(slow));
+ $('slowAudio').textContent=slow?'✓ 慢速 · Slow':'慢速 · Slow';
+ if(player.getAttribute('src'))player.playbackRate=slow?.79:1;
+};
+function showPane(k){
+ pane=k;$('hint').setAttribute('aria-expanded',String(k==='hint'));$('bible').setAttribute('aria-expanded',String(k==='bible'));
+ const box=$('support');box.replaceChildren();
+ if(!k)return;
+ if(k==='hint'){
+   const h=hints[q.id]||focus[q.kind]||focus.detail;
+   const en=el('p',h[1]);en.lang='en';box.append(el('strong','查找线索 · Clue'),el('p',h[0]),en,el('p',q.reference+' / '+q.reference_en,'muted'));return;
+ }
+ const sc=el('div',undefined,'scripture');
+ const bibtitle=el('h3','翻看圣经 · Read the passage');box.append(bibtitle,el('p',q.reference+' / '+q.reference_en,'muted'),sc);
+ function makeVerse(v,pair,highlight){
+   const line=el('div',undefined,highlight?'verse-focus':'');const ep=el('p');ep.lang='en';ep.append(el('span',String(v),'verse-n'),document.createTextNode(pair[0]||'—'));line.append(ep);
+   if(mode==='bi'||showZh||locked){const cp=el('p');cp.append(el('span',String(v),'verse-n'),document.createTextNode(pair[1]||'—'));line.append(cp);}
+   return line;
+ }
+ const byChapter=new Map();
+ for(const [key,lo,hi] of q.passages){if(!byChapter.has(key))byChapter.set(key,[]);byChapter.get(key).push([lo,hi]);}
+ for(const [key,ranges] of byChapter){
+   const block=el('div',undefined,'passage');
+   const isHit=v=>ranges.some(([lo,hi])=>v>=lo&&v<=hi);
+   const numbers=[...new Set([...Object.keys(D.en[key]),...Object.keys(D.zh[key])])].map(Number).sort((a,b)=>a-b);
+   for(const v of numbers.filter(isHit))block.append(makeVerse(v,[D.en[key][v],D.zh[key][v]],true));
+   const details=el('details');const summary=el('summary','翻读本章 · Read whole chapter ('+key+')');details.append(summary);
+   details.addEventListener('toggle',()=>{if(details.open&&details.children.length===1)for(const v of numbers)details.append(makeVerse(v,[D.en[key][v],D.zh[key][v]],isHit(v)));});
+   block.append(details);sc.append(block);
+ }
+}
+function practiceLine(q){
+ if(q.id==='BN-001-1')return 'On the first day.';
+ const a=q.answer_en.trim();
+ if(/^(yes|no)\.?$/i.test(a))return a.replace(/\.$/,'')+'.';
+ return /[.!?]$/.test(a)?a:a+'.';
+}
+function finish(chosen){
+ if(locked)return;locked=true;const result=chosen==null?'skip':chosen===q.answer_en?'ok':'wrong';logs.push({q,result,used});redrawChoices(chosen);
+ const f=$('feedback'), answer=practiceLine(q);
+ const fHead=el('h3',result==='skip'?'先记下来 · Skipped':result==='wrong'?'还差一点 · Not quite':used?'答对了（有求助）· Correct with help':'独立答对 · Correct');fHead.tabIndex=-1;
+ const line=el('p',answer,'answer');line.lang='en';
+ const hear=el('button','▶ 听答案，跟着说 · Listen & repeat','btn mini');hear.id='listenA';hear.onclick=()=>playClip('a');
+ const sub=el('p','中文：'+q.answer);const ref=el('p',q.reference+' / '+q.reference_en,'muted');
+ const frame=[
+  [/^How many\b/i,'How many …? = 有多少……？'],
+  [/^How long\b/i,'How long …? = 多久……？'],
+  [/^(?:On (?:which|what) day|Which day)\b/i,'On which day …? = 在哪一天……？'],
+  [/^Where\b/i,'Where …? = 在哪里……？'],
+  [/^When\b/i,'When …? = 什么时候……？'],
+  [/^Why\b/i,'Why …? = 为什么……？'],
+  [/^Who(?:m)?\b/i,'Who …? = 谁……？'],
+  [/^Whose\b/i,'Whose …? = 谁的……？'],
+  [/^What\b/i,'What …? = 什么……？'],
+  [/^Which\b/i,'Which …? = 哪一个……？']
+ ].find(([re])=>re.test(q.prompt_en));
+ f.replaceChildren(fHead,line,sub,ref,hear);
+ if(frame){const note=el('p','英文句型 · '+frame[1],'muted');note.style.marginTop='8px';f.append(note);}f.hidden=false;
+ $('helpTitle').textContent='继续查经 · Keep exploring';$('hint').hidden=true;$('half').hidden=true;$('skip').hidden=true;showPane('');
+ $('next').hidden=false;$('next').textContent=at+1<round.length?'下一题 · Next ›':'看成绩 · See results';
+ $('score').textContent='答对 · Correct '+logs.filter(x=>x.result==='ok').length;
+ fHead.focus();
+}
+function result(){
+ screen('end');
+ const correct=logs.filter(x=>x.result==='ok'), independent=correct.filter(x=>!x.used), miss=logs.filter(x=>x.result!=='ok');
+ const counts=[[correct.length+' / '+round.length,'答对 · Correct'],[independent.length,'独立答对 · Unassisted'],[logs.filter(x=>x.result==='skip').length,'跳过 · Skipped']];
+ $('scoreValues').replaceChildren(...counts.map(([value,label])=>{const d=el('div',undefined,'metrics');d.append(el('strong',value),el('span',label));return d}));
+ $('endDetails').textContent='求助后答对 '+(correct.length-independent.length)+' 题；答错 '+logs.filter(x=>x.result==='wrong').length+' 题。';
+ $('review').hidden=!miss.length;$('review').onclick=()=>begin(miss.map(x=>x.q),'重练 · Retry',true);
+ $('again').onclick=()=>begin(original,'再玩一轮 · Replay',true);
+ $('endTitle').focus({preventScroll:true});
+}
+$('start').onclick=()=>{const g=D.groups.find(x=>x.id===Number($('group').value));begin(g.items,'第 '+g.id+' 组 · Set '+g.id)};
+$('random').onclick=()=>begin(pick(D.groups.flatMap(g=>g.items)).slice(0,10),'随机挑战 · Mixed round');
+$('home').onclick=$('endHome').onclick=()=>{screen('setup');$('group').focus({preventScroll:true})};
+$('translate').onclick=()=>{showZh=!showZh;$('questionZh').hidden=!showZh;$('translate').textContent=showZh?'隐藏中文 · Hide Chinese':'看中文 · Chinese';$('translate').setAttribute('aria-expanded',String(showZh));if(pane==='bible')showPane('bible')};
+$('listenQ').onclick=()=>playClip('q');
+$('hint').onclick=()=>{if(pane!=='hint'){used=true;showPane('hint')}else showPane('')};
+$('half').onclick=()=>{if(locked)return;used=true;const keep=pick(letters.filter(x=>x.o!==q.answer_en))[0].o;cut=new Set(letters.filter(x=>x.o!==q.answer_en&&x.o!==keep).map(x=>x.o));redrawChoices(null);$('half').hidden=true;$('choices').querySelector('button:not([hidden])').focus({preventScroll:true});};
+$('bible').onclick=()=>{if(pane!=='bible'){if(!locked)used=true;showPane('bible');$('support').scrollIntoView({block:'nearest'})}else showPane('')};
+$('skip').onclick=()=>finish(null);
+$('next').onclick=()=>{if(!locked)return;if(++at>=round.length)result();else render();};
+document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.altKey||e.ctrlKey||$('game').hidden||locked)return;const hit=letters.find(x=>x.label===e.key.toUpperCase()&&!cut.has(x.o));if(hit){e.preventDefault();finish(hit.o)}});
+</script>
+</body>
+</html>
