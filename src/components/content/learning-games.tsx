@@ -79,7 +79,7 @@ export function gamesMetadata(locale: Locale) {
   const base = metadataForCollectionRoute("library", "games", locale);
   const zh = locale === "zh-CN";
   const title = zh ? "学习游戏" : "Learning Games";
-  const description = zh ? "在圣经大冒险和云海税务探险中练听力、拼问句，也可以分队挑战圣经知识。" : "Practice English with Bible Voyage and Tax Adventure in the Clouds.";
+  const description = zh ? "畅玩《美国公民之路》《圣经大冒险》和《云海税务探险》，边闯关边学英语。" : "Practice English with Road to U.S. Citizenship, Bible Voyage, and Tax Adventure in the Clouds.";
   return {...base, title, description, openGraph: {title, description, locale}};
 }
 
@@ -97,6 +97,14 @@ export function LearningGames({locale}: {locale: Locale}) {
     <Link href={(zh ? "/library" : "/en/library") as Route} className="text-sm text-primary underline">{zh ? "← 返回真理资料库" : "← Back to the Library"}</Link>
     <h1 className="mt-6 font-serif text-4xl sm:text-5xl">{zh ? "学习游戏" : "Learning Games"}</h1>
     <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{zh ? "选一款游戏，听一句，跟读一句。答错的内容会存入错题本，随时可以再练。" : "Choose a game, listen and repeat. Missed questions are saved on this device for another try."}</p>
+    <section id="us-citizenship" aria-labelledby="us-citizenship-title" className="mt-8 rounded-2xl border bg-surface p-6 sm:p-8">
+      <p className="text-sm font-semibold text-primary">{zh ? "美国公民知识 · 实用英语" : "U.S. civics · Practical English"}</p>
+      <h2 id="us-citizenship-title" className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">{zh ? "美国公民之路 · 2025" : "Road to U.S. Citizenship · 2025"}</h2>
+      <p className="mt-4 leading-7">{zh ? "用中英双语学 128 道公民知识题，听示范、跟读对比，再试试模拟口试。另有 30 天词汇练习、阶段奖章和独立学习结业证书。" : "Study 128 civics questions with Chinese and English support, listen and record yourself, and try a mock oral test. Includes a 30-day vocabulary program, badges and an independent completion certificate."}</p>
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The static game opens as a standalone document. */}
+      <a href="/library/games/us-citizenship/" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{zh ? "免费开始游戏 →" : "Play for free →"}</a>
+      <p className="mt-4 text-sm leading-6 text-muted-foreground">{zh ? "无需注册。录音、录像和学习进度只保留在当前浏览器。独立练习，非 USCIS 官方网站。" : "No sign-in required. Recordings and progress stay in this browser. This is independent practice, not a USCIS website."}</p>
+    </section>
     <BibleEnglishAdventureIntro locale={locale} />
     <section id="bible-numbers" aria-labelledby="bible-numbers-title" className="mt-8 rounded-2xl border bg-surface p-6 sm:p-8">
       <p className="text-sm font-semibold text-primary">{zh ? "圣经知识 · 美式英语" : "Bible knowledge · American English"}</p>

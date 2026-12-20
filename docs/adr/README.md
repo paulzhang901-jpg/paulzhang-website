@@ -86,3 +86,5 @@ None.
 - [0047 Library learning games](./0047-library-learning-games.md) — V1 bilingual catalogue and shared EA exercise.
 
 - [0049 Bible Numbers live rounds](./0049-bible-numbers-live.md) — Owner-authorized live classroom mode and bounded separate room service.
+
+- [0050 Road to U.S. Citizenship](./0050-road-to-us-citizenship.md) — Owner-authorized static Library game with browser-local speaking practice.
