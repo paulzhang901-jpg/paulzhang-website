@@ -46,3 +46,19 @@ test("an absent English edition does not fabricate a URL, and a future publicati
   const prior = new Date("2026-12-13T15:00:00Z");
   assert.deepEqual(buildChurchSermonFeed([latest], repo, prior).sermons, []);
 });
+
+test("Christmas Sunday is first for the installed App feed, with exact bilingual sermon links", async () => {
+  const feed = buildChurchSermonFeed(sundayWeeklyHistory, await getContentRepository(), new Date("2026-12-20T23:00:00Z"));
+  assert.equal(feed.version, 1);
+  const row = feed.sermons[0];
+  assert.equal(row.date, "2026-12-20");
+  assert.equal(row.id, "sermon-matthew-1-20-21");
+  assert.equal(row.titleZh, "耶稣降生");
+  assert.equal(row.titleEn, "The Birth of Jesus");
+  assert.equal(row.urlZh, "https://paulzhang.org/library/the-birth-of-jesus");
+  assert.equal(row.urlEn, "https://paulzhang.org/en/library/the-birth-of-jesus");
+  assert.equal(row.outlineZh.length, 3);
+  assert.equal(row.outlineEn.length, 3);
+  assert.equal(row.youtubeUrl, null);
+  assert.equal(feed.sermons[1].date, "2026-12-13");
+});
