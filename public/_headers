@@ -37,3 +37,10 @@ https://:version.:project.pages.dev/*
   ! Referrer-Policy
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex
+
+# ADR-0050: opt-in device access and local playback in this game only.
+/library/games/us-citizenship/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), geolocation=(), microphone=(self)
