@@ -1011,6 +1011,40 @@
       "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
       "sourceSermonId": "sermon-revelation-12-7-9",
       "sourceCanonicalEditionHash": "0dd072a702e3ac3de85161f75e26dcd180d2e675925e3686b4b7d53bdeceebc1"
+    },
+    {
+      "sermonId": "sermon-matthew-1-20-21",
+      "title": "耶稣降生",
+      "subtitle": "",
+      "scriptureRange": "马太福音 1:20–21",
+      "sermonSeries": "圣诞主日",
+      "themes": [],
+      "canonicalEditionHash": "f9902fc703ecfe5aa400e068f11ef16e2e5c3f386717604f558f25aace5cf38f",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/zh-CN/library/the-birth-of-jesus.mdx",
+      "publicRoute": "/library/the-birth-of-jesus",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION"
+    },
+    {
+      "sermonId": "sermon-matthew-1-20-21-en",
+      "title": "The Birth of Jesus",
+      "subtitle": "",
+      "scriptureRange": "Matthew 1:20–21",
+      "sermonSeries": "Christmas Sunday",
+      "themes": [],
+      "canonicalEditionHash": "6eeabbb3c440bdd3c3397d741ffe660d8bc2669029bf2ee909268835fdb893bc",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/en-US/library/the-birth-of-jesus.mdx",
+      "publicRoute": "/en/library/the-birth-of-jesus",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
+      "sourceSermonId": "sermon-matthew-1-20-21",
+      "sourceCanonicalEditionHash": "f9902fc703ecfe5aa400e068f11ef16e2e5c3f386717604f558f25aace5cf38f"
     }
   ]
 }
