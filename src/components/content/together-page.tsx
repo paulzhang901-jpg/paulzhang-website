@@ -1,3 +1,4 @@
+import { SermonCollectionEbooks } from "@/components/content/sermon-collection-ebooks";
 import { BibleNumbersBookCard } from "@/components/content/bible-numbers-book";
 import { FindingGraceCard } from "@/components/content/finding-grace";
 import { FaithThatWorksCard } from "@/components/content/faith-that-works";
@@ -26,6 +27,7 @@ function ParticipationAction({locale,section}:{locale:ContentLanguage;section:st
 function RecommendedEbooks({locale}:{locale:ContentLanguage}){
   const chinese = locale === "zh-CN";
   return <div className="mt-6">
+    <SermonCollectionEbooks locale={locale} />
     <div className="mb-8"><FaithThatWorksCard locale={locale} recommendation /></div>
     <div className="mb-8"><FindingGraceCard locale={locale} /></div>
     <div className="mb-8"><BibleNumbersBookCard locale={locale} /></div>

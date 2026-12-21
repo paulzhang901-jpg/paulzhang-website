@@ -1,3 +1,4 @@
+import { SermonCollectionEbooks } from "@/components/content/sermon-collection-ebooks";
 import { BibleNumbersBookCard } from "@/components/content/bible-numbers-book";
 import { GamesLink, BibleEnglishAdventureIntro } from "@/components/content/learning-games";
 import { FindingGraceCard } from "@/components/content/finding-grace";
@@ -38,6 +39,7 @@ function FreeEbooks({locale}: {locale: ContentLanguage}) {
         <h2 className="font-serif text-3xl leading-tight sm:text-4xl">{chinese ? "免费电子书" : "Free E-books"}</h2>
         <p className="mt-4 leading-7 text-muted-foreground">{chinese ? "免费阅读与下载 · 中文及英文电子书" : "Read and download free Chinese and English e-books"}</p>
       </header>
+      <SermonCollectionEbooks locale={locale} />
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         <FaithThatWorksCard locale={locale} />
         <FindingGraceCard locale={locale} />
