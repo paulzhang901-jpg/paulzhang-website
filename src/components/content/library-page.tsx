@@ -1,3 +1,4 @@
+import { LukeJourneyCard } from "@/components/content/luke-journey-card";
 import { CompanionBooks } from "@/components/content/companion-books";
 import { SermonCollectionEbooks } from "@/components/content/sermon-collection-ebooks";
 import { BibleNumbersBookCard } from "@/components/content/bible-numbers-book";
@@ -43,6 +44,7 @@ function FreeEbooks({locale}: {locale: ContentLanguage}) {
       <SermonCollectionEbooks locale={locale} />
       <CompanionBooks locale={locale} />
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <LukeJourneyCard locale={locale} />
         <FaithThatWorksCard locale={locale} />
         <FindingGraceCard locale={locale} />
         <BibleNumbersBookCard locale={locale} />
