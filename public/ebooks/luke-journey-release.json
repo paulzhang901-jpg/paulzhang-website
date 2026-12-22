@@ -1,21 +1,21 @@
 {
-  "version": "2026.10.28-author-approved",
+  "version": "2026.12.22-author-approved-cover",
   "status": "author-approved",
-  "date": "2026-10-28",
+  "date": "2026-12-22",
   "title": "路加福音：跟随耶稣的生命旅程",
   "english_title": "The Gospel of Luke: A Journey of Following Jesus",
   "language": "zh-CN",
   "english_translation_available": false,
-  "approval": "作者在本会话 Phase 6 指令中批准对外分享。",
-  "edition_notice": "沿用作者批准的既有文件；其中“作者审阅稿／印刷校样”及历史待确认标签原样保留。本次为作者批准的公开分享版，不表示已取得出版社版次或ISBN。",
+  "approval": "作者于2026年10月28日批准本书公开分享，并于2026年12月22日提供新封面，要求与全书合并。",
+  "edition_notice": "PDF 增加作者提供的新封面；原188页、正文、书签和内部链接保留。EPUB、Markdown 仍为2026年10月28日获准版本，保留历史编辑标签。未取得出版社版次或ISBN。",
   "files": {
     "luke-journey.md": {
       "sha256": "3e50bc645bd7d546f06b9bd176876ebd0bc1124dc711ac189ee19eed693a93b1",
       "bytes": 335794
     },
     "luke-journey.pdf": {
-      "sha256": "2298ab292766afab6d063c91cff9f7813078de1a4fa66b688a94d00936a8d12e",
-      "bytes": 2804013
+      "sha256": "a8ae8ebf5a93d2dceaf50e2791e38d7051581698eb4b018ccd02a1ce82ff850b",
+      "bytes": 6643849
     },
     "luke-journey.epub": {
       "sha256": "3215d68799003bee9c1f17f0aae6566575a08ecb1e8034f2dfb111242adda6a5",
