@@ -13,7 +13,15 @@ for (const locale of ["zh-CN", "en-US"] as const) {
   test(`Together resources display the existing ebooks in volume order (${locale})`, async () => {
     const page = React.createElement(TogetherSectionPage, {locale, section: "resources", repository});
     const html = await new Response(await renderToReadableStream(page)).text();
-    const cards = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+    const allCards = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+    assert.equal(allCards.length, 7);
+    const luke = allCards.filter(card => card.includes('id="luke-journey-download"'));
+    assert.equal(luke.length, 1);
+    assert.ok(luke[0].includes('href="/ebooks/luke-journey.pdf"'));
+    assert.ok(luke[0].includes('download=""'));
+    assert.ok(luke[0].includes('href="/stories/luke-journey"'));
+    assert.ok(luke[0].includes(locale === "zh-CN" ? "188 页" : "188 pages"));
+    const cards = allCards.filter(card => !card.includes('id="luke-journey-download"'));
     assert.equal(cards.length, 6);
     assert.ok(cards[2].includes('href="/ebooks/bible-numbers-and-truth-bilingual.pdf"'));
     assert.ok(cards[2].includes('download=""'));
