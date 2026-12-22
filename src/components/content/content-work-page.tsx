@@ -38,7 +38,7 @@ export function ContentWorkPage({work, representation, units, repository}: {work
       {firstUnit ? <Link href={unitPath(representation.slug, firstUnit.slug, representation.language) as Route} className="mt-7 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{representation.language === "zh-CN" ? (james || grace || companion ? "开始阅读" : work.canonicalId === "work-luke-journey-v1" ? "开始阅读《路加福音》" : "开始阅读《麦子落地》") : "Begin reading"} →</Link> : null}
       {work.canonicalId === "work-luke-journey-v1" ? <div className="mt-7 space-y-4 text-base leading-8">
         <p>张崇助（Paul Zhang）牧师于2022年来到印第安纳波利斯，参与印城第一华人循理会牧养事工。本书源于早晨八点的圣经讲解与分享。</p>
-        <p>作者已批准本版公开分享。下载文件保留既有“作者审阅稿／印刷校样”标签，版次为2026.10.28-author-approved。</p>
+        <p>作者已批准本版公开分享。PDF 已加入作者提供的新封面（2026.12.22）；原书内容、原有审阅标签与其他下载格式保持不变。</p>
         <p className="flex flex-wrap gap-5"><a className="underline" href="/ebooks/luke-journey.pdf">PDF 下载</a><a className="underline" href="/ebooks/luke-journey.epub">EPUB 下载</a></p>
         <p><Link className="underline" href={"/library/luke-journey" as Route}>书籍介绍与版本说明</Link></p>
       </div> : null}
