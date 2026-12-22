@@ -11,13 +11,29 @@ const base = "public/ebooks";
 const release = JSON.parse(fs.readFileSync(`${base}/luke-journey-release.json`, "utf8"));
 const hash = (value: string | Buffer) => crypto.createHash("sha256").update(value).digest("hex");
 
-test("Luke public work preserves all 80 approved study bodies and has no invented English edition", () => {
+test("Luke public work preserves all 80 approved study bodies and pairs all 80 English study units", () => {
   const {works, units} = discoverAndParseContentWorks();
   const repo = createContentWorkRepository(works, units);
   const work = repo.getPublicWorkBySlug("luke-journey", "zh-CN");
   assert.ok(work);
   assert.equal(work.work.workType, "bible_study_book");
-  assert.equal(repo.getPublicWorkBySlug("luke-journey", "en-US"), null);
+  const english = repo.getPublicWorkBySlug("luke-journey", "en-US");
+  assert.ok(english);
+  const translated = repo.getOrderedUnits(english.work.canonicalId, "en-US");
+  assert.equal(translated.length, 88);
+  for (const unit of translated) {
+    const expected = release.english_edition.sections[unit.canonicalId];
+    assert.ok(expected);
+    assert.equal(unit.slug, expected.slug);
+    assert.equal(hash(unit.body.trim()+"\n"), expected.body_sha256);
+  }
+  const translatedStudies = translated.filter(unit => /^unit-\d{2}$/.test(unit.slug));
+  assert.equal(translatedStudies.length, 80);
+  for (let n=1; n<=80; n++) {
+    const unit = translatedStudies[n-1];
+    assert.equal(unit.slug, `unit-${String(n).padStart(2,"0")}`);
+    assert.ok(unit.body.trim().length > 300);
+  }
   const studies = repo.getOrderedUnits(work.work.canonicalId, "zh-CN").filter(unit => /^unit-\d{2}$/.test(unit.slug));
   assert.equal(studies.length, 80);
   const master = fs.readFileSync(`${base}/luke-journey.md`, "utf8");

@@ -30,6 +30,11 @@ export function ContentWorkPage({work, representation, units, repository}: {work
       <nav aria-label={representation.language === "zh-CN" ? "面包屑" : "Breadcrumbs"} className="mb-8 text-sm text-muted-foreground"><Link href={landingParent}>{grace ? findingGraceCopy[representation.language].library : james && representation.language === "zh-CN" ? faithThatWorksCopy[representation.language].library : representation.language === "zh-CN" ? "生命故事" : "Life Stories"}</Link></nav>
       {james ? <FaithThatWorksCover locale={representation.language} className="mb-7 h-auto w-40 rounded-sm shadow-sm sm:float-right sm:mb-6 sm:ml-8 sm:w-52" /> : null}
       {grace ? <FindingGraceCover locale={representation.language} className="mb-7 h-auto w-40 rounded-sm shadow-sm sm:float-right sm:mb-6 sm:ml-8 sm:w-52" /> : null}
+      {work.canonicalId === "work-luke-journey-v1" ? <>
+        {/* Author-provided cover for both editions. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/ebooks/luke-journey.webp" alt={representation.language === "zh-CN" ? "路加福音灵修全书封面" : "Luke: A Complete Devotional Guide cover"} width={1199} height={1312} className="mb-7 h-auto w-40 rounded-sm shadow-sm sm:w-52" />
+      </> : null}
       <p className="text-sm font-semibold text-primary">{representation.language === "zh-CN" ? "完整作品" : "Complete work"}</p>
       <h1 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">{representation.title}</h1>
       {representation.subtitle ? <p className="mt-3 text-xl text-muted-foreground">{representation.subtitle}</p> : null}
@@ -37,10 +42,10 @@ export function ContentWorkPage({work, representation, units, repository}: {work
       {representation.authors.length ? <p className="mt-5 text-sm text-muted-foreground">{representation.language === "zh-CN" ? "作者" : "By"} {representation.authors.join(", ")}</p> : null}
       {firstUnit ? <Link href={unitPath(representation.slug, firstUnit.slug, representation.language) as Route} className="mt-7 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{representation.language === "zh-CN" ? (james || grace || companion ? "开始阅读" : work.canonicalId === "work-luke-journey-v1" ? "开始阅读《路加福音》" : "开始阅读《麦子落地》") : "Begin reading"} →</Link> : null}
       {work.canonicalId === "work-luke-journey-v1" ? <div className="mt-7 space-y-4 text-base leading-8">
-        <p>张崇助（Paul Zhang）牧师于2022年来到印第安纳波利斯，参与印城第一华人循理会牧养事工。本书源于早晨八点的圣经讲解与分享。</p>
-        <p>作者已批准本版公开分享。PDF 已加入作者提供的新封面（2026.12.22）；原书内容、原有审阅标签与其他下载格式保持不变。</p>
-        <p className="flex flex-wrap gap-5"><a className="underline" href="/ebooks/luke-journey.pdf">PDF 下载</a><a className="underline" href="/ebooks/luke-journey.epub">EPUB 下载</a></p>
-        <p><Link className="underline" href={"/library/luke-journey" as Route}>书籍介绍与版本说明</Link></p>
+        <p>{representation.language === "zh-CN" ? "张崇助（Paul Zhang）牧师于2022年来到印第安纳波利斯，参与印城第一华人循理会牧养事工。本书源于早晨八点的圣经讲解与分享。" : "Rev. Paul Zhang has served in pastoral ministry at First Chinese Free Methodist Church in Indianapolis since 2022. This book grew out of the teaching and fellowship of eight o’clock morning devotions."}</p>
+        <p>{representation.language === "zh-CN" ? "提供原中文版本和完整英文译本，采用作者提供的封面。" : "The original Chinese edition and complete English translation are available with the author’s supplied cover."}</p>
+        <p className="flex flex-wrap gap-5"><a className="underline" href="/ebooks/luke-journey.pdf" download>{representation.language === "zh-CN" ? "中文 PDF" : "Chinese PDF"}</a><a className="underline" href="/ebooks/luke-journey-en.pdf" download>{representation.language === "zh-CN" ? "英文 PDF" : "English PDF"}</a><a className="underline" href="/ebooks/luke-journey.epub" download>{representation.language === "zh-CN" ? "中文 EPUB" : "Chinese EPUB"}</a></p>
+        <p><Link className="underline" href={"/library/luke-journey" as Route}>{representation.language === "zh-CN" ? "书籍介绍与版本说明" : "Book and edition information (Chinese)"}</Link></p>
       </div> : null}
       {james ? <div className="mt-3"><FaithThatWorksDownloads locale={representation.language} /></div> : null}
       {grace ? <div className="mt-3"><FindingGraceDownloads locale={representation.language} /></div> : null}

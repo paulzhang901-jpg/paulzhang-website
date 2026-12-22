@@ -17,3 +17,7 @@ V1 content publication; additive taxonomy value. Existing schema accepts registe
 
 ## Review
 The owner explicitly approved adding bible_study_book and continuing publication in the Phase 6 architecture-review reply on 2026-10-28. This approval precedes implementation.
+
+
+## Owner-authorized English edition (2026-12-22)
+The owner subsequently requested a complete English translation, the same cover, individual English reading pages, and an English PDF. This extends the former Chinese-only release scope for this canonical work. Keep the existing work type, canonical IDs, slugs, translation pairing, routes, and Chinese artifacts unchanged. Add one matched en-US representation for the work and each of its 88 units, and a separate English PDF. Public release remains subject to the existing main-only production workflow and validation.

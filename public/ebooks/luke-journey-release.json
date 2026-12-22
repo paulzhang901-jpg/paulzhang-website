@@ -5,7 +5,7 @@
   "title": "路加福音：跟随耶稣的生命旅程",
   "english_title": "The Gospel of Luke: A Journey of Following Jesus",
   "language": "zh-CN",
-  "english_translation_available": false,
+  "english_translation_available": true,
   "approval": "作者于2026年10月28日批准本书公开分享，并于2026年12月22日提供新封面，要求与全书合并。",
   "edition_notice": "PDF 增加作者提供的新封面；原188页、正文、书签和内部链接保留。EPUB、Markdown 仍为2026年10月28日获准版本，保留历史编辑标签。未取得出版社版次或ISBN。",
   "files": {
@@ -20,6 +20,10 @@
     "luke-journey.epub": {
       "sha256": "3215d68799003bee9c1f17f0aae6566575a08ecb1e8034f2dfb111242adda6a5",
       "bytes": 221833
+    },
+    "luke-journey-en.pdf": {
+      "sha256": "e828ed9b1883202c6aa79831e81720240cf0b3c7ac37ffbd3f6e2090d26fbdb0",
+      "bytes": 5620897
     }
   },
   "sections": {
@@ -470,5 +474,365 @@
       "bytes": 183420
     }
   },
-  "docx_website_policy": "Existing static-export gate prohibits public DOCX links; retain approved DOCX in Obsidian archive."
+  "docx_website_policy": "Existing static-export gate prohibits public DOCX links; retain approved DOCX in Obsidian archive.",
+  "english_edition": {
+    "title": "Luke: A Complete Devotional Guide",
+    "published_at": "2026-12-22T06:14:31Z",
+    "source_commit": "1ce5f15276e2b23415d8b8c4f93fb408092e0a8e",
+    "cover": "same as the author-approved Chinese edition",
+    "sections": {
+      "luke-title": {
+        "slug": "title",
+        "body_sha256": "c4de3bbeab2c90efbfc871ca9c2d278eb0d9b5587e4cf1f9e0af526b599f71b2"
+      },
+      "luke-copyright": {
+        "slug": "copyright",
+        "body_sha256": "832d2ba1bba9777ac38f9bc09568f1e79063b85c5a43a7eaebf21ed6c99989ee"
+      },
+      "luke-preface": {
+        "slug": "preface",
+        "body_sha256": "fb270213c70583d7524aecee25437f6a01ad895d102bd6111db23dad7f6d7f92"
+      },
+      "luke-thanks": {
+        "slug": "thanks",
+        "body_sha256": "2c1ba61ba870739f253e468ae6accc5b5323c89733074286010b3c59353ed756"
+      },
+      "luke-toc": {
+        "slug": "toc",
+        "body_sha256": "3fa0cb0cad21a5c4ec7a82aa9193a3f652a009dae915c78d46fc22afdd08df0a"
+      },
+      "luke-guide": {
+        "slug": "guide",
+        "body_sha256": "c71de667e62e1e633f87c53007b97bb5f697d7b7c1b758b8b94bc03320692159"
+      },
+      "luke-u01": {
+        "slug": "unit-01",
+        "body_sha256": "1564c62bec14edc32ee86b7497cc8134e6096effcde15df8fc9f192f10b54bbc"
+      },
+      "luke-u02": {
+        "slug": "unit-02",
+        "body_sha256": "36df4252dfce7423d80bd1d9fad74dc29237fbbdc1bddfdd086d742762aedf40"
+      },
+      "luke-u03": {
+        "slug": "unit-03",
+        "body_sha256": "d3fdd70387c5148a783de66a39cb3d82dc3989143c055323a3bbb4666b251d08"
+      },
+      "luke-u04": {
+        "slug": "unit-04",
+        "body_sha256": "5eb11e574d95f12cceacec02076b5e708a97dcacb22cf5595b451a94a89ba0af"
+      },
+      "luke-u05": {
+        "slug": "unit-05",
+        "body_sha256": "9735274307a15ef43c29170c2d700ffc593c3484e79f523588c160b4e6ed9f4c"
+      },
+      "luke-u06": {
+        "slug": "unit-06",
+        "body_sha256": "e4b9eeafc4fe8ed74292a258f6289095e90709b81634bc89f0923e6dcae6a0d3"
+      },
+      "luke-u07": {
+        "slug": "unit-07",
+        "body_sha256": "4e8f816adf36fcf502f146798524e20b1707d45dc529357a54feca72e937df7d"
+      },
+      "luke-u08": {
+        "slug": "unit-08",
+        "body_sha256": "0e84dfb017ef4b38a80e4071dbc04af1a0e5e69b6fbb40f2a1647386d6561b37"
+      },
+      "luke-u09": {
+        "slug": "unit-09",
+        "body_sha256": "c6d116aa28fde5d8338bb08a3da29f629060e32323a5a9b4a446c9d5ad3b4f24"
+      },
+      "luke-u10": {
+        "slug": "unit-10",
+        "body_sha256": "3ccdd26c2a7b489fde46f038d5f7096a3db389a2331c37826ff2bebbcfb8a9ee"
+      },
+      "luke-u11": {
+        "slug": "unit-11",
+        "body_sha256": "7817a91a5503482789209040c63332f94dc92057f10988c0ef1e85268f6293a3"
+      },
+      "luke-u12": {
+        "slug": "unit-12",
+        "body_sha256": "7f99511db47deb038fb454e18e407b3f8cd4899a116e975c6209fae9739371d5"
+      },
+      "luke-u13": {
+        "slug": "unit-13",
+        "body_sha256": "a0c178c01df1816a567be4871f822867726ef5b7f028806c903762561feb8ee4"
+      },
+      "luke-u14": {
+        "slug": "unit-14",
+        "body_sha256": "f5eeefde1c036328e0466de911dbdb85d4c40a4ae11bf3b0ea0f8895fb00ffdf"
+      },
+      "luke-u15": {
+        "slug": "unit-15",
+        "body_sha256": "0fa018a1395155461d2c3843f7a4861db59bc38a5f6c72ed96cf40064304191f"
+      },
+      "luke-u16": {
+        "slug": "unit-16",
+        "body_sha256": "f718ae393d777f8860a58a2febc131add10882214dc69442cda1d81360e8912e"
+      },
+      "luke-u17": {
+        "slug": "unit-17",
+        "body_sha256": "124cdc2ff841a69947383838967adeba1f90f2c81578c7042a200fae5e84af9e"
+      },
+      "luke-u18": {
+        "slug": "unit-18",
+        "body_sha256": "b3a2fc97fcf0d88d362eb7219bd8517b112e5e0921d75f8b5bade841f6322e64"
+      },
+      "luke-u19": {
+        "slug": "unit-19",
+        "body_sha256": "10091d567fd1158b01f9e7e00e6fd9cf7555b2e5ddfb8380b65202e2e6874912"
+      },
+      "luke-u20": {
+        "slug": "unit-20",
+        "body_sha256": "4648f2f1be598e52b9ec210590825d258514bafe90889ad86b177124e01fcfbf"
+      },
+      "luke-u21": {
+        "slug": "unit-21",
+        "body_sha256": "5975df0bcff008d5089467302736f435f790a82431446dbc437364d740945962"
+      },
+      "luke-u22": {
+        "slug": "unit-22",
+        "body_sha256": "f6f7ec71912a93df22536b7e6ca83ea7f7cb1520e372e3aacffd784623cc7100"
+      },
+      "luke-u23": {
+        "slug": "unit-23",
+        "body_sha256": "36d4bbc565bfa9d93220fefca6bbf0b82a3aea25588eaa25c538e843f0e85869"
+      },
+      "luke-u24": {
+        "slug": "unit-24",
+        "body_sha256": "6f5e49725b9090951111fbd26b01fe372f7494b7dcd76f588df5641a45e0e54d"
+      },
+      "luke-u25": {
+        "slug": "unit-25",
+        "body_sha256": "1e1c67ca48ede80e0aa8c16e3b1b49f62453164468c197e637a8b3840add1c39"
+      },
+      "luke-u26": {
+        "slug": "unit-26",
+        "body_sha256": "52af8a3def82de4659b0d8d47e4e57621549c353bdb098b93258a34106026098"
+      },
+      "luke-u27": {
+        "slug": "unit-27",
+        "body_sha256": "e37457d9252116418428ac779f6c63ce6cad7d4151eea1d77b763162b41386e4"
+      },
+      "luke-u28": {
+        "slug": "unit-28",
+        "body_sha256": "a54a6b05af5a26b25bc6b387cb675974d875f5511b34c37757f5a96a25b883b6"
+      },
+      "luke-u29": {
+        "slug": "unit-29",
+        "body_sha256": "fdb90a3b742d8110f53b67bcddf0464efbd933351227bd641769b83e87a05470"
+      },
+      "luke-u30": {
+        "slug": "unit-30",
+        "body_sha256": "806756a6b5e7b8f105678cc1e0e67a40b851b486bbaf4653ad9e89ae8faba6db"
+      },
+      "luke-u31": {
+        "slug": "unit-31",
+        "body_sha256": "84918ab330636dcb0ece40c808957faa793d92230304da161f385170bf1f9af9"
+      },
+      "luke-u32": {
+        "slug": "unit-32",
+        "body_sha256": "202c03fc24ee3d03858a7e621d37b27f7bd23ba7503e1b5870d590bf91874890"
+      },
+      "luke-u33": {
+        "slug": "unit-33",
+        "body_sha256": "a1260bed49df071253554dfed7488bf64f246f846c330baa890f603cacd31084"
+      },
+      "luke-u34": {
+        "slug": "unit-34",
+        "body_sha256": "486da9d745bc8856f70ca7dd3dbaf96c774b42a2573f9c87a826fd90297e0461"
+      },
+      "luke-u35": {
+        "slug": "unit-35",
+        "body_sha256": "4b9ed5b800507a823e15fa674929259e5ac6d7303cca12acc00a296006bc8dd6"
+      },
+      "luke-u36": {
+        "slug": "unit-36",
+        "body_sha256": "4498305476c0647c3b1a198730ef8f1e752595b729e8f00538afad37c0d5e5b3"
+      },
+      "luke-u37": {
+        "slug": "unit-37",
+        "body_sha256": "96c296d2585b99fce2ef29a2f686dcdc67a11692a3f60d9a2b70d1ef306e98a9"
+      },
+      "luke-u38": {
+        "slug": "unit-38",
+        "body_sha256": "99f80d7c5e9fc94192734c1c622f4302e8fbd250d7466d55c208e3e0a9705179"
+      },
+      "luke-u39": {
+        "slug": "unit-39",
+        "body_sha256": "7bce7021fc4d19a82a94782cc058297b1b1abec82bcd3a167b65889cc98ddc7c"
+      },
+      "luke-u40": {
+        "slug": "unit-40",
+        "body_sha256": "36f8f9b6ed0c1262de4fae906a6fbc04424c19c390983b82c2b71244ca20ff79"
+      },
+      "luke-u41": {
+        "slug": "unit-41",
+        "body_sha256": "3a5ac6f97d6e952c6e2f889581327ef168292fd23b5c0f56f29f9c60af55e36f"
+      },
+      "luke-u42": {
+        "slug": "unit-42",
+        "body_sha256": "77ee4529d5655692c128a82fac8c896197c33daa0ee9bf4d0b874acba5c9a2ac"
+      },
+      "luke-u43": {
+        "slug": "unit-43",
+        "body_sha256": "83662d7e4703b1e953c45dd40240fe5d655fd91d771c98d80aa1ee9a212cf1db"
+      },
+      "luke-u44": {
+        "slug": "unit-44",
+        "body_sha256": "9cf3e0bc4315e3f6072716fcb4db7de377d49251aec615260daf8ebdcc9907fd"
+      },
+      "luke-u45": {
+        "slug": "unit-45",
+        "body_sha256": "ad59b8fb4016a51d862146f0aff1a3c0eb817a82f3ef6bb6ddb2a70f0e46fc26"
+      },
+      "luke-u46": {
+        "slug": "unit-46",
+        "body_sha256": "abf96dd1b35853afa5aede8f57f4d4dd05cb69f22a68ecfa2d1d312bba9a1ca1"
+      },
+      "luke-u47": {
+        "slug": "unit-47",
+        "body_sha256": "fe926fd2dc695f60137bbe382b00ffcd80f62ab4f609d235488f39044218e730"
+      },
+      "luke-u48": {
+        "slug": "unit-48",
+        "body_sha256": "d835a03ffb729683f55954b5c05d9ae57273c72809c44295be2ea8a237b7711c"
+      },
+      "luke-u49": {
+        "slug": "unit-49",
+        "body_sha256": "47c5de871916bd37852fa097bccb864f517d2702c3e136e3ee9d94f766a255bf"
+      },
+      "luke-u50": {
+        "slug": "unit-50",
+        "body_sha256": "f4c01a54ecb69d6c4a8edec143450f236829a07d9f8646efa89da2d335a2fb21"
+      },
+      "luke-u51": {
+        "slug": "unit-51",
+        "body_sha256": "2cccddbd4a18fdef69c7b8508e03f2d754a2f83d334c6fa09b83e2385e5a336f"
+      },
+      "luke-u52": {
+        "slug": "unit-52",
+        "body_sha256": "1bf2aac26285401d622fa97d627cf7428533f4aa941cd903b68076ab95fd3c15"
+      },
+      "luke-u53": {
+        "slug": "unit-53",
+        "body_sha256": "b15159554b9e960feaab0490c259b0e66664e8970dbe8be613e6fe65cc65ae50"
+      },
+      "luke-u54": {
+        "slug": "unit-54",
+        "body_sha256": "3c437a72a0e2a3f5a4028995a75bfd54ec5ef4c6e11ec15d93cb53e9c7dccb7d"
+      },
+      "luke-u55": {
+        "slug": "unit-55",
+        "body_sha256": "52ac4a9e86f598660e12ccae03c25afcb0bb8b82e9f63c9c9b1aa2538fc1a2e0"
+      },
+      "luke-u56": {
+        "slug": "unit-56",
+        "body_sha256": "506e90fae7f74ea76d18105192b38cf1ca63f342fdd5c9854f07577c732bb6dc"
+      },
+      "luke-u57": {
+        "slug": "unit-57",
+        "body_sha256": "577f3a3d15de51d8bedbbeee4513ac774b82a93c359011afba31721bd97fa7ae"
+      },
+      "luke-u58": {
+        "slug": "unit-58",
+        "body_sha256": "0def38e36287d51a214a706d87cd035dd32bc24bbbff74581d89d5aac5966640"
+      },
+      "luke-u59": {
+        "slug": "unit-59",
+        "body_sha256": "6b9b40f46833ff8d44fed433f7add06eb92e8926516922871e87ee23e1d79f71"
+      },
+      "luke-u60": {
+        "slug": "unit-60",
+        "body_sha256": "27ec36c998d0fbeb7850baab8e05eb3e0ed2d7fca87f22b2465ffcf17c7ada1a"
+      },
+      "luke-u61": {
+        "slug": "unit-61",
+        "body_sha256": "f9a7e7be9bf3a748292b6125822ac5afd1ecb69750853487f0514945b875a487"
+      },
+      "luke-u62": {
+        "slug": "unit-62",
+        "body_sha256": "71b2b605841ab1590e741f4262a707c899f57b3d60d4fd103ad02451a1402e02"
+      },
+      "luke-u63": {
+        "slug": "unit-63",
+        "body_sha256": "dcad7f5db48b06f551e2c6a6b9cc6839f43c4f757a899230e08fa9bbe97b20d2"
+      },
+      "luke-u64": {
+        "slug": "unit-64",
+        "body_sha256": "1fc3e9968719d7a7f2c0a706dba2e8a351ece0f27729f78cb9000de9368992c6"
+      },
+      "luke-u65": {
+        "slug": "unit-65",
+        "body_sha256": "8c7c63183706a07df0314654dede0f235fe752e5bb8aac8d90a8102aa71d4fae"
+      },
+      "luke-u66": {
+        "slug": "unit-66",
+        "body_sha256": "687299afc822fdfeb0a49b597f4b763a387cfa09bdd4ef91cf4d5a11f0946bbe"
+      },
+      "luke-u67": {
+        "slug": "unit-67",
+        "body_sha256": "08daf5e1710351c94985278d0c436309bca3bc9a7f57ed6241714ef591c61753"
+      },
+      "luke-u68": {
+        "slug": "unit-68",
+        "body_sha256": "fb795bae135ec61824eae26a064e0ea8ad5d88105bb2b6198064e8c60b61c62f"
+      },
+      "luke-u69": {
+        "slug": "unit-69",
+        "body_sha256": "101ce851a7153fb1ca12e9ff51dcd2bc231e06e68586a27b00f4d06a543b9033"
+      },
+      "luke-u70": {
+        "slug": "unit-70",
+        "body_sha256": "aebda6b17baf47074eada949be1446b1a7434245f9b426ce2c67c9b5c3beed07"
+      },
+      "luke-u71": {
+        "slug": "unit-71",
+        "body_sha256": "e3182a26e067a7999e6c844c4800688a3eefad40c3528f1a7ad8bd9c21dedf23"
+      },
+      "luke-u72": {
+        "slug": "unit-72",
+        "body_sha256": "8f4e724db0a2f37014152ed7086b9acf006b4656448b56d2e2eb9bacbb03bc36"
+      },
+      "luke-u73": {
+        "slug": "unit-73",
+        "body_sha256": "5d4c0e26fab0833665f661f2c4999ac2cd2ac5056dd3b669ff1a5e004a6ffc01"
+      },
+      "luke-u74": {
+        "slug": "unit-74",
+        "body_sha256": "2b132767ab5fdb52cfb08133173f63d88bdb438303059d6e2f08e85482cfb4d2"
+      },
+      "luke-u75": {
+        "slug": "unit-75",
+        "body_sha256": "86b0370e1cd5a39834fefbbed5fab77b6b70e6a134c086c8ab7e35e4c2c1ed7b"
+      },
+      "luke-u76": {
+        "slug": "unit-76",
+        "body_sha256": "c97ecab4c85ef6807d3cea27a6dbd517f44827e2373f2db97163f96dda240d0c"
+      },
+      "luke-u77": {
+        "slug": "unit-77",
+        "body_sha256": "c9a96c1d3f447f7b763cda38c890ff8d4a7e6941a46bc0eedec849d01b15e8b1"
+      },
+      "luke-u78": {
+        "slug": "unit-78",
+        "body_sha256": "35051a81caa743c403284c5f69bc80b5f1a74d885fa5f0d601ae27218407907c"
+      },
+      "luke-u79": {
+        "slug": "unit-79",
+        "body_sha256": "9f36aedf8fcbfd18bf1bf2cc0d797c4772ca32113e334746d31f0fd2a9239fc7"
+      },
+      "luke-u80": {
+        "slug": "unit-80",
+        "body_sha256": "2f874faf4245d3d2f2f697d259e1eac0e6990267974ed53585afa22da841be38"
+      },
+      "luke-references": {
+        "slug": "references",
+        "body_sha256": "d50846a01c94e813491c9ce3c62cd40868d214cd4224b4d82361dd7f65e73511"
+      },
+      "luke-index": {
+        "slug": "index",
+        "body_sha256": "4080d1a1b893690c11151ed58d36a17463207b5cdf4efc74792fe9f8e2ad13d8"
+      }
+    }
+  }
 }

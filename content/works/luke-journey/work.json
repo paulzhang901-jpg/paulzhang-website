@@ -17,6 +17,21 @@
       "visibility": "public",
       "access_level": "public",
       "seo": {}
+    },
+    {
+      "language": "en-US",
+      "slug": "luke-journey",
+      "status": "published",
+      "title": "Luke: A Complete Devotional Guide",
+      "subtitle": "A Journey of Following Jesus",
+      "summary": "Eighty devotional study units covering all twenty-four chapters of Luke, with observation, interpretation, practical application, discussion questions, and prayers.",
+      "authors": [
+        "Rev. Paul Zhang"
+      ],
+      "published_at": "2026-12-22T06:14:31Z",
+      "visibility": "public",
+      "access_level": "public",
+      "seo": {}
     }
   ],
   "units": [
