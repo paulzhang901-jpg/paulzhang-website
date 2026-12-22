@@ -1,3 +1,6 @@
+import Link from "next/link";
+import type { Route } from "next";
+import { workPath } from "@/lib/content/works/routing";
 import type { ContentLanguage } from "@/types/content";
 
 const books = [
@@ -25,7 +28,7 @@ export function CompanionBooks({locale}: {locale: ContentLanguage}) {
               <p className="mt-3 text-sm text-muted-foreground">{zh ? `中英双语 · ${book.pages} 页 · PDF` : `Chinese–English · ${book.pages} pages · PDF`}</p>
               <div className="mt-2 flex flex-wrap gap-x-4">
                 <a href={pdf} download aria-label={zh ? `下载《${title}》PDF` : `Download ${title} PDF`} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{zh ? "免费下载 PDF" : "Download PDF"}</a>
-                <a href={pdf} aria-label={zh ? `打开《${title}》PDF` : `Read ${title} PDF online`} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{zh ? "在线打开" : "Read online"}</a>
+                <Link href={workPath(book.slug, locale) as Route} aria-label={zh ? `逐章阅读《${title}》` : `Read ${title} by chapter`} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{zh ? "逐章阅读" : "Read by chapter"}</Link>
               </div>
             </li>
           );

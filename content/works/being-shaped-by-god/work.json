@@ -1,0 +1,79 @@
+{
+  "id": "work-being-shaped-by-god",
+  "canonical_id": "work-being-shaped-by-god",
+  "work_type": "story_book",
+  "representations": [
+    {
+      "status": "published",
+      "published_at": "2026-12-22T02:33:18Z",
+      "visibility": "public",
+      "access_level": "public",
+      "language": "zh-CN",
+      "slug": "being-shaped-by-god",
+      "title": "被上帝塑造的生命",
+      "subtitle": "从蒙恩得救到一生跟随",
+      "summary": "从恩赐、悔改到苦难和复兴，十篇文章回望上帝怎样塑造生命。",
+      "authors": [
+        "张崇助"
+      ],
+      "seo": {}
+    },
+    {
+      "status": "published",
+      "published_at": "2026-12-22T02:33:18Z",
+      "visibility": "public",
+      "access_level": "public",
+      "language": "en-US",
+      "slug": "being-shaped-by-god",
+      "title": "Being Shaped by God",
+      "subtitle": "A Lifelong Journey of Grace, Holiness, and Discipleship",
+      "summary": "Ten reflections on gifts, repentance, suffering, revival, and how God shapes a life.",
+      "authors": [
+        "Chongzhu “Paul” Zhang"
+      ],
+      "seo": {}
+    }
+  ],
+  "units": [
+    {
+      "canonical_id": "being-shaped-by-god-chapter-01",
+      "order": 1
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-02",
+      "order": 2
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-03",
+      "order": 3
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-04",
+      "order": 4
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-05",
+      "order": 5
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-06",
+      "order": 6
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-07",
+      "order": 7
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-08",
+      "order": 8
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-09",
+      "order": 9
+    },
+    {
+      "canonical_id": "being-shaped-by-god-chapter-10",
+      "order": 10
+    }
+  ]
+}

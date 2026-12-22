@@ -1,0 +1,79 @@
+{
+  "id": "work-the-shaping-of-a-life",
+  "canonical_id": "work-the-shaping-of-a-life",
+  "work_type": "story_book",
+  "representations": [
+    {
+      "status": "published",
+      "published_at": "2026-12-22T02:33:18Z",
+      "visibility": "public",
+      "access_level": "public",
+      "language": "zh-CN",
+      "slug": "the-shaping-of-a-life",
+      "title": "生命的雕琢",
+      "subtitle": "从信仰知识到基督生命的流露",
+      "summary": "从等候、谦卑到日常选择，十篇文章思想认识的真理怎样活出来。",
+      "authors": [
+        "张崇助"
+      ],
+      "seo": {}
+    },
+    {
+      "status": "published",
+      "published_at": "2026-12-22T02:33:18Z",
+      "visibility": "public",
+      "access_level": "public",
+      "language": "en-US",
+      "slug": "the-shaping-of-a-life",
+      "title": "The Shaping of a Life",
+      "subtitle": "From Knowing the Faith to Living Like Christ",
+      "summary": "Ten reflections on waiting, humility, and living out what we know about Christ.",
+      "authors": [
+        "Chongzhu “Paul” Zhang"
+      ],
+      "seo": {}
+    }
+  ],
+  "units": [
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-01",
+      "order": 1
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-02",
+      "order": 2
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-03",
+      "order": 3
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-04",
+      "order": 4
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-05",
+      "order": 5
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-06",
+      "order": 6
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-07",
+      "order": 7
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-08",
+      "order": 8
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-09",
+      "order": 9
+    },
+    {
+      "canonical_id": "the-shaping-of-a-life-chapter-10",
+      "order": 10
+    }
+  ]
+}
