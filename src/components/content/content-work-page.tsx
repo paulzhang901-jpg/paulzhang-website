@@ -22,10 +22,11 @@ export function ContentWorkPage({work, representation, units, repository}: {work
   const storiesPath = `${representation.language === "en-US" ? "/en" : ""}/stories` as Route;
   const james = work.canonicalId === faithThatWorksId;
   const grace = work.canonicalId === findingGraceId;
+  const companion = work.canonicalId === "work-being-shaped-by-god" || work.canonicalId === "work-the-shaping-of-a-life";
   const firstUnit = james ? units.find((unit) => unit.slug === "dedication") : units[0];
   const landingParent = grace ? (representation.language === "zh-CN" ? "/library" : "/en/library") as Route : james && representation.language === "zh-CN" ? "/library" as Route : storiesPath;
   return <>
-    <Section className="border-b bg-muted/40"><Container><ReadingContainer className={james || grace ? "flow-root px-0" : "px-0"}>
+    <Section className="border-b bg-muted/40"><Container><ReadingContainer className={james || grace || companion ? "flow-root px-0" : "px-0"}>
       <nav aria-label={representation.language === "zh-CN" ? "面包屑" : "Breadcrumbs"} className="mb-8 text-sm text-muted-foreground"><Link href={landingParent}>{grace ? findingGraceCopy[representation.language].library : james && representation.language === "zh-CN" ? faithThatWorksCopy[representation.language].library : representation.language === "zh-CN" ? "生命故事" : "Life Stories"}</Link></nav>
       {james ? <FaithThatWorksCover locale={representation.language} className="mb-7 h-auto w-40 rounded-sm shadow-sm sm:float-right sm:mb-6 sm:ml-8 sm:w-52" /> : null}
       {grace ? <FindingGraceCover locale={representation.language} className="mb-7 h-auto w-40 rounded-sm shadow-sm sm:float-right sm:mb-6 sm:ml-8 sm:w-52" /> : null}
@@ -34,7 +35,7 @@ export function ContentWorkPage({work, representation, units, repository}: {work
       {representation.subtitle ? <p className="mt-3 text-xl text-muted-foreground">{representation.subtitle}</p> : null}
       <p className="mt-5 text-lg leading-8 text-muted-foreground">{representation.summary}</p>
       {representation.authors.length ? <p className="mt-5 text-sm text-muted-foreground">{representation.language === "zh-CN" ? "作者" : "By"} {representation.authors.join(", ")}</p> : null}
-      {firstUnit ? <Link href={unitPath(representation.slug, firstUnit.slug, representation.language) as Route} className="mt-7 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{representation.language === "zh-CN" ? (james || grace ? "开始阅读" : work.canonicalId === "work-luke-journey-v1" ? "开始阅读《路加福音》" : "开始阅读《麦子落地》") : "Begin reading"} →</Link> : null}
+      {firstUnit ? <Link href={unitPath(representation.slug, firstUnit.slug, representation.language) as Route} className="mt-7 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">{representation.language === "zh-CN" ? (james || grace || companion ? "开始阅读" : work.canonicalId === "work-luke-journey-v1" ? "开始阅读《路加福音》" : "开始阅读《麦子落地》") : "Begin reading"} →</Link> : null}
       {work.canonicalId === "work-luke-journey-v1" ? <div className="mt-7 space-y-4 text-base leading-8">
         <p>张崇助（Paul Zhang）牧师于2022年来到印第安纳波利斯，参与印城第一华人循理会牧养事工。本书源于早晨八点的圣经讲解与分享。</p>
         <p>作者已批准本版公开分享。下载文件保留既有“作者审阅稿／印刷校样”标签，版次为2026.10.28-author-approved。</p>
@@ -43,6 +44,7 @@ export function ContentWorkPage({work, representation, units, repository}: {work
       </div> : null}
       {james ? <div className="mt-3"><FaithThatWorksDownloads locale={representation.language} /></div> : null}
       {grace ? <div className="mt-3"><FindingGraceDownloads locale={representation.language} /></div> : null}
+      {companion ? <a download href={`/ebooks/${representation.slug}.pdf`} className="mt-4 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">{representation.language === "zh-CN" ? "下载中英双语 PDF" : "Download bilingual PDF"}</a> : null}
       <AlternateWork work={work} representation={representation} repository={repository} />
     </ReadingContainer></Container></Section>
     <Section><Container><ReadingContainer className="px-0">
