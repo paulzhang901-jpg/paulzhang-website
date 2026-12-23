@@ -120,6 +120,7 @@ export async function LibraryPage({locale, repository}: {locale: ContentLanguage
         </nav>
         <ReadingContainer className="mx-0 px-0">
           <SectionHeading eyebrow={copy.eyebrow} title={copy.title}><p>{copy.introduction}</p></SectionHeading>
+          <Link href={libraryPath(locale, "revelation-sermon-series")} className="mt-6 inline-flex min-h-11 items-center rounded-md border bg-surface px-4 py-2 font-medium text-primary hover:bg-muted">{locale === "zh-CN" ? "启示录主日讲章 · 从第一章开始阅读（中英文39篇）" : "Revelation Sunday Sermons · Read all 39 messages in order"} →</Link>
           <GamesLink locale={locale} />
           <BibleEnglishAdventureIntro locale={locale} compact />
           {items.length ? <p className="text-sm text-muted-foreground">{items.length} {items.length === 1 ? copy.resourceSingular : copy.resource}</p> : null}
