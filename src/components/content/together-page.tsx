@@ -1,3 +1,4 @@
+import { EnglishSpeakingHandbookCard } from "@/components/content/english-speaking-handbook-card";
 import { LukeJourneyCard } from "@/components/content/luke-journey-card";
 import { CompanionBooks } from "@/components/content/companion-books";
 import { SermonCollectionEbooks } from "@/components/content/sermon-collection-ebooks";
@@ -31,6 +32,7 @@ function RecommendedEbooks({locale}:{locale:ContentLanguage}){
   return <div className="mt-6">
     <SermonCollectionEbooks locale={locale} />
     <CompanionBooks locale={locale} />
+    <div className="mb-8"><EnglishSpeakingHandbookCard locale={locale} /></div>
     <div className="mb-8"><LukeJourneyCard locale={locale} /></div>
     <div className="mb-8"><FaithThatWorksCard locale={locale} recommendation /></div>
     <div className="mb-8"><FindingGraceCard locale={locale} /></div>
