@@ -2,6 +2,7 @@ import Link from "next/link";
 import type {Route} from "next";
 import type {ContentLanguage} from "@/types/content";
 import {churchProfile} from "@/data/church";
+import {ChurchMembershipSection} from "@/components/content/church-membership-section";
 
 const copy={
   "zh-CN":{
@@ -48,8 +49,10 @@ export function ChurchIntroductionPage({locale}:{locale:ContentLanguage}){const 
   <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">{c.title}</h1>
   {locale==="zh-CN"?<p className="mt-3 max-w-3xl text-lg text-muted-foreground">{c.subtitle}</p>:null}
 
+  <a href="#membership" className="mt-5 inline-flex min-h-11 items-center rounded-md border px-4 font-medium hover:bg-muted">{locale==="zh-CN"?"阅读会员资格与盟约":"Read Membership Requirements and Covenant"}</a>
   <section className="mt-12 border-t pt-10" aria-labelledby="church-who"><h2 id="church-who" className="font-serif text-3xl">{c.who}</h2>{paragraphs(c.whoBody)}</section>
   <section className="mt-12 border-t pt-10" aria-labelledby="church-heritage"><h2 id="church-heritage" className="font-serif text-3xl">{c.heritage}</h2>{paragraphs(c.heritageBody)}</section>
+  <ChurchMembershipSection locale={locale}/>
   <section className="mt-12 border-t pt-10" aria-labelledby="church-conference"><h2 id="church-conference" className="font-serif text-3xl">{c.conference}</h2>{paragraphs(c.conferenceBody)}<p className="mt-5 inline-flex rounded-md border bg-muted/50 px-4 py-3 font-medium">Crossroads Conference · Free Methodist Church</p></section>
   <section className="mt-12 border-t pt-10" aria-labelledby="church-location"><h2 id="church-location" className="font-serif text-3xl">{c.where}</h2><p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{c.whereBody1}</p><div className="mt-6 max-w-xl rounded-lg border bg-surface p-6 shadow-[var(--shadow-soft)]"><p className="text-sm font-semibold text-primary">{c.location}</p><address className="mt-3 not-italic text-xl font-semibold leading-8"><span className="block">{churchProfile.gatheringLocation.street}</span><span className="block">{churchProfile.gatheringLocation.cityRegionPostal}</span></address></div>{paragraphs(c.whereBody2)}</section>
   <section className="mt-12 border-t pt-10" aria-labelledby="church-home"><h2 id="church-home" className="font-serif text-3xl">{c.home}</h2>{paragraphs(c.homeBody)}</section>
