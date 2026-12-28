@@ -62,3 +62,23 @@ test("active or stale speech queues are cleared before explicit restart", () => 
   assert.equal(needsSpeechQueueReset(false, false, true, false), true);
   assert.equal(needsSpeechQueueReset(false, false, false, true), true);
 });
+
+test("Chinese narration chooses a natural Mandarin male instead of the first female voice", () => {
+  assert.equal(chooseChineseVoice([
+    voice("zh-CN", "Tingting"), voice("zh-CN", "Microsoft Yunxi Online (Natural)"), voice("zh-CN", "Eddy"),
+  ], "zh-CN")?.name, "Microsoft Yunxi Online (Natural)");
+  assert.equal(chooseChineseVoice([
+    voice("zh-CN", "Tingting"), voice("zh-CN", "Reed"),
+  ], "zh-CN")?.name, "Reed");
+});
+
+test("Chinese narration prefers a suitable Mandarin voice over wrong-language effects", () => {
+  assert.equal(chooseChineseVoice([voice("zh-HK", "Sin-ji"), voice("en-US", "Fred"), voice("zh-TW", "System")], "zh-CN")?.lang, "zh-TW");
+  assert.equal(chooseChineseVoice([voice("en-US", "Fred")], "zh-CN"), null);
+});
+
+test("Chinese explicit voice choice is saved per device and missing voices return to the preferred male", () => {
+  const male = voice("zh-CN", "Reed"), female = voice("zh-CN", "Tingting");
+  assert.equal(chooseChineseVoice([female,male], "zh-CN", female.voiceURI)?.name, "Tingting");
+  assert.equal(chooseChineseVoice([female,male], "zh-CN", "removed")?.name, "Reed");
+});
