@@ -62,3 +62,19 @@ test("Christmas Sunday is first for the installed App feed, with exact bilingual
   assert.equal(row.youtubeUrl, null);
   assert.equal(feed.sermons[1].date, "2026-12-13");
 });
+
+
+test("Year-end Sunday is first in the App feed and preserves Christmas", async () => {
+  const feed = buildChurchSermonFeed(sundayWeeklyHistory, await getContentRepository(), new Date("2026-12-27T23:00:00Z"));
+  const row = feed.sermons[0];
+  assert.equal(row.date, "2026-12-27");
+  assert.equal(row.id, "sermon-zechariah-4-1-14");
+  assert.equal(row.titleZh, "不是倚靠势力，乃是倚靠圣灵");
+  assert.equal(row.titleEn, "Not by Might, but by My Spirit");
+  assert.equal(row.urlZh, "https://paulzhang.org/library/not-by-might-but-by-my-spirit");
+  assert.equal(row.urlEn, "https://paulzhang.org/en/library/not-by-might-but-by-my-spirit");
+  assert.equal(row.outlineZh.length, 3);
+  assert.equal(row.outlineEn.length, 3);
+  assert.equal(row.youtubeUrl, null);
+  assert.equal(feed.sermons[1].date, "2026-12-20");
+});
