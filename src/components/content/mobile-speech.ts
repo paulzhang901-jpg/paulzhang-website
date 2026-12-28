@@ -22,12 +22,33 @@ export function compatibleVoice<T extends Pick<SpeechSynthesisVoice, "lang">>(
   return voice.lang.toLowerCase().split(/[-_]/)[0] === language ? voice : null;
 }
 
-export function chooseChineseVoice<T extends Pick<SpeechSynthesisVoice, "lang">>(
-  voices: readonly T[], locale: string,
-): T | null {
-  return voices.find((v) => v.lang.toLowerCase() === locale.toLowerCase())
-    ?? voices.find((v) => v.lang.toLowerCase().split(/[-_]/)[0] === "zh")
-    ?? null;
+export type ChineseVoice = Pick<SpeechSynthesisVoice, "name" | "lang" | "voiceURI" | "localService" | "default">;
+export const CHINESE_VOICE_STORAGE_KEY = "readAloudChineseVoiceURI";
+
+// Gender and quality are not exposed by Web Speech; use known voice names and
+// explicit labels, and retain language-compatible fallback/choice on each device.
+const chineseMale = /\b(yunxi|yunyang|yunjian|yunze|yunhao|yunfeng|yunye|yunxia|yunting|yunfan|li-mu|eddy|reed|rocko|male)\b|云[希扬健泽皓枫野夏廷帆]|男声|男聲/i;
+const chineseQuality = /\b(natural|neural|premium|enhanced)\b|高品质|高品質|增强|增強|神经网络|神經網絡/i;
+const chineseEffects = /\b(grandpa|grandma|novelty|robot|whisper)\b|机器人|機器人/i;
+
+export function rankChineseVoices<T extends ChineseVoice>(voices: readonly T[], locale = "zh-CN"): T[] {
+  const normalize = (lang: string) => lang.toLowerCase().replaceAll("_", "-");
+  const score = (v: T) => {
+    const lang = normalize(v.lang), name = v.name + " " + v.voiceURI;
+    // Prefer Mandarin to Cantonese; a known Mandarin male is the primary default.
+    const mandarin = /^(zh-cn|zh-tw|zh-sg|zh-hans|zh-hant|cmn)(-|$)/.test(lang) || lang === "zh";
+    return (mandarin ? 500 : 0) + (lang === normalize(locale) ? 100 : 0)
+      + (chineseMale.test(name) ? 300 : 0) + (chineseQuality.test(name) ? 120 : 0)
+      + (/\breed\b/i.test(v.name) ? 10 : 0)
+      + (v.localService ? 5 : 0) + (v.default ? 1 : 0) - (chineseEffects.test(name) ? 1000 : 0);
+  };
+  return voices.filter((v) => /^zh(?:[-_]|$)/i.test(v.lang)).sort((a,b) => score(b)-score(a)
+    || a.name.localeCompare(b.name, "en") || a.voiceURI.localeCompare(b.voiceURI, "en"));
+}
+
+export function chooseChineseVoice<T extends ChineseVoice>(voices: readonly T[], locale: string, savedVoiceURI: string | null = null): T | null {
+  const ranked = rankChineseVoices(voices, locale);
+  return ranked.find((v) => v.voiceURI === savedVoiceURI) ?? ranked[0] ?? null;
 }
 
 export function speechErrorMessage(locale: string, error?: string): string {
