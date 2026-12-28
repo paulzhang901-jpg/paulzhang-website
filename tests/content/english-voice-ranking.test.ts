@@ -28,3 +28,9 @@ test("missing persisted voice falls back to best available and storage key is st
   assert.equal(chooseEnglishVoice([], null), null);
   assert.equal(ENGLISH_VOICE_STORAGE_KEY, "readAloudEnglishVoiceURI");
 });
+
+test("English narration prefers clear US female voices over male and novelty voices", () => {
+  assert.equal(chooseEnglishVoice([voice("Nathan"), voice("Ava (Premium)"), voice("Samantha"), voice("Zarvox")], null)?.name, "Ava (Premium)");
+  assert.equal(chooseEnglishVoice([voice("Microsoft Guy Online (Natural)"), voice("Microsoft Jenny Online (Natural)")], null)?.name, "Microsoft Jenny Online (Natural)");
+  assert.equal(chooseEnglishVoice([voice("Aaron"), voice("Samantha")], null)?.name, "Samantha");
+});
