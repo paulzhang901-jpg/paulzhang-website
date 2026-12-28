@@ -1521,6 +1521,40 @@
       "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
       "sourceSermonId": "sermon-revelation-10-1-4",
       "sourceCanonicalEditionHash": "dfd6c4df28049abfd4739978f11a39f49ea0fe2a98e3b0d75248a177369db42d"
+    },
+    {
+      "sermonId": "sermon-zechariah-4-1-14",
+      "title": "不是倚靠势力，乃是倚靠圣灵",
+      "subtitle": "在软弱中反思，在恩典中更新，在圣灵里重建",
+      "scriptureRange": "撒迦利亚书 4:1–14",
+      "sermonSeries": "年终主日",
+      "themes": [],
+      "canonicalEditionHash": "8f04ca3dec6e09c79d8f0cf0e86ed27bee507471531236b297732473379e5972",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/zh-CN/library/not-by-might-but-by-my-spirit.mdx",
+      "publicRoute": "/library/not-by-might-but-by-my-spirit",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION"
+    },
+    {
+      "sermonId": "sermon-zechariah-4-1-14-en",
+      "title": "Not by Might, but by My Spirit",
+      "subtitle": "Reflecting in Weakness, Renewed by Grace, and Rebuilt by the Spirit",
+      "scriptureRange": "Zechariah 4:1–14",
+      "sermonSeries": "Year-End Sunday",
+      "themes": [],
+      "canonicalEditionHash": "d7ea28ab177dd9b23d907bc51c7628cda7aca0915fda3c783f05cc643f69456e",
+      "publicationStatus": "PUBLISHED",
+      "humanPreviewStatus": "WAIVED_BY_AUTHOR",
+      "hashVerification": "VERIFIED",
+      "runtimeContentPath": "content/en-US/library/not-by-might-but-by-my-spirit.mdx",
+      "publicRoute": "/en/library/not-by-might-but-by-my-spirit",
+      "searchEligibility": true,
+      "publicationApproval": "AUTHOR_DIRECT_AUTHORIZATION",
+      "sourceSermonId": "sermon-zechariah-4-1-14",
+      "sourceCanonicalEditionHash": "8f04ca3dec6e09c79d8f0cf0e86ed27bee507471531236b297732473379e5972"
     }
   ]
 }
