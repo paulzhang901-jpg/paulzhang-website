@@ -3,10 +3,12 @@ export type EnglishVoice = Pick<SpeechSynthesisVoice, "name" | "lang" | "voiceUR
 export const ENGLISH_VOICE_STORAGE_KEY = "readAloudEnglishVoiceURI";
 
 const novelty = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|ralph|junior|grandma|grandpa)\b/i;
+const female = /\b(samantha|allison|ava|susan|zoe|serena|kate|aria|jenny|emma|michelle|zira|jessa|salli|joanna|female)\b/i;
+const quality = /\b(premium|enhanced|natural|neural)\b/i;
 const natural = /\b(samantha|allison|ava|susan|zoe|nathan|aaron|daniel|serena|kate|oliver|siri|premium|enhanced|natural|neural)\b/i;
 
 export function isEnglishVoice(voice: EnglishVoice): boolean {
-  return /^en(?:-|$)/i.test(voice.lang);
+  return /^en(?:[-_]|$)/i.test(voice.lang);
 }
 
 export function rankEnglishVoices(voices: readonly EnglishVoice[]): EnglishVoice[] {
@@ -16,6 +18,8 @@ export function rankEnglishVoices(voices: readonly EnglishVoice[]): EnglishVoice
       const effect = novelty.test(v.name);
       return (effect ? -1000 : 0)
         + (us ? 100 : 0)
+        + (female.test(v.name + " " + v.voiceURI) ? 300 : 0)
+        + (quality.test(v.name + " " + v.voiceURI) ? 120 : 0)
         + (natural.test(v.name) ? 70 : 0)
         + (v.localService ? 15 : 0)
         + (v.default ? 5 : 0);
